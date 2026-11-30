@@ -1,0 +1,23 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-82585",
+  "patient_pseudonym": "Specimen Patient #398",
+  "age": 27,
+  "rx_date": "2026-11-18",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-1-1",
+      "food_relation": "with food",
+      "days": 10
+    }
+  ],
+  "advice": [
+    "Monitor temperature twice daily"
+  ],
+  "follow_up_date": "2026-11-23",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

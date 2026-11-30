@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from pathlib import Path
 
 import typer
@@ -24,6 +25,7 @@ from lpi.ingest.robots import (
 )
 from lpi.ingest.stats import write_real_label_stats
 from lpi.ingest.verify import verify_batch
+from lpi.package.builder import build_task_package, score_predictions_package
 from lpi.questions.generator import (
     build_real_anchor_tasks,
     build_synthetic_tasks,
@@ -209,6 +211,39 @@ def eval_models(
     else:
         hits = sum(1 for s in scores if s.is_correct)
         typer.echo(f"Evaluated {len(results)} responses ({hits}/{len(scores)} correct) -> reports/")
+
+
+@app.command()
+def package(
+    out_dir: Path = typer.Option(Path("packages/lpi-sample-v1"), "--out-dir"),
+    synthetic_limit: int = typer.Option(300, "--synthetic-limit"),
+    real_limit: int = typer.Option(51, "--real-limit"),
+    seed: int = typer.Option(42, "--seed"),
+) -> None:
+    """Build a checksummed, <= 25 MB sample task package with manifest and validation log."""
+    manifest = build_task_package(
+        out_dir=out_dir,
+        synthetic_limit=synthetic_limit,
+        real_limit=real_limit,
+        seed=seed,
+    )
+    total_mb = sum(f.size_bytes for f in manifest.files) / (1024 * 1024)
+    typer.echo(
+        f"Built {manifest.package_name}: {manifest.total_tasks} tasks "
+        f"({manifest.synthetic_tasks} synthetic, {manifest.real_tasks} real), "
+        f"{total_mb:.2f} MB -> {out_dir}"
+    )
+
+
+@app.command()
+def score(
+    package_dir: Path = typer.Option(Path("packages/lpi-sample-v1"), "--package"),
+    predictions: Path = typer.Option(..., "--predictions"),
+    model_id: str = typer.Option("external-model", "--model-id"),
+) -> None:
+    """Score an external predictions JSONL against a packaged LPI dataset."""
+    summary = score_predictions_package(package_dir, predictions, model_id=model_id)
+    typer.echo(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":

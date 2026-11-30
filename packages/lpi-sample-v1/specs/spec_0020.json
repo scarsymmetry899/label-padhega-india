@@ -1,0 +1,173 @@
+{
+  "brand": "Tiffin Tales",
+  "product_name": "Tangy Tomato Wafers",
+  "category": "chips",
+  "pack_shape": "pillow_pouch",
+  "layout_id": "two_column",
+  "colours": {
+    "background": "#EFF6FF",
+    "accent": "#2F5DA8",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Roboto Condensed",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en",
+  "fssai_lic_no": "17235703385394",
+  "veg_mark": "veg",
+  "net_qty_value": "52",
+  "net_qty_unit": "g",
+  "serving_size_g": "20",
+  "servings_per_pack": "2.6",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-10-23",
+  "best_before": "12 months from manufacture",
+  "batch_no": "LPI2610266",
+  "manufacturer": "Swad Sagar Foods Pvt. Ltd., Unit 9, Sanand GIDC Phase II, Ahmedabad, Gujarat 382110",
+  "customer_care": "1800-102-5300",
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "pct": "28",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palmolein)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Spices & Condiments",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Monosodium Glutamate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 621"
+      ]
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Guanylate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 627"
+      ]
+    }
+  ],
+  "allergens": [
+    "Sesame",
+    "Nuts"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "514.7",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "6.6",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "55.5",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "5.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "4.2",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "29.6",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "12.4",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "906.7",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "102.9",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.3",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "11.1",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "1.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.8",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "5.9",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "2.5",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "181.3",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.1",
+      "total_sugars": "2.0",
+      "added_sugars": "1.6",
+      "total_fat": "8.8",
+      "sat_fat": "11.4",
+      "trans_fat": "0.0",
+      "sodium": "9.1"
+    }
+  },
+  "claims": [
+    "0g Trans Fat",
+    "Crispy Kettle Style"
+  ],
+  "allow_inconsistent": false
+}

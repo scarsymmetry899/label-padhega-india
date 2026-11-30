@@ -1,0 +1,24 @@
+{
+  "clinic": "Swasthya Training Dispensary (Specimen)",
+  "doctor": "Dr. R. Sample, MBBS",
+  "reg_no": "DEMO-32532",
+  "patient_pseudonym": "Specimen Patient #456",
+  "age": 62,
+  "rx_date": "2026-11-11",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Oral Rehydration Salts (ORS)",
+      "strength": "21.8 g sachet",
+      "dose_pattern": "1-1-1",
+      "food_relation": "any time",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Complete full course as directed",
+    "Adequate hydration and rest"
+  ],
+  "follow_up_date": "2026-11-16",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

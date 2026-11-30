@@ -1,0 +1,183 @@
+{
+  "brand": "Biskoot Bros",
+  "product_name": "Caramel Crunch Bar",
+  "category": "chocolate",
+  "pack_shape": "bar_wrapper",
+  "layout_id": "side_seam",
+  "colours": {
+    "background": "#EFF6FF",
+    "accent": "#2F5DA8",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "12127172814112",
+  "veg_mark": "veg",
+  "net_qty_value": "36",
+  "net_qty_unit": "g",
+  "serving_size_g": "25",
+  "servings_per_pack": "1.4",
+  "mrp_inr": "45.00",
+  "mfd_date": "2026-11-03",
+  "best_before": "12 months from manufacture",
+  "batch_no": "LPI2611390",
+  "manufacturer": "Desi Dabba Foods Pvt. Ltd., Survey 18, KIADB Industrial Area, Peenya, Bengaluru 560058",
+  "customer_care": "1800-102-7556",
+  "ingredients": [
+    {
+      "name": "Sugar",
+      "pct": "53",
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Butter",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Milk Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Fat",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Guanylate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 627"
+      ]
+    },
+    {
+      "name": "Emulsifier (Diphosphates)",
+      "pct": null,
+      "ins_codes": [
+        "INS 450"
+      ]
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Inosinate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 631"
+      ]
+    }
+  ],
+  "allergens": [
+    "Wheat"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "488.4",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "6.13",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "47.64",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "32.04",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "13.16",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "31.54",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "17.93",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.20",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "58.1",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "122.10",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.53",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "11.91",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "8.01",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "3.29",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "7.89",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "4.48",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.05",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "14.53",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.1",
+      "total_sugars": "16.0",
+      "added_sugars": "6.6",
+      "total_fat": "11.8",
+      "sat_fat": "20.4",
+      "trans_fat": "2.5",
+      "sodium": "0.7"
+    }
+  },
+  "claims": [
+    "100% Sustainably Sourced Cocoa"
+  ],
+  "allow_inconsistent": false
+}

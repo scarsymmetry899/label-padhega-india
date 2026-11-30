@@ -1,0 +1,171 @@
+{
+  "brand": "Masala Mantra",
+  "product_name": "Butter Jeera Biscuits",
+  "category": "biscuits",
+  "pack_shape": "biscuit_wrapper",
+  "layout_id": "side_seam",
+  "colours": {
+    "background": "#FCE7F3",
+    "accent": "#BE185D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Baloo 2",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "11130572148911",
+  "veg_mark": "veg",
+  "net_qty_value": "75",
+  "net_qty_unit": "g",
+  "serving_size_g": "30",
+  "servings_per_pack": "2.5",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-09-24",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2609706",
+  "manufacturer": "Crunchy Chacha Foods Pvt. Ltd., Survey 18, KIADB Industrial Area, Peenya, Bengaluru 560058",
+  "customer_care": "1800-102-4437",
+  "ingredients": [
+    {
+      "name": "Refined Wheat Flour (Maida)",
+      "pct": "54",
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palm)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Invert Sugar Syrup",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Antioxidant (BHA)",
+      "pct": null,
+      "ins_codes": [
+        "INS 320"
+      ]
+    }
+  ],
+  "allergens": [
+    "Nuts",
+    "Sesame"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "517.2",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "5.7",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "67.1",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "21.6",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "11.0",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "23.5",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "10.1",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "346.5",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "155.2",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.7",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "20.1",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "6.5",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "3.3",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "7.1",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "3.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "104.0",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "7.8",
+      "total_sugars": "13.0",
+      "added_sugars": "6.6",
+      "total_fat": "10.6",
+      "sat_fat": "13.6",
+      "trans_fat": "0.0",
+      "sodium": "5.2"
+    }
+  },
+  "claims": [
+    "Source of Fibre",
+    "Contains Added Flavours"
+  ],
+  "allow_inconsistent": false
+}

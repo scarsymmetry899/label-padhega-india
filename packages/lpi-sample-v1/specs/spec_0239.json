@@ -1,0 +1,44 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. K. Specimen, MBBS, MD",
+  "reg_no": "DEMO-96311",
+  "patient_pseudonym": "Specimen Patient #637",
+  "age": 63,
+  "rx_date": "2026-11-11",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "with food",
+      "days": 10
+    },
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 5
+    },
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "before food",
+      "days": 10
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "after food",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Complete full course as directed"
+  ],
+  "follow_up_date": "2026-11-25",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

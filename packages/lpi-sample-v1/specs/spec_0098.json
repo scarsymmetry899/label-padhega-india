@@ -1,0 +1,44 @@
+{
+  "clinic": "Asha Community Health Centre (Specimen)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-99211",
+  "patient_pseudonym": "Specimen Patient #301",
+  "age": 60,
+  "rx_date": "2026-11-18",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "before food",
+      "days": 3
+    },
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 5
+    },
+    {
+      "name": "Dextromethorphan Syrup",
+      "strength": "10 ml",
+      "dose_pattern": "1-1-1",
+      "food_relation": "before food",
+      "days": 5
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "after food",
+      "days": 10
+    }
+  ],
+  "advice": [
+    "Adequate hydration and rest"
+  ],
+  "follow_up_date": "2026-12-02",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

@@ -1,0 +1,143 @@
+{
+  "brand": "Biskoot Bros",
+  "product_name": "A2 Desi Ghee",
+  "category": "ghee",
+  "pack_shape": "ghee_tin",
+  "layout_id": "horizontal_strip",
+  "colours": {
+    "background": "#FFF8E7",
+    "accent": "#F2B705",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Roboto Condensed",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "20592937844467",
+  "veg_mark": "veg",
+  "net_qty_value": "200",
+  "net_qty_unit": "ml",
+  "serving_size_g": "10",
+  "servings_per_pack": "20.0",
+  "mrp_inr": "690.00",
+  "mfd_date": "2026-09-28",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2609303",
+  "manufacturer": "Desi Dabba Foods Pvt. Ltd., Plot 7, IDA Uppal, Hyderabad, Telangana 500039",
+  "customer_care": "1800-102-8305",
+  "ingredients": [
+    {
+      "name": "Milk Fat",
+      "pct": null,
+      "ins_codes": []
+    }
+  ],
+  "allergens": [
+    "Milk"
+  ],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "882.1",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "99.2",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "60.2",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "210.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "2.1",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "88.2",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "9.9",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "6.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "21.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "0.2",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "4.4",
+      "total_sugars": "0.0",
+      "added_sugars": "0.0",
+      "total_fat": "14.8",
+      "sat_fat": "27.3",
+      "trans_fat": "0.0",
+      "sodium": "0.0"
+    }
+  },
+  "claims": [
+    "Rich Aroma",
+    "Granular Texture"
+  ],
+  "allow_inconsistent": false
+}

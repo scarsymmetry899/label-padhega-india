@@ -1,0 +1,66 @@
+{
+  "restaurant": "Chai & Chaat Bhavan",
+  "address": "44 Connaught Circus, New Delhi 110001",
+  "gstin": "07HCXER5094V2ZD",
+  "invoice_no": "LPI/2610/4505",
+  "bill_date": "2026-10-31",
+  "layout_id": "thermal_58mm",
+  "items": [
+    {
+      "name": "Veg Dum Biryani",
+      "qty": 2,
+      "rate": "279.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Gulab Jamun (2 pcs)",
+      "qty": 3,
+      "rate": "72.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Mango Lassi",
+      "qty": 3,
+      "rate": "115.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Palak Paneer",
+      "qty": 1,
+      "rate": "216.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Dal Makhani",
+      "qty": 3,
+      "rate": "196.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Jeera Rice",
+      "qty": 2,
+      "rate": "139.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Chole Bhature",
+      "qty": 2,
+      "rate": "184.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Tandoori Roti",
+      "qty": 3,
+      "rate": "31.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": "5.0",
+  "discount": "20.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "69.38",
+  "sgst_amount": "69.38",
+  "round_off": "0.14",
+  "total": "2914.00"
+}

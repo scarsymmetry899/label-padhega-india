@@ -1,0 +1,66 @@
+{
+  "restaurant": "Biryani Bazaar",
+  "address": "88 Jubilee Hills Road, Hyderabad 500033",
+  "gstin": "36BSGGJ7633X1Z6",
+  "invoice_no": "LPI/2610/5772",
+  "bill_date": "2026-10-31",
+  "layout_id": "thermal_80mm",
+  "items": [
+    {
+      "name": "Veg Dum Biryani",
+      "qty": 1,
+      "rate": "288.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Palak Paneer",
+      "qty": 3,
+      "rate": "212.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Jeera Rice",
+      "qty": 2,
+      "rate": "169.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Chole Bhature",
+      "qty": 2,
+      "rate": "130.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Filter Coffee",
+      "qty": 1,
+      "rate": "50.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Butter Naan",
+      "qty": 3,
+      "rate": "67.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Dal Makhani",
+      "qty": 2,
+      "rate": "223.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Gulab Jamun (2 pcs)",
+      "qty": 3,
+      "rate": "87.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": "5.0",
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "65.10",
+  "sgst_amount": "65.10",
+  "round_off": "-0.20",
+  "total": "2734.00"
+}

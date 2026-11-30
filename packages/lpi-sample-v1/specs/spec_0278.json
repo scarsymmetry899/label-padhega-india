@@ -1,0 +1,31 @@
+{
+  "clinic": "Asha Community Health Centre (Specimen)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-53051",
+  "patient_pseudonym": "Specimen Patient #146",
+  "age": 56,
+  "rx_date": "2026-11-28",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "with food",
+      "days": 7
+    },
+    {
+      "name": "Oral Rehydration Salts (ORS)",
+      "strength": "21.8 g sachet",
+      "dose_pattern": "1-0-1",
+      "food_relation": "with food",
+      "days": 10
+    }
+  ],
+  "advice": [
+    "Avoid chilled beverages for 3 days",
+    "Adequate hydration and rest"
+  ],
+  "follow_up_date": "2026-12-05",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

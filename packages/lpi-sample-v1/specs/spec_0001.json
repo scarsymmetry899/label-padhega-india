@@ -1,0 +1,184 @@
+{
+  "brand": "Desi Dabba",
+  "product_name": "Honey Almond Flakes",
+  "category": "cereal",
+  "pack_shape": "cereal_box",
+  "layout_id": "horizontal_strip",
+  "colours": {
+    "background": "#FEF2F2",
+    "accent": "#D7263D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "21023430990502",
+  "veg_mark": "veg",
+  "net_qty_value": "500",
+  "net_qty_unit": "g",
+  "serving_size_g": "40",
+  "servings_per_pack": "12.5",
+  "mrp_inr": "185.00",
+  "mfd_date": "2026-11-03",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2611436",
+  "manufacturer": "Desi Dabba Foods Pvt. Ltd., Block C-14, HSIIDC Kundli, Sonipat, Haryana 131028",
+  "customer_care": "1800-102-3050",
+  "ingredients": [
+    {
+      "name": "Wholegrain Oats",
+      "pct": "45",
+      "ins_codes": []
+    },
+    {
+      "name": "Corn Grit",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Malt Extract",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Colour (Tartrazine)",
+      "pct": null,
+      "ins_codes": [
+        "INS 102"
+      ]
+    },
+    {
+      "name": "Emulsifier (Soy Lecithin)",
+      "pct": null,
+      "ins_codes": [
+        "INS 322"
+      ]
+    },
+    {
+      "name": "Antioxidant (TBHQ)",
+      "pct": null,
+      "ins_codes": [
+        "INS 319"
+      ]
+    }
+  ],
+  "allergens": [
+    "Soy"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "335.4",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "11.8",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "65.7",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "7.5",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "4.4",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "2.9",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "1.2",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "617.6",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "134.2",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "4.7",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "26.3",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "3.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "1.8",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "1.2",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.5",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "247.0",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.7",
+      "total_sugars": "6.0",
+      "added_sugars": "3.6",
+      "total_fat": "1.8",
+      "sat_fat": "2.3",
+      "trans_fat": "0.0",
+      "sodium": "12.4"
+    }
+  },
+  "claims": [
+    "High in Fibre",
+    "Wholegrain Goodness"
+  ],
+  "allow_inconsistent": false
+}

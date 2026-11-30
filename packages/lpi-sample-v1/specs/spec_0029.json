@@ -1,0 +1,44 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. K. Specimen, MBBS, MD",
+  "reg_no": "DEMO-57090",
+  "patient_pseudonym": "Specimen Patient #142",
+  "age": 18,
+  "rx_date": "2026-11-17",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "before food",
+      "days": 3
+    },
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "after food",
+      "days": 5
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "after food",
+      "days": 10
+    },
+    {
+      "name": "Dextromethorphan Syrup",
+      "strength": "10 ml",
+      "dose_pattern": "1-1-1",
+      "food_relation": "after food",
+      "days": 7
+    }
+  ],
+  "advice": [
+    "Monitor temperature twice daily"
+  ],
+  "follow_up_date": "2026-11-22",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

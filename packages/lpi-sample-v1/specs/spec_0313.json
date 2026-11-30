@@ -1,0 +1,170 @@
+{
+  "brand": "Namkeen Nagar",
+  "product_name": "Khatta Meetha Mix",
+  "category": "namkeen",
+  "pack_shape": "pillow_pouch",
+  "layout_id": "horizontal_strip",
+  "colours": {
+    "background": "#FFF7ED",
+    "accent": "#FF8C42",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Kalam",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "28718321092425",
+  "veg_mark": "veg",
+  "net_qty_value": "200",
+  "net_qty_unit": "g",
+  "serving_size_g": "25",
+  "servings_per_pack": "8.0",
+  "mrp_inr": "45.00",
+  "mfd_date": "2026-11-16",
+  "best_before": "12 months from manufacture",
+  "batch_no": "LPI2611654",
+  "manufacturer": "Gharana Grains Foods Pvt. Ltd., Block C-14, HSIIDC Kundli, Sonipat, Haryana 131028",
+  "customer_care": "1800-102-3238",
+  "ingredients": [
+    {
+      "name": "Gram Flour (Besan)",
+      "pct": "26",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palmolein)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Moth Bean Flour",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Spices",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Colour (Beta-Carotene)",
+      "pct": null,
+      "ins_codes": [
+        "INS 160a"
+      ]
+    }
+  ],
+  "allergens": [
+    "Mustard",
+    "Wheat"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "541.1",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "9.1",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "56.0",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "7.1",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "3.6",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "30.3",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "14.6",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "623.9",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "135.3",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "2.3",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "14.0",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "1.8",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.9",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "7.6",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "3.7",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "156.0",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.8",
+      "total_sugars": "3.6",
+      "added_sugars": "1.8",
+      "total_fat": "11.3",
+      "sat_fat": "16.8",
+      "trans_fat": "0.0",
+      "sodium": "7.8"
+    }
+  },
+  "claims": [
+    "Authentic Desi Crunch"
+  ],
+  "allow_inconsistent": false
+}

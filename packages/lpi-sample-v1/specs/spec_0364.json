@@ -1,0 +1,143 @@
+{
+  "brand": "Gharana Grains",
+  "product_name": "Bilona Cultured Ghee",
+  "category": "ghee",
+  "pack_shape": "ghee_tin",
+  "layout_id": "tetra_panel",
+  "colours": {
+    "background": "#FCE7F3",
+    "accent": "#BE185D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Roboto Condensed",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en",
+  "fssai_lic_no": "18940272775355",
+  "veg_mark": "veg",
+  "net_qty_value": "500",
+  "net_qty_unit": "ml",
+  "serving_size_g": "15",
+  "servings_per_pack": "33.3",
+  "mrp_inr": "160.00",
+  "mfd_date": "2026-11-06",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2611397",
+  "manufacturer": "Namkeen Nagar Foods Pvt. Ltd., Block C-14, HSIIDC Kundli, Sonipat, Haryana 131028",
+  "customer_care": "1800-102-1179",
+  "ingredients": [
+    {
+      "name": "Milk Fat",
+      "pct": null,
+      "ins_codes": []
+    }
+  ],
+  "allergens": [
+    "Milk"
+  ],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "900.1",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "99.6",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "65.1",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "210.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "7.8",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "135.0",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "14.9",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "9.8",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "31.5",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "1.2",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.8",
+      "total_sugars": "0.0",
+      "added_sugars": "0.0",
+      "total_fat": "22.2",
+      "sat_fat": "44.5",
+      "trans_fat": "0.0",
+      "sodium": "0.1"
+    }
+  },
+  "claims": [
+    "Rich Aroma",
+    "Granular Texture"
+  ],
+  "allow_inconsistent": false
+}

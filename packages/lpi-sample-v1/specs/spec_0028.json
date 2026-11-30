@@ -1,0 +1,23 @@
+{
+  "clinic": "Asha Community Health Centre (Specimen)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-52437",
+  "patient_pseudonym": "Specimen Patient #304",
+  "age": 36,
+  "rx_date": "2026-11-27",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Complete full course as directed"
+  ],
+  "follow_up_date": "2026-12-11",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

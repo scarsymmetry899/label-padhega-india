@@ -1,0 +1,52 @@
+{
+  "clinic": "Swasthya Training Dispensary (Specimen)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-86240",
+  "patient_pseudonym": "Specimen Patient #669",
+  "age": 65,
+  "rx_date": "2026-11-09",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "any time",
+      "days": 3
+    },
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-1-1",
+      "food_relation": "before food",
+      "days": 5
+    },
+    {
+      "name": "Oral Rehydration Salts (ORS)",
+      "strength": "21.8 g sachet",
+      "dose_pattern": "1-0-1",
+      "food_relation": "before food",
+      "days": 10
+    },
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "before food",
+      "days": 5
+    },
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "after food",
+      "days": 10
+    }
+  ],
+  "advice": [
+    "Complete full course as directed",
+    "Avoid chilled beverages for 3 days"
+  ],
+  "follow_up_date": "2026-11-16",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

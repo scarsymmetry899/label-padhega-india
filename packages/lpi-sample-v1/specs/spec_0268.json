@@ -1,0 +1,30 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. R. Sample, MBBS",
+  "reg_no": "DEMO-27544",
+  "patient_pseudonym": "Specimen Patient #112",
+  "age": 35,
+  "rx_date": "2026-11-13",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "0-1-0",
+      "food_relation": "with food",
+      "days": 3
+    },
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "any time",
+      "days": 10
+    }
+  ],
+  "advice": [
+    "Avoid chilled beverages for 3 days"
+  ],
+  "follow_up_date": "2026-11-20",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

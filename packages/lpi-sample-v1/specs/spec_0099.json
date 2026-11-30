@@ -1,0 +1,37 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. R. Sample, MBBS",
+  "reg_no": "DEMO-66702",
+  "patient_pseudonym": "Specimen Patient #122",
+  "age": 21,
+  "rx_date": "2026-11-21",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "0-1-0",
+      "food_relation": "after food",
+      "days": 7
+    },
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "before food",
+      "days": 3
+    },
+    {
+      "name": "Vitamin C (Ascorbic Acid)",
+      "strength": "500 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "with food",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Avoid chilled beverages for 3 days"
+  ],
+  "follow_up_date": "2026-12-05",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

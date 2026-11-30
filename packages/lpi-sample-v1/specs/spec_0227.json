@@ -1,0 +1,72 @@
+{
+  "restaurant": "Darshini Express",
+  "address": "12 MG Road, Bengaluru 560001",
+  "gstin": "29HGMDB0064E2Z7",
+  "invoice_no": "LPI/2611/1429",
+  "bill_date": "2026-11-20",
+  "layout_id": "thermal_80mm",
+  "items": [
+    {
+      "name": "Jeera Rice",
+      "qty": 3,
+      "rate": "121.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Veg Dum Biryani",
+      "qty": 1,
+      "rate": "226.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Filter Coffee",
+      "qty": 2,
+      "rate": "51.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Chole Bhature",
+      "qty": 2,
+      "rate": "158.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Fresh Lime Soda",
+      "qty": 1,
+      "rate": "57.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Butter Naan",
+      "qty": 3,
+      "rate": "63.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Gulab Jamun (2 pcs)",
+      "qty": 2,
+      "rate": "95.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Idli Vada Combo",
+      "qty": 3,
+      "rate": "83.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Tandoori Roti",
+      "qty": 1,
+      "rate": "35.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": "5.0",
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "45.33",
+  "sgst_amount": "45.33",
+  "round_off": "-0.01",
+  "total": "1904.00"
+}

@@ -1,0 +1,170 @@
+{
+  "brand": "Gharana Grains",
+  "product_name": "Elaichi Cream Cookies",
+  "category": "biscuits",
+  "pack_shape": "biscuit_wrapper",
+  "layout_id": "vertical_table",
+  "colours": {
+    "background": "#FEF2F2",
+    "accent": "#D7263D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "24432417688391",
+  "veg_mark": "veg",
+  "net_qty_value": "150",
+  "net_qty_unit": "g",
+  "serving_size_g": "25",
+  "servings_per_pack": "6.0",
+  "mrp_inr": "30.00",
+  "mfd_date": "2026-11-07",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2611799",
+  "manufacturer": "Mirchi Magic Foods Pvt. Ltd., Unit 9, Sanand GIDC Phase II, Ahmedabad, Gujarat 382110",
+  "customer_care": "1800-102-3451",
+  "ingredients": [
+    {
+      "name": "Refined Wheat Flour (Maida)",
+      "pct": "39",
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palm)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Invert Sugar Syrup",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Antioxidant (TBHQ)",
+      "pct": null,
+      "ins_codes": [
+        "INS 319"
+      ]
+    }
+  ],
+  "allergens": [
+    "Wheat"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "1877.4",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "7.20",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "71.61",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "30.98",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "17.94",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "15.24",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "6.15",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.10",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "440.1",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "469.35",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "1.80",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "17.90",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "7.75",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "4.49",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "3.81",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "1.54",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.03",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "110.03",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.6",
+      "total_sugars": "15.5",
+      "added_sugars": "9.0",
+      "total_fat": "5.7",
+      "sat_fat": "7.0",
+      "trans_fat": "1.5",
+      "sodium": "5.5"
+    }
+  },
+  "claims": [
+    "Source of Fibre",
+    "Contains Added Flavours"
+  ],
+  "allow_inconsistent": false
+}

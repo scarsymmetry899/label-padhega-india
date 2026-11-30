@@ -1,0 +1,177 @@
+{
+  "brand": "Crunchy Chacha",
+  "product_name": "Elaichi Cream Cookies",
+  "category": "biscuits",
+  "pack_shape": "biscuit_wrapper",
+  "layout_id": "side_seam",
+  "colours": {
+    "background": "#FCE7F3",
+    "accent": "#BE185D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "25705036913472",
+  "veg_mark": "veg",
+  "net_qty_value": "75",
+  "net_qty_unit": "g",
+  "serving_size_g": "30",
+  "servings_per_pack": "2.5",
+  "mrp_inr": "45.00",
+  "mfd_date": "2026-09-23",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2609168",
+  "manufacturer": "Mirchi Magic Foods Pvt. Ltd., Unit 9, Sanand GIDC Phase II, Ahmedabad, Gujarat 382110",
+  "customer_care": "1800-102-4593",
+  "ingredients": [
+    {
+      "name": "Refined Wheat Flour (Maida)",
+      "pct": "39",
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palm)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Invert Sugar Syrup",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Raising Agent (Ammonium Carbonate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 503(i)"
+      ]
+    },
+    {
+      "name": "Antioxidant (Ascorbic Acid)",
+      "pct": null,
+      "ins_codes": [
+        "INS 300"
+      ]
+    }
+  ],
+  "allergens": [
+    "Mustard"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "516.7",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "5.92",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "72.94",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "31.13",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "17.70",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "21.82",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "10.13",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "319.4",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "155.01",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.78",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "21.88",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "9.34",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "5.31",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "6.55",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "3.04",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "95.82",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "7.8",
+      "total_sugars": "18.7",
+      "added_sugars": "10.6",
+      "total_fat": "9.8",
+      "sat_fat": "13.8",
+      "trans_fat": "0.0",
+      "sodium": "4.8"
+    }
+  },
+  "claims": [
+    "Source of Fibre",
+    "Contains Added Flavours"
+  ],
+  "allow_inconsistent": false
+}

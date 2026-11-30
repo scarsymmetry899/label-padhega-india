@@ -1,0 +1,24 @@
+{
+  "clinic": "Asha Community Health Centre (Specimen)",
+  "doctor": "Dr. K. Specimen, MBBS, MD",
+  "reg_no": "DEMO-76699",
+  "patient_pseudonym": "Specimen Patient #635",
+  "age": 55,
+  "rx_date": "2026-11-08",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Dextromethorphan Syrup",
+      "strength": "10 ml",
+      "dose_pattern": "1-1-1",
+      "food_relation": "after food",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Monitor temperature twice daily",
+    "Adequate hydration and rest"
+  ],
+  "follow_up_date": "2026-11-15",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

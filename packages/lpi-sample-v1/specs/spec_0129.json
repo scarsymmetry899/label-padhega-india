@@ -1,0 +1,38 @@
+{
+  "clinic": "Swasthya Training Dispensary (Specimen)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-10125",
+  "patient_pseudonym": "Specimen Patient #601",
+  "age": 68,
+  "rx_date": "2026-11-09",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-1-1",
+      "food_relation": "any time",
+      "days": 7
+    },
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "after food",
+      "days": 7
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "0-1-0",
+      "food_relation": "any time",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Monitor temperature twice daily",
+    "Adequate hydration and rest"
+  ],
+  "follow_up_date": "2026-11-16",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

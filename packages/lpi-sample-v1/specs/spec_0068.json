@@ -1,0 +1,23 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. R. Sample, MBBS",
+  "reg_no": "DEMO-49558",
+  "patient_pseudonym": "Specimen Patient #330",
+  "age": 48,
+  "rx_date": "2026-11-21",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "before food",
+      "days": 10
+    }
+  ],
+  "advice": [
+    "Complete full course as directed"
+  ],
+  "follow_up_date": "2026-11-26",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

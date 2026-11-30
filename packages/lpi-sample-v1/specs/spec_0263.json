@@ -1,0 +1,172 @@
+{
+  "brand": "Chai Pe Chips",
+  "product_name": "Classic Salted Potato Chips",
+  "category": "chips",
+  "pack_shape": "pillow_pouch",
+  "layout_id": "tiny_pouch",
+  "colours": {
+    "background": "#EFF6FF",
+    "accent": "#2F5DA8",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Baloo 2",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "27837484893280",
+  "veg_mark": "veg",
+  "net_qty_value": "52",
+  "net_qty_unit": "g",
+  "serving_size_g": "20",
+  "servings_per_pack": "2.6",
+  "mrp_inr": "10.00",
+  "mfd_date": "2026-10-16",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2610561",
+  "manufacturer": "Desi Dabba Foods Pvt. Ltd., Survey 18, KIADB Industrial Area, Peenya, Bengaluru 560058",
+  "customer_care": "1800-102-9855",
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "pct": "57",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palmolein)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Spices & Condiments",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Disodium 5'-Ribonucleotides)",
+      "pct": null,
+      "ins_codes": [
+        "INS 635"
+      ]
+    },
+    {
+      "name": "Flavour Enhancer (Monosodium Glutamate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 621"
+      ]
+    }
+  ],
+  "allergens": [
+    "Mustard"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "2230.5",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "7.25",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "48.71",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "2.90",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "2.22",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "34.88",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "13.21",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "939.6",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "446.10",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "1.45",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "9.74",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.58",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.44",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "6.98",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "2.64",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "187.92",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.3",
+      "total_sugars": "1.2",
+      "added_sugars": "0.9",
+      "total_fat": "10.4",
+      "sat_fat": "12.0",
+      "trans_fat": "0.0",
+      "sodium": "9.4"
+    }
+  },
+  "claims": [
+    "0g Trans Fat",
+    "Crispy Kettle Style"
+  ],
+  "allow_inconsistent": false
+}

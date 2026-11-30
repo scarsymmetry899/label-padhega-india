@@ -1,0 +1,48 @@
+{
+  "restaurant": "Biryani Bazaar",
+  "address": "88 Jubilee Hills Road, Hyderabad 500033",
+  "gstin": "36IHIEL2850R2Z4",
+  "invoice_no": "LPI/2611/6685",
+  "bill_date": "2026-11-28",
+  "layout_id": "thermal_80mm",
+  "items": [
+    {
+      "name": "Butter Naan",
+      "qty": 3,
+      "rate": "70.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Dal Makhani",
+      "qty": 1,
+      "rate": "230.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Jeera Rice",
+      "qty": 3,
+      "rate": "125.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Fresh Lime Soda",
+      "qty": 2,
+      "rate": "55.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Idli Vada Combo",
+      "qty": 3,
+      "rate": "80.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": null,
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "29.13",
+  "sgst_amount": "29.13",
+  "round_off": "-0.26",
+  "total": "1223.00"
+}

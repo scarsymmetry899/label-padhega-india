@@ -1,0 +1,44 @@
+{
+  "clinic": "Asha Community Health Centre (Specimen)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-76813",
+  "patient_pseudonym": "Specimen Patient #858",
+  "age": 41,
+  "rx_date": "2026-11-24",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "with food",
+      "days": 10
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "0-1-0",
+      "food_relation": "any time",
+      "days": 7
+    },
+    {
+      "name": "Dextromethorphan Syrup",
+      "strength": "10 ml",
+      "dose_pattern": "1-1-1",
+      "food_relation": "before food",
+      "days": 3
+    },
+    {
+      "name": "Oral Rehydration Salts (ORS)",
+      "strength": "21.8 g sachet",
+      "dose_pattern": "1-1-1",
+      "food_relation": "before food",
+      "days": 10
+    }
+  ],
+  "advice": [
+    "Monitor temperature twice daily"
+  ],
+  "follow_up_date": "2026-12-01",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

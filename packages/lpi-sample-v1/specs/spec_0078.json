@@ -1,0 +1,30 @@
+{
+  "clinic": "Asha Community Health Centre (Specimen)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-46824",
+  "patient_pseudonym": "Specimen Patient #326",
+  "age": 48,
+  "rx_date": "2026-11-29",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-1-1",
+      "food_relation": "before food",
+      "days": 3
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "with food",
+      "days": 10
+    }
+  ],
+  "advice": [
+    "Adequate hydration and rest"
+  ],
+  "follow_up_date": "2026-12-06",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

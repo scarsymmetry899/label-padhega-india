@@ -1,0 +1,24 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-94181",
+  "patient_pseudonym": "Specimen Patient #529",
+  "age": 56,
+  "rx_date": "2026-11-24",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Dextromethorphan Syrup",
+      "strength": "10 ml",
+      "dose_pattern": "1-1-1",
+      "food_relation": "before food",
+      "days": 7
+    }
+  ],
+  "advice": [
+    "Complete full course as directed",
+    "Monitor temperature twice daily"
+  ],
+  "follow_up_date": "2026-12-08",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

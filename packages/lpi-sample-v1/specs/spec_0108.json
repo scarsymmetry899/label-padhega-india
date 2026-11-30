@@ -1,0 +1,31 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. R. Sample, MBBS",
+  "reg_no": "DEMO-60086",
+  "patient_pseudonym": "Specimen Patient #280",
+  "age": 37,
+  "rx_date": "2026-11-04",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "with food",
+      "days": 7
+    },
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "before food",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Complete full course as directed",
+    "Avoid chilled beverages for 3 days"
+  ],
+  "follow_up_date": "2026-11-11",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

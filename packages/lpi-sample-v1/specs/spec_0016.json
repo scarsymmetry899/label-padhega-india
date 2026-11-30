@@ -1,0 +1,42 @@
+{
+  "restaurant": "Dabba Junction",
+  "address": "19 Linking Road, Bandra West, Mumbai 400050",
+  "gstin": "27WCOHA5103P2ZA",
+  "invoice_no": "LPI/2610/1364",
+  "bill_date": "2026-10-25",
+  "layout_id": "thermal_58mm",
+  "items": [
+    {
+      "name": "Filter Coffee",
+      "qty": 2,
+      "rate": "55.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Chole Bhature",
+      "qty": 3,
+      "rate": "130.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Mango Lassi",
+      "qty": 1,
+      "rate": "105.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Idli Vada Combo",
+      "qty": 3,
+      "rate": "75.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": null,
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "20.75",
+  "sgst_amount": "20.75",
+  "round_off": "0.50",
+  "total": "872.00"
+}

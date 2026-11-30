@@ -1,0 +1,170 @@
+{
+  "brand": "Namkeen Nagar",
+  "product_name": "Desi Masala Oats",
+  "category": "cereal",
+  "pack_shape": "cereal_box",
+  "layout_id": "tetra_panel",
+  "colours": {
+    "background": "#FCE7F3",
+    "accent": "#BE185D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Kalam",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "28712287975444",
+  "veg_mark": "veg",
+  "net_qty_value": "400",
+  "net_qty_unit": "g",
+  "serving_size_g": "40",
+  "servings_per_pack": "10.0",
+  "mrp_inr": "120.00",
+  "mfd_date": "2026-09-11",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2609340",
+  "manufacturer": "Biskoot Bros Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-5502",
+  "ingredients": [
+    {
+      "name": "Wholegrain Oats",
+      "pct": "48",
+      "ins_codes": []
+    },
+    {
+      "name": "Corn Grit",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Malt Extract",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Colour (Beta-Carotene)",
+      "pct": null,
+      "ins_codes": [
+        "INS 160a"
+      ]
+    }
+  ],
+  "allergens": [
+    "Wheat"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "353.3",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "9.07",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "71.57",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "12.41",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "9.67",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "2.65",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.65",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "649.5",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "141.32",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "3.63",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "28.63",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "4.96",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "3.87",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "1.06",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.26",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "259.80",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "7.1",
+      "total_sugars": "9.9",
+      "added_sugars": "7.7",
+      "total_fat": "1.6",
+      "sat_fat": "1.2",
+      "trans_fat": "0.0",
+      "sodium": "13.0"
+    }
+  },
+  "claims": [
+    "High in Fibre",
+    "Wholegrain Goodness"
+  ],
+  "allow_inconsistent": false
+}

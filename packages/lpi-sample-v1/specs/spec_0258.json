@@ -1,0 +1,44 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. R. Sample, MBBS",
+  "reg_no": "DEMO-25482",
+  "patient_pseudonym": "Specimen Patient #283",
+  "age": 47,
+  "rx_date": "2026-11-25",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-1-1",
+      "food_relation": "before food",
+      "days": 5
+    },
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "after food",
+      "days": 10
+    },
+    {
+      "name": "Vitamin C (Ascorbic Acid)",
+      "strength": "500 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "before food",
+      "days": 3
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "0-1-0",
+      "food_relation": "before food",
+      "days": 3
+    }
+  ],
+  "advice": [
+    "Avoid chilled beverages for 3 days"
+  ],
+  "follow_up_date": "2026-12-09",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

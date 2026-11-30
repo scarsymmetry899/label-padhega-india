@@ -1,0 +1,42 @@
+{
+  "restaurant": "Dakshin Tiffin House",
+  "address": "5 Cathedral Road, Chennai 600086",
+  "gstin": "33TQJIF9259M3Z4",
+  "invoice_no": "LPI/2611/4035",
+  "bill_date": "2026-11-22",
+  "layout_id": "thermal_58mm",
+  "items": [
+    {
+      "name": "Filter Coffee",
+      "qty": 1,
+      "rate": "50.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Idli Vada Combo",
+      "qty": 3,
+      "rate": "75.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Butter Naan",
+      "qty": 1,
+      "rate": "60.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Fresh Lime Soda",
+      "qty": 3,
+      "rate": "80.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": null,
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "14.38",
+  "sgst_amount": "14.38",
+  "round_off": "0.24",
+  "total": "604.00"
+}

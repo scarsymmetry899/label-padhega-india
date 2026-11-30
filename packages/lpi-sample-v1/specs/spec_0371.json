@@ -1,0 +1,172 @@
+{
+  "brand": "Namkeen Nagar",
+  "product_name": "Tangy Tomato Wafers",
+  "category": "chips",
+  "pack_shape": "pillow_pouch",
+  "layout_id": "tiny_pouch",
+  "colours": {
+    "background": "#FCE7F3",
+    "accent": "#BE185D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Baloo 2",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "13138168140943",
+  "veg_mark": "veg",
+  "net_qty_value": "30",
+  "net_qty_unit": "g",
+  "serving_size_g": "20",
+  "servings_per_pack": "1.5",
+  "mrp_inr": "10.00",
+  "mfd_date": "2026-10-17",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2610371",
+  "manufacturer": "Swad Sagar Foods Pvt. Ltd., Unit 9, Sanand GIDC Phase II, Ahmedabad, Gujarat 382110",
+  "customer_care": "1800-102-9883",
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "pct": "26",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palmolein)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Spices & Condiments",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Acidity Regulator (Citric Acid)",
+      "pct": null,
+      "ins_codes": [
+        "INS 330"
+      ]
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Inosinate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 631"
+      ]
+    }
+  ],
+  "allergens": [
+    "Mustard"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "2392.0",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "5.79",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "61.28",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "5.60",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "4.71",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "35.54",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "14.12",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.20",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "842.9",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "478.40",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "1.16",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "12.26",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "1.12",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.94",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "7.11",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "2.82",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.04",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "168.58",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.7",
+      "total_sugars": "2.2",
+      "added_sugars": "1.9",
+      "total_fat": "10.6",
+      "sat_fat": "12.8",
+      "trans_fat": "2.0",
+      "sodium": "8.4"
+    }
+  },
+  "claims": [
+    "0g Trans Fat",
+    "Crispy Kettle Style"
+  ],
+  "allow_inconsistent": false
+}

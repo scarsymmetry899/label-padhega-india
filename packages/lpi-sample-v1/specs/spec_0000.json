@@ -1,0 +1,178 @@
+{
+  "brand": "Crunchy Chacha",
+  "product_name": "Atta Digestive Marie",
+  "category": "biscuits",
+  "pack_shape": "biscuit_wrapper",
+  "layout_id": "vertical_table",
+  "colours": {
+    "background": "#ECFDF5",
+    "accent": "#1E8E3E",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en",
+  "fssai_lic_no": "16599580097461",
+  "veg_mark": "veg",
+  "net_qty_value": "75",
+  "net_qty_unit": "g",
+  "serving_size_g": "25",
+  "servings_per_pack": "3.0",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-11-12",
+  "best_before": "12 months from manufacture",
+  "batch_no": "LPI2611755",
+  "manufacturer": "Gharana Grains Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-4750",
+  "ingredients": [
+    {
+      "name": "Refined Wheat Flour (Maida)",
+      "pct": "34",
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palm)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Invert Sugar Syrup",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Raising Agent (Sodium Carbonate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 500(i)"
+      ]
+    },
+    {
+      "name": "Antioxidant (BHA)",
+      "pct": null,
+      "ins_codes": [
+        "INS 320"
+      ]
+    }
+  ],
+  "allergens": [
+    "Nuts",
+    "Milk"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "413.7",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "6.6",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "66.1",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "20.4",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "12.9",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "14.7",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "8.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "490.5",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "103.4",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.7",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "16.5",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "5.1",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "3.2",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "3.7",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "2.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "122.6",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.2",
+      "total_sugars": "10.2",
+      "added_sugars": "6.4",
+      "total_fat": "5.5",
+      "sat_fat": "9.1",
+      "trans_fat": "5.0",
+      "sodium": "6.1"
+    }
+  },
+  "claims": [
+    "Source of Fibre",
+    "Contains Added Flavours"
+  ],
+  "allow_inconsistent": false
+}

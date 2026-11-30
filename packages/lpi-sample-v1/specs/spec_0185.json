@@ -1,0 +1,177 @@
+{
+  "brand": "Chai Pe Chips",
+  "product_name": "Alphonso Mango Nectar",
+  "category": "juices",
+  "pack_shape": "tetra_pack",
+  "layout_id": "tetra_panel",
+  "colours": {
+    "background": "#FCE7F3",
+    "accent": "#BE185D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Kalam",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "26713817821126",
+  "veg_mark": "veg",
+  "net_qty_value": "250",
+  "net_qty_unit": "ml",
+  "serving_size_g": "250",
+  "servings_per_pack": "1.0",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-09-27",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2609827",
+  "manufacturer": "Crunchy Chacha Foods Pvt. Ltd., Block C-14, HSIIDC Kundli, Sonipat, Haryana 131028",
+  "customer_care": "1800-102-5971",
+  "ingredients": [
+    {
+      "name": "Water",
+      "pct": "43",
+      "ins_codes": []
+    },
+    {
+      "name": "Fruit Pulp Concentrate",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Antioxidant (TBHQ)",
+      "pct": null,
+      "ins_codes": [
+        "INS 319"
+      ]
+    },
+    {
+      "name": "Antioxidant (BHA)",
+      "pct": null,
+      "ins_codes": [
+        "INS 320"
+      ]
+    },
+    {
+      "name": "Thickener (Guar Gum)",
+      "pct": null,
+      "ins_codes": [
+        "INS 412"
+      ]
+    }
+  ],
+  "allergens": [],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "46.1",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.7",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "10.1",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "8.9",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "7.5",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "40.6",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "115.3",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.8",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "25.3",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "22.3",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "18.8",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.5",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.5",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "101.5",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.8",
+      "total_sugars": "44.6",
+      "added_sugars": "37.6",
+      "total_fat": "0.7",
+      "sat_fat": "0.0",
+      "trans_fat": "25.0",
+      "sodium": "5.1"
+    }
+  },
+  "claims": [
+    "Rich in Vitamin C",
+    "Serve Chilled"
+  ],
+  "allow_inconsistent": false
+}

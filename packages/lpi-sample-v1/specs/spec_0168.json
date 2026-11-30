@@ -1,0 +1,24 @@
+{
+  "clinic": "Swasthya Training Dispensary (Specimen)",
+  "doctor": "Dr. K. Specimen, MBBS, MD",
+  "reg_no": "DEMO-70625",
+  "patient_pseudonym": "Specimen Patient #419",
+  "age": 34,
+  "rx_date": "2026-11-13",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "before food",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Adequate hydration and rest",
+    "Monitor temperature twice daily"
+  ],
+  "follow_up_date": "2026-11-18",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

@@ -1,0 +1,143 @@
+{
+  "brand": "Chai Pe Chips",
+  "product_name": "A2 Desi Ghee",
+  "category": "ghee",
+  "pack_shape": "ghee_tin",
+  "layout_id": "horizontal_strip",
+  "colours": {
+    "background": "#FEF2F2",
+    "accent": "#D7263D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Baloo 2",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "18336664800813",
+  "veg_mark": "veg",
+  "net_qty_value": "200",
+  "net_qty_unit": "ml",
+  "serving_size_g": "15",
+  "servings_per_pack": "13.3",
+  "mrp_inr": "690.00",
+  "mfd_date": "2026-10-19",
+  "best_before": "12 months from manufacture",
+  "batch_no": "LPI2610344",
+  "manufacturer": "Mirchi Magic Foods Pvt. Ltd., Survey 18, KIADB Industrial Area, Peenya, Bengaluru 560058",
+  "customer_care": "1800-102-9267",
+  "ingredients": [
+    {
+      "name": "Milk Fat",
+      "pct": null,
+      "ins_codes": []
+    }
+  ],
+  "allergens": [
+    "Milk"
+  ],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "897.3",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.08",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "0.13",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "99.21",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "58.46",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.20",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "210.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "8.5",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "134.60",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.01",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "0.02",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "14.88",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "8.77",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.03",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "31.50",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "1.28",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.7",
+      "total_sugars": "0.0",
+      "added_sugars": "0.0",
+      "total_fat": "22.2",
+      "sat_fat": "39.9",
+      "trans_fat": "1.5",
+      "sodium": "0.1"
+    }
+  },
+  "claims": [
+    "Rich Aroma",
+    "Granular Texture"
+  ],
+  "allow_inconsistent": false
+}

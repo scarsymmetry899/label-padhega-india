@@ -1,0 +1,176 @@
+{
+  "brand": "Chai Pe Chips",
+  "product_name": "Khatta Meetha Mix",
+  "category": "namkeen",
+  "pack_shape": "pillow_pouch",
+  "layout_id": "horizontal_strip",
+  "colours": {
+    "background": "#ECFDF5",
+    "accent": "#1E8E3E",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Kalam",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "27460520106108",
+  "veg_mark": "veg",
+  "net_qty_value": "200",
+  "net_qty_unit": "g",
+  "serving_size_g": "25",
+  "servings_per_pack": "8.0",
+  "mrp_inr": "45.00",
+  "mfd_date": "2026-11-02",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2611583",
+  "manufacturer": "Tiffin Tales Foods Pvt. Ltd., Block C-14, HSIIDC Kundli, Sonipat, Haryana 131028",
+  "customer_care": "1800-102-8515",
+  "ingredients": [
+    {
+      "name": "Gram Flour (Besan)",
+      "pct": "53",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palmolein)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Moth Bean Flour",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Spices",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Antioxidant (Ascorbic Acid)",
+      "pct": null,
+      "ins_codes": [
+        "INS 300"
+      ]
+    },
+    {
+      "name": "Colour (Sulphite Ammonia Caramel)",
+      "pct": null,
+      "ins_codes": [
+        "INS 150d"
+      ]
+    }
+  ],
+  "allergens": [
+    "Mustard"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "583.9",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "15.32",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "54.64",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "7.54",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "6.34",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "33.76",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "15.39",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "616.8",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "145.98",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "3.83",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "13.66",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "1.89",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "1.59",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "8.44",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "3.85",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "154.20",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "7.3",
+      "total_sugars": "3.8",
+      "added_sugars": "3.2",
+      "total_fat": "12.6",
+      "sat_fat": "17.5",
+      "trans_fat": "0.0",
+      "sodium": "7.7"
+    }
+  },
+  "claims": [
+    "Authentic Desi Crunch"
+  ],
+  "allow_inconsistent": false
+}

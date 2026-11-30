@@ -1,0 +1,52 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-82830",
+  "patient_pseudonym": "Specimen Patient #441",
+  "age": 54,
+  "rx_date": "2026-11-02",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "before food",
+      "days": 5
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "0-1-0",
+      "food_relation": "any time",
+      "days": 5
+    },
+    {
+      "name": "Dextromethorphan Syrup",
+      "strength": "10 ml",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 7
+    },
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 3
+    },
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "before food",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Adequate hydration and rest",
+    "Avoid chilled beverages for 3 days"
+  ],
+  "follow_up_date": "2026-11-07",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

@@ -1,0 +1,42 @@
+{
+  "restaurant": "Darshini Express",
+  "address": "12 MG Road, Bengaluru 560001",
+  "gstin": "29NJYRN3457Q4ZB",
+  "invoice_no": "LPI/2611/1355",
+  "bill_date": "2026-11-18",
+  "layout_id": "thermal_80mm",
+  "items": [
+    {
+      "name": "Paneer Tikka",
+      "qty": 1,
+      "rate": "314.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Gulab Jamun (2 pcs)",
+      "qty": 2,
+      "rate": "60.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Tandoori Roti",
+      "qty": 2,
+      "rate": "31.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Butter Naan",
+      "qty": 2,
+      "rate": "73.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": null,
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "16.05",
+  "sgst_amount": "16.05",
+  "round_off": "-0.10",
+  "total": "674.00"
+}

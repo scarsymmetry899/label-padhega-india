@@ -1,0 +1,42 @@
+{
+  "restaurant": "Chai & Chaat Bhavan",
+  "address": "44 Connaught Circus, New Delhi 110001",
+  "gstin": "07AFOKM0580H1ZK",
+  "invoice_no": "LPI/2611/5741",
+  "bill_date": "2026-11-14",
+  "layout_id": "thermal_58mm",
+  "items": [
+    {
+      "name": "Gulab Jamun (2 pcs)",
+      "qty": 2,
+      "rate": "82.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Palak Paneer",
+      "qty": 2,
+      "rate": "257.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Paneer Tikka",
+      "qty": 1,
+      "rate": "276.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Veg Dum Biryani",
+      "qty": 2,
+      "rate": "237.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": null,
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "35.70",
+  "sgst_amount": "35.70",
+  "round_off": "-0.40",
+  "total": "1499.00"
+}

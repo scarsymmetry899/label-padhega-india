@@ -1,0 +1,173 @@
+{
+  "brand": "Crunchy Chacha",
+  "product_name": "Tangy Tomato Wafers",
+  "category": "chips",
+  "pack_shape": "pillow_pouch",
+  "layout_id": "tiny_pouch",
+  "colours": {
+    "background": "#EFF6FF",
+    "accent": "#2F5DA8",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "17088819975940",
+  "veg_mark": "veg",
+  "net_qty_value": "52",
+  "net_qty_unit": "g",
+  "serving_size_g": "30",
+  "servings_per_pack": "1.7",
+  "mrp_inr": "10.00",
+  "mfd_date": "2026-09-27",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2609317",
+  "manufacturer": "Chai Pe Chips Foods Pvt. Ltd., Survey 18, KIADB Industrial Area, Peenya, Bengaluru 560058",
+  "customer_care": "1800-102-9933",
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "pct": "50",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palmolein)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Spices & Condiments",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Acidity Regulator (Sodium Citrate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 331"
+      ]
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Inosinate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 631"
+      ]
+    }
+  ],
+  "allergens": [
+    "Nuts",
+    "Mustard"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "1956.0",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "7.14",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "51.96",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "1.46",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.71",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "27.01",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "9.88",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.10",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "1054.0",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "586.80",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "2.14",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "15.59",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.44",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.21",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "8.10",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "2.96",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.03",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "316.20",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "7.0",
+      "total_sugars": "0.9",
+      "added_sugars": "0.4",
+      "total_fat": "12.1",
+      "sat_fat": "13.5",
+      "trans_fat": "1.5",
+      "sodium": "15.8"
+    }
+  },
+  "claims": [
+    "0g Trans Fat",
+    "Crispy Kettle Style"
+  ],
+  "allow_inconsistent": false
+}

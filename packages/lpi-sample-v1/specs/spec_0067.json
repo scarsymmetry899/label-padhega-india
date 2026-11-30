@@ -1,0 +1,72 @@
+{
+  "restaurant": "Dakshin Tiffin House",
+  "address": "5 Cathedral Road, Chennai 600086",
+  "gstin": "33DPSYP6646M2ZF",
+  "invoice_no": "LPI/2610/1689",
+  "bill_date": "2026-10-28",
+  "layout_id": "thermal_80mm",
+  "items": [
+    {
+      "name": "Butter Naan",
+      "qty": 2,
+      "rate": "69.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Mango Lassi",
+      "qty": 1,
+      "rate": "115.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Filter Coffee",
+      "qty": 3,
+      "rate": "60.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Gulab Jamun (2 pcs)",
+      "qty": 1,
+      "rate": "94.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Dal Makhani",
+      "qty": 1,
+      "rate": "194.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Chole Bhature",
+      "qty": 3,
+      "rate": "159.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Masala Dosa",
+      "qty": 2,
+      "rate": "86.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Fresh Lime Soda",
+      "qty": 3,
+      "rate": "80.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Paneer Tikka",
+      "qty": 2,
+      "rate": "279.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": null,
+  "discount": "50.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "52.95",
+  "sgst_amount": "52.95",
+  "round_off": "0.10",
+  "total": "2224.00"
+}

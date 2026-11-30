@@ -1,0 +1,163 @@
+{
+  "brand": "Gharana Grains",
+  "product_name": "Alphonso Mango Nectar",
+  "category": "juices",
+  "pack_shape": "tetra_pack",
+  "layout_id": "tetra_panel",
+  "colours": {
+    "background": "#EFF6FF",
+    "accent": "#2F5DA8",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Baloo 2",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "25748647503205",
+  "veg_mark": "veg",
+  "net_qty_value": "250",
+  "net_qty_unit": "ml",
+  "serving_size_g": "250",
+  "servings_per_pack": "1.0",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-11-09",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2611465",
+  "manufacturer": "Mirchi Magic Foods Pvt. Ltd., Survey 18, KIADB Industrial Area, Peenya, Bengaluru 560058",
+  "customer_care": "1800-102-7343",
+  "ingredients": [
+    {
+      "name": "Water",
+      "pct": "31",
+      "ins_codes": []
+    },
+    {
+      "name": "Fruit Pulp Concentrate",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Antioxidant (TBHQ)",
+      "pct": null,
+      "ins_codes": [
+        "INS 319"
+      ]
+    }
+  ],
+  "allergens": [],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "55.1",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.14",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "13.51",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "12.55",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "9.18",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.23",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.02",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.20",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "57.4",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "137.75",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.35",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "33.78",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "31.38",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "22.95",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.58",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.05",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.50",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "143.50",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.9",
+      "total_sugars": "62.8",
+      "added_sugars": "45.9",
+      "total_fat": "0.9",
+      "sat_fat": "0.2",
+      "trans_fat": "25.0",
+      "sodium": "7.2"
+    }
+  },
+  "claims": [
+    "Rich in Vitamin C",
+    "Serve Chilled"
+  ],
+  "allow_inconsistent": false
+}

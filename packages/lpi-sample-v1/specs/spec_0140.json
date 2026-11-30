@@ -1,0 +1,170 @@
+{
+  "brand": "Mirchi Magic",
+  "product_name": "Pink Guava Sip",
+  "category": "juices",
+  "pack_shape": "tetra_pack",
+  "layout_id": "tetra_panel",
+  "colours": {
+    "background": "#FFF7ED",
+    "accent": "#FF8C42",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Baloo 2",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en",
+  "fssai_lic_no": "15786262419031",
+  "veg_mark": "veg",
+  "net_qty_value": "180",
+  "net_qty_unit": "ml",
+  "serving_size_g": "200",
+  "servings_per_pack": "0.9",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-09-25",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2609834",
+  "manufacturer": "Desi Dabba Foods Pvt. Ltd., Block C-14, HSIIDC Kundli, Sonipat, Haryana 131028",
+  "customer_care": "1800-102-7505",
+  "ingredients": [
+    {
+      "name": "Water",
+      "pct": "51",
+      "ins_codes": []
+    },
+    {
+      "name": "Fruit Pulp Concentrate",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Antioxidant (BHA)",
+      "pct": null,
+      "ins_codes": [
+        "INS 320"
+      ]
+    },
+    {
+      "name": "Acidity Regulator (Malic Acid)",
+      "pct": null,
+      "ins_codes": [
+        "INS 296"
+      ]
+    }
+  ],
+  "allergens": [],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "65.8",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.3",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "15.7",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "14.5",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "5.9",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "47.7",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "131.6",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.6",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "31.4",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "29.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "11.8",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.4",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.4",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "95.4",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.6",
+      "total_sugars": "58.0",
+      "added_sugars": "23.6",
+      "total_fat": "0.6",
+      "sat_fat": "0.0",
+      "trans_fat": "20.0",
+      "sodium": "4.8"
+    }
+  },
+  "claims": [
+    "Rich in Vitamin C",
+    "Serve Chilled"
+  ],
+  "allow_inconsistent": false
+}

@@ -1,0 +1,143 @@
+{
+  "brand": "Masala Mantra",
+  "product_name": "Danedar Cow Ghee",
+  "category": "ghee",
+  "pack_shape": "ghee_tin",
+  "layout_id": "tetra_panel",
+  "colours": {
+    "background": "#FEF2F2",
+    "accent": "#D7263D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Kalam",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "24511782605330",
+  "veg_mark": "veg",
+  "net_qty_value": "500",
+  "net_qty_unit": "ml",
+  "serving_size_g": "10",
+  "servings_per_pack": "50.0",
+  "mrp_inr": "690.00",
+  "mfd_date": "2026-09-29",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2609440",
+  "manufacturer": "Tiffin Tales Foods Pvt. Ltd., Block C-14, HSIIDC Kundli, Sonipat, Haryana 131028",
+  "customer_care": "1800-102-1657",
+  "ingredients": [
+    {
+      "name": "Milk Fat",
+      "pct": null,
+      "ins_codes": []
+    }
+  ],
+  "allergens": [
+    "Milk"
+  ],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "895.5",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.03",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "0.01",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "99.07",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "58.60",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "210.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "9.7",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "89.55",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "9.91",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "5.86",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "21.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "0.97",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "4.5",
+      "total_sugars": "0.0",
+      "added_sugars": "0.0",
+      "total_fat": "14.8",
+      "sat_fat": "26.6",
+      "trans_fat": "0.0",
+      "sodium": "0.0"
+    }
+  },
+  "claims": [
+    "Rich Aroma",
+    "Granular Texture"
+  ],
+  "allow_inconsistent": false
+}

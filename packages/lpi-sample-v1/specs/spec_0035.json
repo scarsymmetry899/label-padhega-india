@@ -1,0 +1,171 @@
+{
+  "brand": "Desi Dabba",
+  "product_name": "Curry Tadka Noodles",
+  "category": "noodles",
+  "pack_shape": "noodle_pack",
+  "layout_id": "tiny_pouch",
+  "colours": {
+    "background": "#FEF2F2",
+    "accent": "#D7263D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Roboto Condensed",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "14233092989963",
+  "veg_mark": "veg",
+  "net_qty_value": "280",
+  "net_qty_unit": "g",
+  "serving_size_g": "70",
+  "servings_per_pack": "4.0",
+  "mrp_inr": "56.00",
+  "mfd_date": "2026-10-24",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2610970",
+  "manufacturer": "Desi Dabba Foods Pvt. Ltd., Plot 7, IDA Uppal, Hyderabad, Telangana 500039",
+  "customer_care": "1800-102-6740",
+  "ingredients": [
+    {
+      "name": "Wheat Flour (Atta)",
+      "pct": "58",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palm)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Mixed Spices",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Dehydrated Vegetables",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Guanylate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 627"
+      ]
+    }
+  ],
+  "allergens": [
+    "Milk",
+    "Sesame"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "411.4",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "8.01",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "61.32",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "3.99",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "3.29",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "15.99",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "8.37",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.10",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "851.2",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "287.98",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "5.61",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "42.92",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "2.79",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "2.30",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "11.19",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "5.86",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.07",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "595.84",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "14.4",
+      "total_sugars": "5.6",
+      "added_sugars": "4.6",
+      "total_fat": "16.7",
+      "sat_fat": "26.6",
+      "trans_fat": "3.5",
+      "sodium": "29.8"
+    }
+  },
+  "claims": [
+    "With Real Spices",
+    "Source of Iron"
+  ],
+  "allow_inconsistent": false
+}

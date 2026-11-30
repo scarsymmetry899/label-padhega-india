@@ -1,0 +1,51 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. K. Specimen, MBBS, MD",
+  "reg_no": "DEMO-44004",
+  "patient_pseudonym": "Specimen Patient #262",
+  "age": 65,
+  "rx_date": "2026-11-17",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 7
+    },
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "with food",
+      "days": 10
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "0-1-0",
+      "food_relation": "any time",
+      "days": 5
+    },
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-1-1",
+      "food_relation": "before food",
+      "days": 5
+    },
+    {
+      "name": "Oral Rehydration Salts (ORS)",
+      "strength": "21.8 g sachet",
+      "dose_pattern": "1-1-1",
+      "food_relation": "before food",
+      "days": 7
+    }
+  ],
+  "advice": [
+    "Complete full course as directed"
+  ],
+  "follow_up_date": "2026-12-01",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

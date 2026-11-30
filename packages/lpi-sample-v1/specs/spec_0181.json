@@ -1,0 +1,177 @@
+{
+  "brand": "Mirchi Magic",
+  "product_name": "Ragi Millet Crunch",
+  "category": "cereal",
+  "pack_shape": "cereal_box",
+  "layout_id": "horizontal_strip",
+  "colours": {
+    "background": "#EFF6FF",
+    "accent": "#2F5DA8",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Roboto Condensed",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "26745186952003",
+  "veg_mark": "veg",
+  "net_qty_value": "400",
+  "net_qty_unit": "g",
+  "serving_size_g": "40",
+  "servings_per_pack": "10.0",
+  "mrp_inr": "240.00",
+  "mfd_date": "2026-10-23",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2610393",
+  "manufacturer": "Namkeen Nagar Foods Pvt. Ltd., Plot 7, IDA Uppal, Hyderabad, Telangana 500039",
+  "customer_care": "1800-102-5772",
+  "ingredients": [
+    {
+      "name": "Wholegrain Oats",
+      "pct": "62",
+      "ins_codes": []
+    },
+    {
+      "name": "Corn Grit",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Malt Extract",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Colour (Curcumin)",
+      "pct": null,
+      "ins_codes": [
+        "INS 100"
+      ]
+    },
+    {
+      "name": "Emulsifier (Soy Lecithin)",
+      "pct": null,
+      "ins_codes": [
+        "INS 322"
+      ]
+    }
+  ],
+  "allergens": [
+    "Mustard"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "348.5",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "13.9",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "64.7",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "6.1",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "4.1",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "4.1",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "1.3",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "357.5",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "139.4",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "5.6",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "25.9",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "2.4",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "1.6",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "1.6",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.5",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "143.0",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "7.0",
+      "total_sugars": "4.8",
+      "added_sugars": "3.2",
+      "total_fat": "2.4",
+      "sat_fat": "2.3",
+      "trans_fat": "0.0",
+      "sodium": "7.2"
+    }
+  },
+  "claims": [
+    "High in Fibre",
+    "Wholegrain Goodness"
+  ],
+  "allow_inconsistent": false
+}

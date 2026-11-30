@@ -1,0 +1,48 @@
+{
+  "restaurant": "Biryani Bazaar",
+  "address": "88 Jubilee Hills Road, Hyderabad 500033",
+  "gstin": "36YBFYR4345V1ZJ",
+  "invoice_no": "LPI/2611/3038",
+  "bill_date": "2026-11-10",
+  "layout_id": "thermal_58mm",
+  "items": [
+    {
+      "name": "Chole Bhature",
+      "qty": 2,
+      "rate": "132.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Fresh Lime Soda",
+      "qty": 3,
+      "rate": "50.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Mango Lassi",
+      "qty": 2,
+      "rate": "101.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Filter Coffee",
+      "qty": 1,
+      "rate": "42.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Palak Paneer",
+      "qty": 1,
+      "rate": "262.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": "5.0",
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "24.15",
+  "sgst_amount": "24.15",
+  "round_off": "-0.30",
+  "total": "1014.00"
+}

@@ -1,0 +1,48 @@
+{
+  "restaurant": "Dakshin Tiffin House",
+  "address": "5 Cathedral Road, Chennai 600086",
+  "gstin": "33KYKKL0731J1ZJ",
+  "invoice_no": "LPI/2611/2780",
+  "bill_date": "2026-11-09",
+  "layout_id": "thermal_58mm",
+  "items": [
+    {
+      "name": "Tandoori Roti",
+      "qty": 3,
+      "rate": "35.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Veg Dum Biryani",
+      "qty": 1,
+      "rate": "251.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Paneer Tikka",
+      "qty": 2,
+      "rate": "287.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Chole Bhature",
+      "qty": 1,
+      "rate": "144.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Fresh Lime Soda",
+      "qty": 2,
+      "rate": "76.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": "5.0",
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "32.18",
+  "sgst_amount": "32.18",
+  "round_off": "0.34",
+  "total": "1352.00"
+}

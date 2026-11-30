@@ -1,0 +1,45 @@
+{
+  "clinic": "Swasthya Training Dispensary (Specimen)",
+  "doctor": "Dr. R. Sample, MBBS",
+  "reg_no": "DEMO-67460",
+  "patient_pseudonym": "Specimen Patient #624",
+  "age": 68,
+  "rx_date": "2026-11-15",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "any time",
+      "days": 5
+    },
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "before food",
+      "days": 10
+    },
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-1-1",
+      "food_relation": "after food",
+      "days": 3
+    },
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 10
+    }
+  ],
+  "advice": [
+    "Monitor temperature twice daily",
+    "Adequate hydration and rest"
+  ],
+  "follow_up_date": "2026-11-29",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

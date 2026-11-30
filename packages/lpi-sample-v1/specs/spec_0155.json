@@ -1,0 +1,172 @@
+{
+  "brand": "Crunchy Chacha",
+  "product_name": "Classic Salted Potato Chips",
+  "category": "chips",
+  "pack_shape": "pillow_pouch",
+  "layout_id": "tiny_pouch",
+  "colours": {
+    "background": "#FCE7F3",
+    "accent": "#BE185D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "11119572683516",
+  "veg_mark": "veg",
+  "net_qty_value": "30",
+  "net_qty_unit": "g",
+  "serving_size_g": "20",
+  "servings_per_pack": "1.5",
+  "mrp_inr": "35.00",
+  "mfd_date": "2026-10-27",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2610611",
+  "manufacturer": "Crunchy Chacha Foods Pvt. Ltd., Plot 7, IDA Uppal, Hyderabad, Telangana 500039",
+  "customer_care": "1800-102-9915",
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "pct": "40",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palmolein)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Spices & Condiments",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Acidity Regulator (Sodium Citrate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 331"
+      ]
+    },
+    {
+      "name": "Anticaking Agent (Silicon Dioxide)",
+      "pct": null,
+      "ins_codes": [
+        "INS 551"
+      ]
+    }
+  ],
+  "allergens": [
+    "Milk"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "2085.7",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "6.47",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "57.97",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "5.06",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "2.32",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "27.65",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "10.70",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "1181.2",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "417.14",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "1.29",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "11.59",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "1.01",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.46",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "5.53",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "2.14",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "236.24",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.0",
+      "total_sugars": "2.0",
+      "added_sugars": "0.9",
+      "total_fat": "8.3",
+      "sat_fat": "9.7",
+      "trans_fat": "0.0",
+      "sodium": "11.8"
+    }
+  },
+  "claims": [
+    "0g Trans Fat",
+    "Crispy Kettle Style"
+  ],
+  "allow_inconsistent": false
+}

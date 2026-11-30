@@ -1,0 +1,170 @@
+{
+  "brand": "Mirchi Magic",
+  "product_name": "2-Min Masala Noodles",
+  "category": "noodles",
+  "pack_shape": "noodle_pack",
+  "layout_id": "tiny_pouch",
+  "colours": {
+    "background": "#FFF8E7",
+    "accent": "#F2B705",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "10134355035638",
+  "veg_mark": "veg",
+  "net_qty_value": "140",
+  "net_qty_unit": "g",
+  "serving_size_g": "70",
+  "servings_per_pack": "2.0",
+  "mrp_inr": "56.00",
+  "mfd_date": "2026-09-29",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2609725",
+  "manufacturer": "Biskoot Bros Foods Pvt. Ltd., Block C-14, HSIIDC Kundli, Sonipat, Haryana 131028",
+  "customer_care": "1800-102-3551",
+  "ingredients": [
+    {
+      "name": "Wheat Flour (Atta)",
+      "pct": "63",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palm)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Mixed Spices",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Dehydrated Vegetables",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Raising Agent (Sodium Carbonate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 500(i)"
+      ]
+    }
+  ],
+  "allergens": [
+    "Nuts"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "441.3",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "9.95",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "61.81",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "3.57",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "1.44",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "16.48",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "7.48",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.20",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "756.3",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "308.91",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "6.97",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "43.27",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "2.50",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "1.01",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "11.54",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "5.24",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.14",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "529.41",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "15.4",
+      "total_sugars": "5.0",
+      "added_sugars": "2.0",
+      "total_fat": "17.2",
+      "sat_fat": "23.8",
+      "trans_fat": "7.0",
+      "sodium": "26.5"
+    }
+  },
+  "claims": [
+    "With Real Spices",
+    "Source of Iron"
+  ],
+  "allow_inconsistent": false
+}

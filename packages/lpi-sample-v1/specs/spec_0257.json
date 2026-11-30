@@ -1,0 +1,48 @@
+{
+  "restaurant": "Dakshin Tiffin House",
+  "address": "5 Cathedral Road, Chennai 600086",
+  "gstin": "33ZVEHH5705D3ZU",
+  "invoice_no": "LPI/2611/4988",
+  "bill_date": "2026-11-10",
+  "layout_id": "thermal_80mm",
+  "items": [
+    {
+      "name": "Palak Paneer",
+      "qty": 1,
+      "rate": "270.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Paneer Tikka",
+      "qty": 3,
+      "rate": "305.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Gulab Jamun (2 pcs)",
+      "qty": 1,
+      "rate": "85.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Dal Makhani",
+      "qty": 2,
+      "rate": "215.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Veg Dum Biryani",
+      "qty": 2,
+      "rate": "265.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": null,
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "55.75",
+  "sgst_amount": "55.75",
+  "round_off": "0.50",
+  "total": "2342.00"
+}

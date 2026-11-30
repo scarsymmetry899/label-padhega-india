@@ -1,0 +1,143 @@
+{
+  "brand": "Gharana Grains",
+  "product_name": "A2 Desi Ghee",
+  "category": "ghee",
+  "pack_shape": "ghee_tin",
+  "layout_id": "horizontal_strip",
+  "colours": {
+    "background": "#FFF7ED",
+    "accent": "#FF8C42",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Kalam",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "25081448405618",
+  "veg_mark": "veg",
+  "net_qty_value": "1000",
+  "net_qty_unit": "ml",
+  "serving_size_g": "15",
+  "servings_per_pack": "66.7",
+  "mrp_inr": "360.00",
+  "mfd_date": "2026-09-22",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2609791",
+  "manufacturer": "Mirchi Magic Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-8124",
+  "ingredients": [
+    {
+      "name": "Milk Fat",
+      "pct": null,
+      "ins_codes": []
+    }
+  ],
+  "allergens": [
+    "Milk"
+  ],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "911.3",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "99.1",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "63.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "210.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "9.6",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "136.7",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "14.9",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "9.5",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "31.5",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "1.4",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.8",
+      "total_sugars": "0.0",
+      "added_sugars": "0.0",
+      "total_fat": "22.2",
+      "sat_fat": "43.2",
+      "trans_fat": "0.0",
+      "sodium": "0.1"
+    }
+  },
+  "claims": [
+    "Rich Aroma",
+    "Granular Texture"
+  ],
+  "allow_inconsistent": false
+}

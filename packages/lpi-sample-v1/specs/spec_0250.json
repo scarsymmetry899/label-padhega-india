@@ -1,0 +1,177 @@
+{
+  "brand": "Tiffin Tales",
+  "product_name": "Moong Dal Crunch",
+  "category": "namkeen",
+  "pack_shape": "pillow_pouch",
+  "layout_id": "tetra_panel",
+  "colours": {
+    "background": "#EFF6FF",
+    "accent": "#2F5DA8",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "20463226298959",
+  "veg_mark": "veg",
+  "net_qty_value": "400",
+  "net_qty_unit": "g",
+  "serving_size_g": "30",
+  "servings_per_pack": "13.3",
+  "mrp_inr": "60.00",
+  "mfd_date": "2026-09-19",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2609585",
+  "manufacturer": "Mirchi Magic Foods Pvt. Ltd., Survey 18, KIADB Industrial Area, Peenya, Bengaluru 560058",
+  "customer_care": "1800-102-2135",
+  "ingredients": [
+    {
+      "name": "Gram Flour (Besan)",
+      "pct": "53",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palmolein)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Moth Bean Flour",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Spices",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Colour (Beta-Carotene)",
+      "pct": null,
+      "ins_codes": [
+        "INS 160a"
+      ]
+    },
+    {
+      "name": "Acidity Regulator (Sodium Citrate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 331"
+      ]
+    }
+  ],
+  "allergens": [
+    "Mustard",
+    "Wheat"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "2266.5",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "10.56",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "56.89",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "2.74",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "1.38",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "29.21",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "13.89",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "1131.9",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "679.95",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "3.17",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "17.07",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.82",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.41",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "8.76",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "4.17",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "339.57",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "8.1",
+      "total_sugars": "1.6",
+      "added_sugars": "0.8",
+      "total_fat": "13.1",
+      "sat_fat": "19.0",
+      "trans_fat": "0.0",
+      "sodium": "17.0"
+    }
+  },
+  "claims": [
+    "Authentic Desi Crunch"
+  ],
+  "allow_inconsistent": false
+}

@@ -1,0 +1,177 @@
+{
+  "brand": "Namkeen Nagar",
+  "product_name": "Roasted Almond Milk Bar",
+  "category": "chocolate",
+  "pack_shape": "bar_wrapper",
+  "layout_id": "side_seam",
+  "colours": {
+    "background": "#FCE7F3",
+    "accent": "#BE185D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Kalam",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "10408334230239",
+  "veg_mark": "veg",
+  "net_qty_value": "110",
+  "net_qty_unit": "g",
+  "serving_size_g": "25",
+  "servings_per_pack": "4.4",
+  "mrp_inr": "99.00",
+  "mfd_date": "2026-10-19",
+  "best_before": "12 months from manufacture",
+  "batch_no": "LPI2610277",
+  "manufacturer": "Desi Dabba Foods Pvt. Ltd., Plot 7, IDA Uppal, Hyderabad, Telangana 500039",
+  "customer_care": "1800-102-5816",
+  "ingredients": [
+    {
+      "name": "Sugar",
+      "pct": "38",
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Butter",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Milk Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Fat",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Emulsifier (Soy Lecithin)",
+      "pct": null,
+      "ins_codes": [
+        "INS 322"
+      ]
+    },
+    {
+      "name": "Emulsifier (Polyglycerol Polyricinoleate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 476"
+      ]
+    }
+  ],
+  "allergens": [
+    "Wheat",
+    "Mustard"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "479.2",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "8.14",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "52.15",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "36.33",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "22.60",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "27.45",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "13.99",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.10",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "154.0",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "119.80",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "2.04",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "13.04",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "9.08",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "5.65",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "6.86",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "3.50",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.03",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "38.50",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.0",
+      "total_sugars": "18.2",
+      "added_sugars": "11.3",
+      "total_fat": "10.2",
+      "sat_fat": "15.9",
+      "trans_fat": "1.5",
+      "sodium": "1.9"
+    }
+  },
+  "claims": [
+    "100% Sustainably Sourced Cocoa"
+  ],
+  "allow_inconsistent": false
+}

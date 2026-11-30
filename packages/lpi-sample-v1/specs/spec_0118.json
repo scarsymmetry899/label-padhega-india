@@ -1,0 +1,52 @@
+{
+  "clinic": "Swasthya Training Dispensary (Specimen)",
+  "doctor": "Dr. K. Specimen, MBBS, MD",
+  "reg_no": "DEMO-15468",
+  "patient_pseudonym": "Specimen Patient #737",
+  "age": 61,
+  "rx_date": "2026-11-05",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "before food",
+      "days": 7
+    },
+    {
+      "name": "Oral Rehydration Salts (ORS)",
+      "strength": "21.8 g sachet",
+      "dose_pattern": "1-0-1",
+      "food_relation": "with food",
+      "days": 10
+    },
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 10
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "before food",
+      "days": 5
+    },
+    {
+      "name": "Vitamin C (Ascorbic Acid)",
+      "strength": "500 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 3
+    }
+  ],
+  "advice": [
+    "Complete full course as directed",
+    "Avoid chilled beverages for 3 days"
+  ],
+  "follow_up_date": "2026-11-12",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

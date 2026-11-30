@@ -1,0 +1,177 @@
+{
+  "brand": "Crunchy Chacha",
+  "product_name": "Nimbu Masala Cooler",
+  "category": "juices",
+  "pack_shape": "tetra_pack",
+  "layout_id": "tetra_panel",
+  "colours": {
+    "background": "#ECFDF5",
+    "accent": "#1E8E3E",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Baloo 2",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "26160831132015",
+  "veg_mark": "veg",
+  "net_qty_value": "250",
+  "net_qty_unit": "ml",
+  "serving_size_g": "250",
+  "servings_per_pack": "1.0",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-10-31",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2610592",
+  "manufacturer": "Mirchi Magic Foods Pvt. Ltd., Unit 9, Sanand GIDC Phase II, Ahmedabad, Gujarat 382110",
+  "customer_care": "1800-102-6382",
+  "ingredients": [
+    {
+      "name": "Water",
+      "pct": "61",
+      "ins_codes": []
+    },
+    {
+      "name": "Fruit Pulp Concentrate",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Acidity Regulator (Sodium Citrate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 331"
+      ]
+    },
+    {
+      "name": "Antioxidant (Ascorbic Acid)",
+      "pct": null,
+      "ins_codes": [
+        "INS 300"
+      ]
+    },
+    {
+      "name": "Preservative (Sodium Benzoate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 211"
+      ]
+    }
+  ],
+  "allergens": [],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "55.0",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.40",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "12.97",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "11.93",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "5.48",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.11",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.01",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.10",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "91.0",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "137.50",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.00",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "32.43",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "29.83",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "13.70",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.28",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.03",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.25",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "227.50",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.9",
+      "total_sugars": "59.7",
+      "added_sugars": "27.4",
+      "total_fat": "0.4",
+      "sat_fat": "0.1",
+      "trans_fat": "12.5",
+      "sodium": "11.4"
+    }
+  },
+  "claims": [
+    "Rich in Vitamin C",
+    "Serve Chilled"
+  ],
+  "allow_inconsistent": false
+}

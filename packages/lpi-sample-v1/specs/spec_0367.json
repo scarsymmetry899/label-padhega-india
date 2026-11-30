@@ -1,0 +1,60 @@
+{
+  "restaurant": "Chai & Chaat Bhavan",
+  "address": "44 Connaught Circus, New Delhi 110001",
+  "gstin": "07AGNTR2581J2ZL",
+  "invoice_no": "LPI/2611/7569",
+  "bill_date": "2026-11-17",
+  "layout_id": "thermal_80mm",
+  "items": [
+    {
+      "name": "Idli Vada Combo",
+      "qty": 3,
+      "rate": "76.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Mango Lassi",
+      "qty": 1,
+      "rate": "114.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Veg Dum Biryani",
+      "qty": 2,
+      "rate": "248.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Chole Bhature",
+      "qty": 1,
+      "rate": "170.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Filter Coffee",
+      "qty": 3,
+      "rate": "37.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Gulab Jamun (2 pcs)",
+      "qty": 2,
+      "rate": "89.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Paneer Tikka",
+      "qty": 3,
+      "rate": "233.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": null,
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "49.90",
+  "sgst_amount": "49.90",
+  "round_off": "0.20",
+  "total": "2096.00"
+}

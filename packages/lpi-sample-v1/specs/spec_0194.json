@@ -1,0 +1,163 @@
+{
+  "brand": "Chai Pe Chips",
+  "product_name": "Pink Guava Sip",
+  "category": "juices",
+  "pack_shape": "tetra_pack",
+  "layout_id": "tetra_panel",
+  "colours": {
+    "background": "#FFF8E7",
+    "accent": "#F2B705",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "22207603560809",
+  "veg_mark": "veg",
+  "net_qty_value": "1000",
+  "net_qty_unit": "ml",
+  "serving_size_g": "200",
+  "servings_per_pack": "5.0",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-10-11",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2610364",
+  "manufacturer": "Gharana Grains Foods Pvt. Ltd., Survey 18, KIADB Industrial Area, Peenya, Bengaluru 560058",
+  "customer_care": "1800-102-1511",
+  "ingredients": [
+    {
+      "name": "Water",
+      "pct": "45",
+      "ins_codes": []
+    },
+    {
+      "name": "Fruit Pulp Concentrate",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Preservative (Sodium Benzoate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 211"
+      ]
+    }
+  ],
+  "allergens": [],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "48.6",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.56",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "10.88",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "9.76",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "7.14",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.18",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "88.6",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "97.20",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.12",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "21.76",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "19.52",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "14.28",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.36",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "177.20",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "4.9",
+      "total_sugars": "39.0",
+      "added_sugars": "28.6",
+      "total_fat": "0.5",
+      "sat_fat": "0.0",
+      "trans_fat": "0.0",
+      "sodium": "8.9"
+    }
+  },
+  "claims": [
+    "Rich in Vitamin C",
+    "Serve Chilled"
+  ],
+  "allow_inconsistent": false
+}

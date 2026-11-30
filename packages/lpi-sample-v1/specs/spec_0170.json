@@ -1,0 +1,184 @@
+{
+  "brand": "Namkeen Nagar",
+  "product_name": "Hot Garlic Atta Noodles",
+  "category": "noodles",
+  "pack_shape": "noodle_pack",
+  "layout_id": "two_column",
+  "colours": {
+    "background": "#FCE7F3",
+    "accent": "#BE185D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "15080670406008",
+  "veg_mark": "veg",
+  "net_qty_value": "280",
+  "net_qty_unit": "g",
+  "serving_size_g": "70",
+  "servings_per_pack": "4.0",
+  "mrp_inr": "28.00",
+  "mfd_date": "2026-10-15",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2610213",
+  "manufacturer": "Gharana Grains Foods Pvt. Ltd., Survey 18, KIADB Industrial Area, Peenya, Bengaluru 560058",
+  "customer_care": "1800-102-8556",
+  "ingredients": [
+    {
+      "name": "Wheat Flour (Atta)",
+      "pct": "60",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palm)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Mixed Spices",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Dehydrated Vegetables",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Disodium 5'-Ribonucleotides)",
+      "pct": null,
+      "ins_codes": [
+        "INS 635"
+      ]
+    },
+    {
+      "name": "Flavour Enhancer (Monosodium Glutamate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 621"
+      ]
+    },
+    {
+      "name": "Raising Agent (Ammonium Carbonate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 503(i)"
+      ]
+    }
+  ],
+  "allergens": [
+    "Nuts"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "1758.1",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "10.17",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "61.97",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "5.32",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "4.78",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "15.20",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "6.45",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "935.1",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "1230.67",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "7.12",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "43.38",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "3.72",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "3.35",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "10.64",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "4.52",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "654.57",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "14.7",
+      "total_sugars": "7.4",
+      "added_sugars": "6.7",
+      "total_fat": "15.9",
+      "sat_fat": "20.5",
+      "trans_fat": "0.0",
+      "sodium": "32.7"
+    }
+  },
+  "claims": [
+    "With Real Spices",
+    "Source of Iron"
+  ],
+  "allow_inconsistent": false
+}

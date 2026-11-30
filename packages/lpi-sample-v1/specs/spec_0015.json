@@ -1,0 +1,173 @@
+{
+  "brand": "Masala Mantra",
+  "product_name": "Chana Masala Blend",
+  "category": "masala",
+  "pack_shape": "masala_box",
+  "layout_id": "side_seam",
+  "colours": {
+    "background": "#EFF6FF",
+    "accent": "#2F5DA8",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Baloo 2",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "28918094109843",
+  "veg_mark": "veg",
+  "net_qty_value": "200",
+  "net_qty_unit": "g",
+  "serving_size_g": "10",
+  "servings_per_pack": "20.0",
+  "mrp_inr": "155.00",
+  "mfd_date": "2026-11-14",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2611612",
+  "manufacturer": "Tiffin Tales Foods Pvt. Ltd., Plot 7, IDA Uppal, Hyderabad, Telangana 500039",
+  "customer_care": "1800-102-7435",
+  "ingredients": [
+    {
+      "name": "Coriander",
+      "pct": "29",
+      "ins_codes": []
+    },
+    {
+      "name": "Cumin",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Red Chilli",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Turmeric",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Black Pepper",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Anticaking Agent (Silicon Dioxide)",
+      "pct": null,
+      "ins_codes": [
+        "INS 551"
+      ]
+    }
+  ],
+  "allergens": [],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "1494.1",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "11.23",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "49.00",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "5.41",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "2.93",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "14.08",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "4.42",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.20",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "3125.1",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "149.41",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "1.12",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "4.90",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.54",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.29",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "1.41",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.44",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.02",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "312.51",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "1.8",
+      "total_sugars": "1.1",
+      "added_sugars": "0.6",
+      "total_fat": "2.1",
+      "sat_fat": "2.0",
+      "trans_fat": "1.0",
+      "sodium": "15.6"
+    }
+  },
+  "claims": [
+    "100% Pure Spices",
+    "No Artificial Colour"
+  ],
+  "allow_inconsistent": false
+}

@@ -1,0 +1,185 @@
+{
+  "brand": "Gharana Grains",
+  "product_name": "Desi Masala Oats",
+  "category": "cereal",
+  "pack_shape": "cereal_box",
+  "layout_id": "horizontal_strip",
+  "colours": {
+    "background": "#FCE7F3",
+    "accent": "#BE185D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Kalam",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "20712225598446",
+  "veg_mark": "veg",
+  "net_qty_value": "250",
+  "net_qty_unit": "g",
+  "serving_size_g": "40",
+  "servings_per_pack": "6.3",
+  "mrp_inr": "120.00",
+  "mfd_date": "2026-10-11",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2610290",
+  "manufacturer": "Mirchi Magic Foods Pvt. Ltd., Plot 7, IDA Uppal, Hyderabad, Telangana 500039",
+  "customer_care": "1800-102-6889",
+  "ingredients": [
+    {
+      "name": "Wholegrain Oats",
+      "pct": "41",
+      "ins_codes": []
+    },
+    {
+      "name": "Corn Grit",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Malt Extract",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Colour (Sulphite Ammonia Caramel)",
+      "pct": null,
+      "ins_codes": [
+        "INS 150d"
+      ]
+    },
+    {
+      "name": "Emulsifier (Soy Lecithin)",
+      "pct": null,
+      "ins_codes": [
+        "INS 322"
+      ]
+    },
+    {
+      "name": "Colour (Sunset Yellow FCF)",
+      "pct": null,
+      "ins_codes": [
+        "INS 110"
+      ]
+    }
+  ],
+  "allergens": [
+    "Soy",
+    "Sesame"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "1717.5",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "12.62",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "74.07",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "21.74",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "11.40",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "8.38",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "2.80",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.20",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "338.7",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "687.00",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "5.05",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "29.63",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "8.70",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "4.56",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "3.35",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "1.12",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.08",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "135.48",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "8.2",
+      "total_sugars": "17.4",
+      "added_sugars": "9.1",
+      "total_fat": "5.0",
+      "sat_fat": "5.1",
+      "trans_fat": "4.0",
+      "sodium": "6.8"
+    }
+  },
+  "claims": [
+    "High in Fibre",
+    "Wholegrain Goodness"
+  ],
+  "allow_inconsistent": false
+}

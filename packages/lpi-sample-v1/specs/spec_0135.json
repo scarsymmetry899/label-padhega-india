@@ -1,0 +1,185 @@
+{
+  "brand": "Swad Sagar",
+  "product_name": "Atta Digestive Marie",
+  "category": "biscuits",
+  "pack_shape": "biscuit_wrapper",
+  "layout_id": "side_seam",
+  "colours": {
+    "background": "#FFF7ED",
+    "accent": "#FF8C42",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Baloo 2",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "27828671750114",
+  "veg_mark": "veg",
+  "net_qty_value": "150",
+  "net_qty_unit": "g",
+  "serving_size_g": "25",
+  "servings_per_pack": "6.0",
+  "mrp_inr": "45.00",
+  "mfd_date": "2026-11-15",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2611900",
+  "manufacturer": "Chai Pe Chips Foods Pvt. Ltd., Survey 18, KIADB Industrial Area, Peenya, Bengaluru 560058",
+  "customer_care": "1800-102-4149",
+  "ingredients": [
+    {
+      "name": "Refined Wheat Flour (Maida)",
+      "pct": "54",
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palm)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Invert Sugar Syrup",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Antioxidant (Ascorbic Acid)",
+      "pct": null,
+      "ins_codes": [
+        "INS 300"
+      ]
+    },
+    {
+      "name": "Raising Agent (Ammonium Carbonate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 503(i)"
+      ]
+    },
+    {
+      "name": "Raising Agent (Sodium Hydrogen Carbonate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 500(ii)"
+      ]
+    }
+  ],
+  "allergens": [
+    "Nuts",
+    "Sesame"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "1738.9",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "6.02",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "65.19",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "21.60",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "11.03",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "15.40",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "6.24",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "458.9",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "434.73",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "1.51",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "16.30",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "5.40",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "2.76",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "3.85",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "1.56",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "114.73",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.2",
+      "total_sugars": "10.8",
+      "added_sugars": "5.5",
+      "total_fat": "5.7",
+      "sat_fat": "7.1",
+      "trans_fat": "0.0",
+      "sodium": "5.7"
+    }
+  },
+  "claims": [
+    "Source of Fibre",
+    "Contains Added Flavours"
+  ],
+  "allow_inconsistent": false
+}

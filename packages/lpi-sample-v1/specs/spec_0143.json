@@ -1,0 +1,177 @@
+{
+  "brand": "Namkeen Nagar",
+  "product_name": "Curry Tadka Noodles",
+  "category": "noodles",
+  "pack_shape": "noodle_pack",
+  "layout_id": "tiny_pouch",
+  "colours": {
+    "background": "#EFF6FF",
+    "accent": "#2F5DA8",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Roboto Condensed",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "28309362341201",
+  "veg_mark": "veg",
+  "net_qty_value": "70",
+  "net_qty_unit": "g",
+  "serving_size_g": "70",
+  "servings_per_pack": "1.0",
+  "mrp_inr": "28.00",
+  "mfd_date": "2026-09-18",
+  "best_before": "12 months from manufacture",
+  "batch_no": "LPI2609731",
+  "manufacturer": "Tiffin Tales Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-7888",
+  "ingredients": [
+    {
+      "name": "Wheat Flour (Atta)",
+      "pct": "59",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palm)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Mixed Spices",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Dehydrated Vegetables",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Disodium 5'-Ribonucleotides)",
+      "pct": null,
+      "ins_codes": [
+        "INS 635"
+      ]
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Guanylate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 627"
+      ]
+    }
+  ],
+  "allergens": [
+    "Soy"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "425.3",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "9.15",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "59.15",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "3.94",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "2.18",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "16.21",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "8.91",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.10",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "796.8",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "297.71",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "6.41",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "41.41",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "2.76",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "1.53",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "11.35",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "6.24",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.07",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "557.76",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "14.9",
+      "total_sugars": "5.5",
+      "added_sugars": "3.1",
+      "total_fat": "16.9",
+      "sat_fat": "28.4",
+      "trans_fat": "3.5",
+      "sodium": "27.9"
+    }
+  },
+  "claims": [
+    "With Real Spices",
+    "Source of Iron"
+  ],
+  "allow_inconsistent": false
+}

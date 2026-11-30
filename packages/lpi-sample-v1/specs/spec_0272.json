@@ -1,0 +1,173 @@
+{
+  "brand": "Mirchi Magic",
+  "product_name": "Classic Salted Potato Chips",
+  "category": "chips",
+  "pack_shape": "pillow_pouch",
+  "layout_id": "two_column",
+  "colours": {
+    "background": "#FFF8E7",
+    "accent": "#F2B705",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Roboto Condensed",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en",
+  "fssai_lic_no": "16341981517499",
+  "veg_mark": "veg",
+  "net_qty_value": "90",
+  "net_qty_unit": "g",
+  "serving_size_g": "20",
+  "servings_per_pack": "4.5",
+  "mrp_inr": "10.00",
+  "mfd_date": "2026-09-08",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2609150",
+  "manufacturer": "Tiffin Tales Foods Pvt. Ltd., Plot 7, IDA Uppal, Hyderabad, Telangana 500039",
+  "customer_care": "1800-102-9784",
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "pct": "39",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palmolein)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Spices & Condiments",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Anticaking Agent (Silicon Dioxide)",
+      "pct": null,
+      "ins_codes": [
+        "INS 551"
+      ]
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Inosinate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 631"
+      ]
+    }
+  ],
+  "allergens": [
+    "Sesame",
+    "Mustard"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "530.0",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "6.5",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "58.3",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "3.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "1.6",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "29.4",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "12.8",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "1186.8",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "106.0",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.3",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "11.7",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.6",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.3",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "5.9",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "2.6",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "237.4",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.3",
+      "total_sugars": "1.2",
+      "added_sugars": "0.6",
+      "total_fat": "8.8",
+      "sat_fat": "11.8",
+      "trans_fat": "0.0",
+      "sodium": "11.9"
+    }
+  },
+  "claims": [
+    "0g Trans Fat",
+    "Crispy Kettle Style"
+  ],
+  "allow_inconsistent": false
+}

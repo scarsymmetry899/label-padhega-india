@@ -1,0 +1,173 @@
+{
+  "brand": "Masala Mantra",
+  "product_name": "Pav Bhaji Spice Mix",
+  "category": "masala",
+  "pack_shape": "masala_box",
+  "layout_id": "vertical_table",
+  "colours": {
+    "background": "#FFF8E7",
+    "accent": "#F2B705",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Kalam",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "27910057833212",
+  "veg_mark": "veg",
+  "net_qty_value": "200",
+  "net_qty_unit": "g",
+  "serving_size_g": "10",
+  "servings_per_pack": "20.0",
+  "mrp_inr": "155.00",
+  "mfd_date": "2026-09-22",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2609734",
+  "manufacturer": "Masala Mantra Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-2920",
+  "ingredients": [
+    {
+      "name": "Coriander",
+      "pct": "32",
+      "ins_codes": []
+    },
+    {
+      "name": "Cumin",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Red Chilli",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Turmeric",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Black Pepper",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Anticaking Agent (Silicon Dioxide)",
+      "pct": null,
+      "ins_codes": [
+        "INS 551"
+      ]
+    }
+  ],
+  "allergens": [],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "1759.8",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "14.65",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "55.90",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "4.79",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "3.24",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "15.66",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "4.37",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "2603.2",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "175.98",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "1.47",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "5.59",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.48",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.32",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "1.57",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.44",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "260.32",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "2.1",
+      "total_sugars": "1.0",
+      "added_sugars": "0.6",
+      "total_fat": "2.3",
+      "sat_fat": "2.0",
+      "trans_fat": "0.0",
+      "sodium": "13.0"
+    }
+  },
+  "claims": [
+    "100% Pure Spices",
+    "No Artificial Colour"
+  ],
+  "allow_inconsistent": false
+}

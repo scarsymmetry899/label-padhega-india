@@ -1,0 +1,66 @@
+{
+  "restaurant": "Darshini Express",
+  "address": "12 MG Road, Bengaluru 560001",
+  "gstin": "29XVHMD3411O2ZY",
+  "invoice_no": "LPI/2610/6976",
+  "bill_date": "2026-10-26",
+  "layout_id": "thermal_58mm",
+  "items": [
+    {
+      "name": "Butter Naan",
+      "qty": 3,
+      "rate": "70.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Chole Bhature",
+      "qty": 1,
+      "rate": "145.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Gulab Jamun (2 pcs)",
+      "qty": 1,
+      "rate": "62.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Veg Dum Biryani",
+      "qty": 1,
+      "rate": "273.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Mango Lassi",
+      "qty": 3,
+      "rate": "111.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Dal Makhani",
+      "qty": 1,
+      "rate": "195.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Masala Dosa",
+      "qty": 2,
+      "rate": "91.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Filter Coffee",
+      "qty": 3,
+      "rate": "58.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": null,
+  "discount": "50.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "38.10",
+  "sgst_amount": "38.10",
+  "round_off": "-0.20",
+  "total": "1600.00"
+}

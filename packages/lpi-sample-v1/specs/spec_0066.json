@@ -1,0 +1,54 @@
+{
+  "restaurant": "Chai & Chaat Bhavan",
+  "address": "44 Connaught Circus, New Delhi 110001",
+  "gstin": "07NYLZU9675D4ZO",
+  "invoice_no": "LPI/2611/4658",
+  "bill_date": "2026-11-30",
+  "layout_id": "thermal_58mm",
+  "items": [
+    {
+      "name": "Chole Bhature",
+      "qty": 1,
+      "rate": "180.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Tandoori Roti",
+      "qty": 2,
+      "rate": "45.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Idli Vada Combo",
+      "qty": 2,
+      "rate": "84.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Mango Lassi",
+      "qty": 1,
+      "rate": "98.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Fresh Lime Soda",
+      "qty": 3,
+      "rate": "72.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Jeera Rice",
+      "qty": 3,
+      "rate": "161.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": null,
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "30.88",
+  "sgst_amount": "30.88",
+  "round_off": "0.24",
+  "total": "1297.00"
+}

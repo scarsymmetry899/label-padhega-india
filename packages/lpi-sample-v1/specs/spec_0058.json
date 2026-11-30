@@ -1,0 +1,44 @@
+{
+  "clinic": "Asha Community Health Centre (Specimen)",
+  "doctor": "Dr. K. Specimen, MBBS, MD",
+  "reg_no": "DEMO-57357",
+  "patient_pseudonym": "Specimen Patient #807",
+  "age": 50,
+  "rx_date": "2026-11-12",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Dextromethorphan Syrup",
+      "strength": "10 ml",
+      "dose_pattern": "1-0-1",
+      "food_relation": "with food",
+      "days": 7
+    },
+    {
+      "name": "Vitamin C (Ascorbic Acid)",
+      "strength": "500 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "with food",
+      "days": 5
+    },
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "after food",
+      "days": 3
+    },
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-1-1",
+      "food_relation": "any time",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Complete full course as directed"
+  ],
+  "follow_up_date": "2026-11-17",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

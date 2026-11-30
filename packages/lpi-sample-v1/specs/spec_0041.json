@@ -1,0 +1,163 @@
+{
+  "brand": "Desi Dabba",
+  "product_name": "Nimbu Masala Cooler",
+  "category": "juices",
+  "pack_shape": "tetra_pack",
+  "layout_id": "tetra_panel",
+  "colours": {
+    "background": "#FEF2F2",
+    "accent": "#D7263D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "12088781568255",
+  "veg_mark": "veg",
+  "net_qty_value": "1000",
+  "net_qty_unit": "ml",
+  "serving_size_g": "250",
+  "servings_per_pack": "4.0",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-11-19",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2611154",
+  "manufacturer": "Gharana Grains Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-9102",
+  "ingredients": [
+    {
+      "name": "Water",
+      "pct": "57",
+      "ins_codes": []
+    },
+    {
+      "name": "Fruit Pulp Concentrate",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Antioxidant (Ascorbic Acid)",
+      "pct": null,
+      "ins_codes": [
+        "INS 300"
+      ]
+    }
+  ],
+  "allergens": [],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "59.4",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.6",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "13.7",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "12.5",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "6.8",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "60.6",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "148.5",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.5",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "34.3",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "31.3",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "17.0",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.5",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.5",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "151.5",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "7.4",
+      "total_sugars": "62.6",
+      "added_sugars": "34.0",
+      "total_fat": "0.7",
+      "sat_fat": "0.0",
+      "trans_fat": "25.0",
+      "sodium": "7.6"
+    }
+  },
+  "claims": [
+    "Rich in Vitamin C",
+    "Serve Chilled"
+  ],
+  "allow_inconsistent": false
+}

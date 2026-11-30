@@ -1,0 +1,24 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-85383",
+  "patient_pseudonym": "Specimen Patient #482",
+  "age": 39,
+  "rx_date": "2026-11-25",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 7
+    }
+  ],
+  "advice": [
+    "Adequate hydration and rest",
+    "Monitor temperature twice daily"
+  ],
+  "follow_up_date": "2026-12-02",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

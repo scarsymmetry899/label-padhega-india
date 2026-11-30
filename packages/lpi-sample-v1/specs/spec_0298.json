@@ -1,0 +1,38 @@
+{
+  "clinic": "Swasthya Training Dispensary (Specimen)",
+  "doctor": "Dr. K. Specimen, MBBS, MD",
+  "reg_no": "DEMO-69970",
+  "patient_pseudonym": "Specimen Patient #901",
+  "age": 35,
+  "rx_date": "2026-11-04",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 7
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "any time",
+      "days": 3
+    },
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "before food",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Adequate hydration and rest",
+    "Avoid chilled beverages for 3 days"
+  ],
+  "follow_up_date": "2026-11-18",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

@@ -1,0 +1,31 @@
+{
+  "clinic": "Asha Community Health Centre (Specimen)",
+  "doctor": "Dr. K. Specimen, MBBS, MD",
+  "reg_no": "DEMO-82624",
+  "patient_pseudonym": "Specimen Patient #606",
+  "age": 40,
+  "rx_date": "2026-11-10",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "after food",
+      "days": 7
+    },
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 7
+    }
+  ],
+  "advice": [
+    "Monitor temperature twice daily",
+    "Complete full course as directed"
+  ],
+  "follow_up_date": "2026-11-17",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

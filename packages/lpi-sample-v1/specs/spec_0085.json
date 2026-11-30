@@ -1,0 +1,143 @@
+{
+  "brand": "Namkeen Nagar",
+  "product_name": "Danedar Cow Ghee",
+  "category": "ghee",
+  "pack_shape": "ghee_tin",
+  "layout_id": "horizontal_strip",
+  "colours": {
+    "background": "#FCE7F3",
+    "accent": "#BE185D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "12710625399774",
+  "veg_mark": "veg",
+  "net_qty_value": "500",
+  "net_qty_unit": "ml",
+  "serving_size_g": "15",
+  "servings_per_pack": "33.3",
+  "mrp_inr": "160.00",
+  "mfd_date": "2026-11-04",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2611691",
+  "manufacturer": "Mirchi Magic Foods Pvt. Ltd., Unit 9, Sanand GIDC Phase II, Ahmedabad, Gujarat 382110",
+  "customer_care": "1800-102-2837",
+  "ingredients": [
+    {
+      "name": "Milk Fat",
+      "pct": null,
+      "ins_codes": []
+    }
+  ],
+  "allergens": [
+    "Milk"
+  ],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "886.8",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "99.1",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "66.5",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "210.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "2.3",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "133.0",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "14.9",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "10.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "31.5",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "0.3",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.7",
+      "total_sugars": "0.0",
+      "added_sugars": "0.0",
+      "total_fat": "22.2",
+      "sat_fat": "45.5",
+      "trans_fat": "0.0",
+      "sodium": "0.0"
+    }
+  },
+  "claims": [
+    "Rich Aroma",
+    "Granular Texture"
+  ],
+  "allow_inconsistent": false
+}

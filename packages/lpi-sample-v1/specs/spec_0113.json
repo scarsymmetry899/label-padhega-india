@@ -1,0 +1,177 @@
+{
+  "brand": "Gharana Grains",
+  "product_name": "Nimbu Masala Cooler",
+  "category": "juices",
+  "pack_shape": "tetra_pack",
+  "layout_id": "tetra_panel",
+  "colours": {
+    "background": "#FEF2F2",
+    "accent": "#D7263D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Baloo 2",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "29045562304832",
+  "veg_mark": "veg",
+  "net_qty_value": "1000",
+  "net_qty_unit": "ml",
+  "serving_size_g": "200",
+  "servings_per_pack": "5.0",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-09-18",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2609194",
+  "manufacturer": "Biskoot Bros Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-2316",
+  "ingredients": [
+    {
+      "name": "Water",
+      "pct": "30",
+      "ins_codes": []
+    },
+    {
+      "name": "Fruit Pulp Concentrate",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Antioxidant (BHA)",
+      "pct": null,
+      "ins_codes": [
+        "INS 320"
+      ]
+    },
+    {
+      "name": "Thickener (Pectin)",
+      "pct": null,
+      "ins_codes": [
+        "INS 440"
+      ]
+    },
+    {
+      "name": "Acidity Regulator (Malic Acid)",
+      "pct": null,
+      "ins_codes": [
+        "INS 296"
+      ]
+    }
+  ],
+  "allergens": [],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "55.5",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "13.3",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "11.3",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "9.6",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "47.2",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "111.0",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.4",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "26.6",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "22.6",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "19.2",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "94.4",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.6",
+      "total_sugars": "45.2",
+      "added_sugars": "38.4",
+      "total_fat": "0.3",
+      "sat_fat": "0.0",
+      "trans_fat": "10.0",
+      "sodium": "4.7"
+    }
+  },
+  "claims": [
+    "Rich in Vitamin C",
+    "Serve Chilled"
+  ],
+  "allow_inconsistent": false
+}

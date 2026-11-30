@@ -1,0 +1,169 @@
+{
+  "brand": "Crunchy Chacha",
+  "product_name": "Roasted Almond Milk Bar",
+  "category": "chocolate",
+  "pack_shape": "bar_wrapper",
+  "layout_id": "side_seam",
+  "colours": {
+    "background": "#FFF7ED",
+    "accent": "#FF8C42",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "13650996031411",
+  "veg_mark": "veg",
+  "net_qty_value": "36",
+  "net_qty_unit": "g",
+  "serving_size_g": "25",
+  "servings_per_pack": "1.4",
+  "mrp_inr": "99.00",
+  "mfd_date": "2026-11-12",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2611333",
+  "manufacturer": "Mirchi Magic Foods Pvt. Ltd., Block C-14, HSIIDC Kundli, Sonipat, Haryana 131028",
+  "customer_care": "1800-102-2025",
+  "ingredients": [
+    {
+      "name": "Sugar",
+      "pct": "61",
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Butter",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Milk Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Fat",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Monosodium Glutamate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 621"
+      ]
+    }
+  ],
+  "allergens": [
+    "Sesame"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "517.0",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "9.0",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "53.2",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "39.2",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "22.0",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "28.4",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "17.3",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "136.8",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "129.3",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "2.3",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "13.3",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "9.8",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "5.5",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "7.1",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "4.3",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "34.2",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.5",
+      "total_sugars": "19.6",
+      "added_sugars": "11.0",
+      "total_fat": "10.6",
+      "sat_fat": "19.5",
+      "trans_fat": "0.0",
+      "sodium": "1.7"
+    }
+  },
+  "claims": [
+    "100% Sustainably Sourced Cocoa"
+  ],
+  "allow_inconsistent": false
+}

@@ -1,0 +1,166 @@
+{
+  "brand": "Gharana Grains",
+  "product_name": "Classic Salted Potato Chips",
+  "category": "chips",
+  "pack_shape": "pillow_pouch",
+  "layout_id": "tiny_pouch",
+  "colours": {
+    "background": "#FFF7ED",
+    "accent": "#FF8C42",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "17932148243211",
+  "veg_mark": "veg",
+  "net_qty_value": "52",
+  "net_qty_unit": "g",
+  "serving_size_g": "30",
+  "servings_per_pack": "1.7",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-10-17",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2610469",
+  "manufacturer": "Gharana Grains Foods Pvt. Ltd., Plot 7, IDA Uppal, Hyderabad, Telangana 500039",
+  "customer_care": "1800-102-8704",
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "pct": "26",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palmolein)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Spices & Condiments",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Inosinate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 631"
+      ]
+    }
+  ],
+  "allergens": [
+    "Sesame",
+    "Soy"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "506.7",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "8.5",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "50.7",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "2.7",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "2.2",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "28.9",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "12.4",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "854.7",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "152.0",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "2.6",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "15.2",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.8",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.7",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "8.7",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "3.7",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "256.4",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "7.6",
+      "total_sugars": "1.6",
+      "added_sugars": "1.4",
+      "total_fat": "13.0",
+      "sat_fat": "16.8",
+      "trans_fat": "5.0",
+      "sodium": "12.8"
+    }
+  },
+  "claims": [
+    "0g Trans Fat",
+    "Crispy Kettle Style"
+  ],
+  "allow_inconsistent": false
+}

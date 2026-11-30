@@ -1,0 +1,52 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. R. Sample, MBBS",
+  "reg_no": "DEMO-28326",
+  "patient_pseudonym": "Specimen Patient #382",
+  "age": 42,
+  "rx_date": "2026-11-02",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Vitamin C (Ascorbic Acid)",
+      "strength": "500 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "after food",
+      "days": 3
+    },
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 5
+    },
+    {
+      "name": "Oral Rehydration Salts (ORS)",
+      "strength": "21.8 g sachet",
+      "dose_pattern": "1-1-1",
+      "food_relation": "before food",
+      "days": 7
+    },
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "after food",
+      "days": 3
+    },
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "after food",
+      "days": 10
+    }
+  ],
+  "advice": [
+    "Monitor temperature twice daily",
+    "Avoid chilled beverages for 3 days"
+  ],
+  "follow_up_date": "2026-11-09",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

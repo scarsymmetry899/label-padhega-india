@@ -1,0 +1,31 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-42873",
+  "patient_pseudonym": "Specimen Patient #991",
+  "age": 62,
+  "rx_date": "2026-11-20",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "after food",
+      "days": 7
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "before food",
+      "days": 7
+    }
+  ],
+  "advice": [
+    "Monitor temperature twice daily",
+    "Adequate hydration and rest"
+  ],
+  "follow_up_date": "2026-12-04",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

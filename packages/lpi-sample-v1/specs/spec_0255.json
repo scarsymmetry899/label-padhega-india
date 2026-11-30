@@ -1,0 +1,177 @@
+{
+  "brand": "Swad Sagar",
+  "product_name": "Roasted Almond Milk Bar",
+  "category": "chocolate",
+  "pack_shape": "bar_wrapper",
+  "layout_id": "side_seam",
+  "colours": {
+    "background": "#ECFDF5",
+    "accent": "#1E8E3E",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Roboto Condensed",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "hi",
+  "fssai_lic_no": "29601447567860",
+  "veg_mark": "veg",
+  "net_qty_value": "36",
+  "net_qty_unit": "g",
+  "serving_size_g": "18",
+  "servings_per_pack": "2.0",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-09-25",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2609268",
+  "manufacturer": "Swad Sagar Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-8810",
+  "ingredients": [
+    {
+      "name": "Sugar",
+      "pct": "42",
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Butter",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Milk Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Fat",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Inosinate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 631"
+      ]
+    },
+    {
+      "name": "Emulsifier (Mono- and Diglycerides of Fatty Acids)",
+      "pct": null,
+      "ins_codes": [
+        "INS 471"
+      ]
+    }
+  ],
+  "allergens": [
+    "Mustard",
+    "Milk"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "560.2",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "6.13",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "58.68",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "46.96",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "26.38",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "32.95",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "21.71",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.20",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "94.6",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "100.84",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.10",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "10.56",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "8.45",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "4.75",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "5.93",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "3.91",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.04",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "17.03",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.0",
+      "total_sugars": "16.9",
+      "added_sugars": "9.5",
+      "total_fat": "8.9",
+      "sat_fat": "17.8",
+      "trans_fat": "2.0",
+      "sodium": "0.9"
+    }
+  },
+  "claims": [
+    "100% Sustainably Sourced Cocoa"
+  ],
+  "allow_inconsistent": false
+}

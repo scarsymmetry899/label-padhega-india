@@ -1,0 +1,184 @@
+{
+  "brand": "Swad Sagar",
+  "product_name": "Curry Tadka Noodles",
+  "category": "noodles",
+  "pack_shape": "noodle_pack",
+  "layout_id": "two_column",
+  "colours": {
+    "background": "#FFF8E7",
+    "accent": "#F2B705",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Roboto Condensed",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "25771821715807",
+  "veg_mark": "veg",
+  "net_qty_value": "70",
+  "net_qty_unit": "g",
+  "serving_size_g": "70",
+  "servings_per_pack": "1.0",
+  "mrp_inr": "56.00",
+  "mfd_date": "2026-11-01",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2611804",
+  "manufacturer": "Mirchi Magic Foods Pvt. Ltd., Unit 9, Sanand GIDC Phase II, Ahmedabad, Gujarat 382110",
+  "customer_care": "1800-102-4583",
+  "ingredients": [
+    {
+      "name": "Wheat Flour (Atta)",
+      "pct": "38",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palm)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Mixed Spices",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Dehydrated Vegetables",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Raising Agent (Sodium Hydrogen Carbonate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 500(ii)"
+      ]
+    },
+    {
+      "name": "Flavour Enhancer (Disodium 5'-Ribonucleotides)",
+      "pct": null,
+      "ins_codes": [
+        "INS 635"
+      ]
+    },
+    {
+      "name": "Thickener (Pectin)",
+      "pct": null,
+      "ins_codes": [
+        "INS 440"
+      ]
+    }
+  ],
+  "allergens": [
+    "Nuts"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "405.6",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "8.70",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "60.46",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "4.96",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "2.17",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "15.53",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "6.47",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "1120.8",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "283.92",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "6.09",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "42.32",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "3.47",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "1.52",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "10.87",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "4.53",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "784.56",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "14.2",
+      "total_sugars": "6.9",
+      "added_sugars": "3.0",
+      "total_fat": "16.2",
+      "sat_fat": "20.6",
+      "trans_fat": "0.0",
+      "sodium": "39.2"
+    }
+  },
+  "claims": [
+    "With Real Spices",
+    "Source of Iron"
+  ],
+  "allow_inconsistent": false
+}

@@ -1,0 +1,44 @@
+{
+  "clinic": "Swasthya Training Dispensary (Specimen)",
+  "doctor": "Dr. K. Specimen, MBBS, MD",
+  "reg_no": "DEMO-39837",
+  "patient_pseudonym": "Specimen Patient #696",
+  "age": 19,
+  "rx_date": "2026-11-18",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-1-1",
+      "food_relation": "with food",
+      "days": 10
+    },
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 3
+    },
+    {
+      "name": "Vitamin C (Ascorbic Acid)",
+      "strength": "500 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "before food",
+      "days": 5
+    },
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "any time",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Complete full course as directed"
+  ],
+  "follow_up_date": "2026-11-25",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

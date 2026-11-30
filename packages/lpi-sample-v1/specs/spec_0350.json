@@ -1,0 +1,178 @@
+{
+  "brand": "Crunchy Chacha",
+  "product_name": "2-Min Masala Noodles",
+  "category": "noodles",
+  "pack_shape": "noodle_pack",
+  "layout_id": "two_column",
+  "colours": {
+    "background": "#EFF6FF",
+    "accent": "#2F5DA8",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "28364776450259",
+  "veg_mark": "veg",
+  "net_qty_value": "70",
+  "net_qty_unit": "g",
+  "serving_size_g": "70",
+  "servings_per_pack": "1.0",
+  "mrp_inr": "56.00",
+  "mfd_date": "2026-11-16",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2611699",
+  "manufacturer": "Gharana Grains Foods Pvt. Ltd., Block C-14, HSIIDC Kundli, Sonipat, Haryana 131028",
+  "customer_care": "1800-102-1957",
+  "ingredients": [
+    {
+      "name": "Wheat Flour (Atta)",
+      "pct": "45",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palm)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Mixed Spices",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Dehydrated Vegetables",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Colour (Beta-Carotene)",
+      "pct": null,
+      "ins_codes": [
+        "INS 160a"
+      ]
+    },
+    {
+      "name": "Thickener (Pectin)",
+      "pct": null,
+      "ins_codes": [
+        "INS 440"
+      ]
+    }
+  ],
+  "allergens": [
+    "Sesame",
+    "Soy"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "439.7",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "9.54",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "64.42",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "5.12",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "2.22",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "15.22",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "8.31",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.20",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "927.8",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "307.79",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "6.68",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "45.09",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "3.58",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "1.55",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "10.65",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "5.82",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.14",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "649.46",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "15.4",
+      "total_sugars": "7.2",
+      "added_sugars": "3.1",
+      "total_fat": "15.9",
+      "sat_fat": "26.5",
+      "trans_fat": "7.0",
+      "sodium": "32.5"
+    }
+  },
+  "claims": [
+    "With Real Spices",
+    "Source of Iron"
+  ],
+  "allow_inconsistent": false
+}

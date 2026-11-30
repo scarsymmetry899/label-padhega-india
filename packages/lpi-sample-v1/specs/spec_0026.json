@@ -1,0 +1,42 @@
+{
+  "restaurant": "Dabba Junction",
+  "address": "19 Linking Road, Bandra West, Mumbai 400050",
+  "gstin": "27DACVQ1806G3ZG",
+  "invoice_no": "LPI/2611/9589",
+  "bill_date": "2026-11-01",
+  "layout_id": "thermal_58mm",
+  "items": [
+    {
+      "name": "Tandoori Roti",
+      "qty": 2,
+      "rate": "39.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Jeera Rice",
+      "qty": 1,
+      "rate": "159.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Chole Bhature",
+      "qty": 2,
+      "rate": "186.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Gulab Jamun (2 pcs)",
+      "qty": 1,
+      "rate": "84.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": "5.0",
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "18.19",
+  "sgst_amount": "18.19",
+  "round_off": "-0.03",
+  "total": "764.00"
+}

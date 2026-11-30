@@ -1,0 +1,44 @@
+{
+  "clinic": "Asha Community Health Centre (Specimen)",
+  "doctor": "Dr. A. Demo, MBBS",
+  "reg_no": "DEMO-47085",
+  "patient_pseudonym": "Specimen Patient #953",
+  "age": 70,
+  "rx_date": "2026-11-23",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "with food",
+      "days": 3
+    },
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "0-1-0",
+      "food_relation": "with food",
+      "days": 10
+    },
+    {
+      "name": "Vitamin C (Ascorbic Acid)",
+      "strength": "500 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 10
+    },
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "after food",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Monitor temperature twice daily"
+  ],
+  "follow_up_date": "2026-11-28",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

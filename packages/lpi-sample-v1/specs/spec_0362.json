@@ -1,0 +1,173 @@
+{
+  "brand": "Biskoot Bros",
+  "product_name": "Tangy Tomato Wafers",
+  "category": "chips",
+  "pack_shape": "pillow_pouch",
+  "layout_id": "two_column",
+  "colours": {
+    "background": "#ECFDF5",
+    "accent": "#1E8E3E",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Roboto Condensed",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "24226543877502",
+  "veg_mark": "veg",
+  "net_qty_value": "52",
+  "net_qty_unit": "g",
+  "serving_size_g": "20",
+  "servings_per_pack": "2.6",
+  "mrp_inr": "20.00",
+  "mfd_date": "2026-11-13",
+  "best_before": "12 months from manufacture",
+  "batch_no": "LPI2611632",
+  "manufacturer": "Mirchi Magic Foods Pvt. Ltd., Plot 7, IDA Uppal, Hyderabad, Telangana 500039",
+  "customer_care": "1800-102-2008",
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "pct": "51",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palmolein)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Spices & Condiments",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Inosinate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 631"
+      ]
+    },
+    {
+      "name": "Acidity Regulator (Sodium Citrate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 331"
+      ]
+    }
+  ],
+  "allergens": [
+    "Sesame",
+    "Nuts"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "2246.8",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "8.22",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "60.11",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "5.18",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "2.62",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "30.19",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "11.93",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.10",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "1137.6",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "449.36",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "1.64",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "12.02",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "1.04",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.52",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "6.04",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "2.39",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.02",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "227.52",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.4",
+      "total_sugars": "2.1",
+      "added_sugars": "1.0",
+      "total_fat": "9.0",
+      "sat_fat": "10.9",
+      "trans_fat": "1.0",
+      "sodium": "11.4"
+    }
+  },
+  "claims": [
+    "0g Trans Fat",
+    "Crispy Kettle Style"
+  ],
+  "allow_inconsistent": false
+}

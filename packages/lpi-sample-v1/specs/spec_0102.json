@@ -1,0 +1,177 @@
+{
+  "brand": "Masala Mantra",
+  "product_name": "Dark Hazelnut Bite",
+  "category": "chocolate",
+  "pack_shape": "bar_wrapper",
+  "layout_id": "vertical_table",
+  "colours": {
+    "background": "#FEF2F2",
+    "accent": "#D7263D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "11860218482119",
+  "veg_mark": "veg",
+  "net_qty_value": "110",
+  "net_qty_unit": "g",
+  "serving_size_g": "25",
+  "servings_per_pack": "4.4",
+  "mrp_inr": "99.00",
+  "mfd_date": "2026-09-11",
+  "best_before": "12 months from manufacture",
+  "batch_no": "LPI2609644",
+  "manufacturer": "Biskoot Bros Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-8457",
+  "ingredients": [
+    {
+      "name": "Sugar",
+      "pct": "27",
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Butter",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Milk Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Fat",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Guanylate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 627"
+      ]
+    },
+    {
+      "name": "Emulsifier (Diphosphates)",
+      "pct": null,
+      "ins_codes": [
+        "INS 450"
+      ]
+    }
+  ],
+  "allergens": [
+    "Milk",
+    "Soy"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "2015.9",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "6.36",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "58.17",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "39.50",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "29.59",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "26.37",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "14.73",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "94.6",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "503.98",
+        "unit": "kJ"
+      },
+      "protein": {
+        "value": "1.59",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "14.54",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "9.88",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "7.40",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "6.59",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "3.68",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "23.65",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.0",
+      "total_sugars": "19.8",
+      "added_sugars": "14.8",
+      "total_fat": "9.8",
+      "sat_fat": "16.7",
+      "trans_fat": "0.0",
+      "sodium": "1.2"
+    }
+  },
+  "claims": [
+    "100% Sustainably Sourced Cocoa"
+  ],
+  "allow_inconsistent": false
+}

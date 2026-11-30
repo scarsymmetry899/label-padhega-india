@@ -1,0 +1,37 @@
+{
+  "clinic": "Asha Community Health Centre (Specimen)",
+  "doctor": "Dr. R. Sample, MBBS",
+  "reg_no": "DEMO-48189",
+  "patient_pseudonym": "Specimen Patient #245",
+  "age": 36,
+  "rx_date": "2026-11-03",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "before food",
+      "days": 7
+    },
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "after food",
+      "days": 7
+    },
+    {
+      "name": "Oral Rehydration Salts (ORS)",
+      "strength": "21.8 g sachet",
+      "dose_pattern": "1-1-1",
+      "food_relation": "after food",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Adequate hydration and rest"
+  ],
+  "follow_up_date": "2026-11-10",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

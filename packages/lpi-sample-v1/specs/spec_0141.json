@@ -1,0 +1,173 @@
+{
+  "brand": "Swad Sagar",
+  "product_name": "Chana Masala Blend",
+  "category": "masala",
+  "pack_shape": "masala_box",
+  "layout_id": "side_seam",
+  "colours": {
+    "background": "#FFF7ED",
+    "accent": "#FF8C42",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "18626254668963",
+  "veg_mark": "veg",
+  "net_qty_value": "100",
+  "net_qty_unit": "g",
+  "serving_size_g": "10",
+  "servings_per_pack": "10.0",
+  "mrp_inr": "45.00",
+  "mfd_date": "2026-11-02",
+  "best_before": "12 months from manufacture",
+  "batch_no": "LPI2611259",
+  "manufacturer": "Swad Sagar Foods Pvt. Ltd., Plot 7, IDA Uppal, Hyderabad, Telangana 500039",
+  "customer_care": "1800-102-5833",
+  "ingredients": [
+    {
+      "name": "Coriander",
+      "pct": "64",
+      "ins_codes": []
+    },
+    {
+      "name": "Cumin",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Red Chilli",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Turmeric",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Black Pepper",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Anticaking Agent (Silicon Dioxide)",
+      "pct": null,
+      "ins_codes": [
+        "INS 551"
+      ]
+    }
+  ],
+  "allergens": [],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "395.3",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "12.0",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "50.7",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "4.2",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "2.6",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "15.0",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "4.3",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "1808.0",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "39.5",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.2",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "5.1",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.4",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.3",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "1.5",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.4",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "180.8",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "2.0",
+      "total_sugars": "0.8",
+      "added_sugars": "0.6",
+      "total_fat": "2.2",
+      "sat_fat": "1.8",
+      "trans_fat": "0.0",
+      "sodium": "9.0"
+    }
+  },
+  "claims": [
+    "100% Pure Spices",
+    "No Artificial Colour"
+  ],
+  "allow_inconsistent": false
+}

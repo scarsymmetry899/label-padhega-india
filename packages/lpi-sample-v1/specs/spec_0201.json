@@ -1,0 +1,176 @@
+{
+  "brand": "Namkeen Nagar",
+  "product_name": "Dark Hazelnut Bite",
+  "category": "chocolate",
+  "pack_shape": "bar_wrapper",
+  "layout_id": "side_seam",
+  "colours": {
+    "background": "#FFF7ED",
+    "accent": "#FF8C42",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "13724805698719",
+  "veg_mark": "veg",
+  "net_qty_value": "110",
+  "net_qty_unit": "g",
+  "serving_size_g": "25",
+  "servings_per_pack": "4.4",
+  "mrp_inr": "99.00",
+  "mfd_date": "2026-09-07",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2609261",
+  "manufacturer": "Chai Pe Chips Foods Pvt. Ltd., Survey 18, KIADB Industrial Area, Peenya, Bengaluru 560058",
+  "customer_care": "1800-102-2969",
+  "ingredients": [
+    {
+      "name": "Sugar",
+      "pct": "60",
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Butter",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Milk Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Fat",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Monosodium Glutamate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 621"
+      ]
+    },
+    {
+      "name": "Emulsifier (Mono- and Diglycerides of Fatty Acids)",
+      "pct": null,
+      "ins_codes": [
+        "INS 471"
+      ]
+    }
+  ],
+  "allergens": [
+    "Nuts"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "493.9",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "8.4",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "52.5",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "38.1",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "20.6",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "28.5",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "15.8",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.2",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "132.6",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "123.5",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "2.1",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "13.1",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "9.5",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "5.2",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "7.1",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "4.0",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.1",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "33.2",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.2",
+      "total_sugars": "19.0",
+      "added_sugars": "10.4",
+      "total_fat": "10.6",
+      "sat_fat": "18.2",
+      "trans_fat": "5.0",
+      "sodium": "1.7"
+    }
+  },
+  "claims": [
+    "100% Sustainably Sourced Cocoa"
+  ],
+  "allow_inconsistent": false
+}

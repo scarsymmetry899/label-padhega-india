@@ -1,0 +1,31 @@
+{
+  "clinic": "Swasthya Training Dispensary (Specimen)",
+  "doctor": "Dr. K. Specimen, MBBS, MD",
+  "reg_no": "DEMO-99884",
+  "patient_pseudonym": "Specimen Patient #216",
+  "age": 64,
+  "rx_date": "2026-11-26",
+  "layout_id": "letterhead",
+  "meds": [
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-1-1",
+      "food_relation": "after food",
+      "days": 3
+    },
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 3
+    }
+  ],
+  "advice": [
+    "Avoid chilled beverages for 3 days",
+    "Monitor temperature twice daily"
+  ],
+  "follow_up_date": "2026-12-01",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

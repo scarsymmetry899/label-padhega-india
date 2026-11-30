@@ -1,0 +1,172 @@
+{
+  "brand": "Namkeen Nagar",
+  "product_name": "Pudina Crunch Chips",
+  "category": "chips",
+  "pack_shape": "pillow_pouch",
+  "layout_id": "tiny_pouch",
+  "colours": {
+    "background": "#FEF2F2",
+    "accent": "#D7263D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Baloo 2",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "27041234145437",
+  "veg_mark": "veg",
+  "net_qty_value": "90",
+  "net_qty_unit": "g",
+  "serving_size_g": "20",
+  "servings_per_pack": "4.5",
+  "mrp_inr": "35.00",
+  "mfd_date": "2026-11-20",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2611773",
+  "manufacturer": "Gharana Grains Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-9493",
+  "ingredients": [
+    {
+      "name": "Potatoes",
+      "pct": "50",
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palmolein)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Spices & Condiments",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Disodium Guanylate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 627"
+      ]
+    },
+    {
+      "name": "Acidity Regulator (Citric Acid)",
+      "pct": null,
+      "ins_codes": [
+        "INS 330"
+      ]
+    }
+  ],
+  "allergens": [
+    "Wheat"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "579.8",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "6.2",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "57.9",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "5.5",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "3.6",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "34.7",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "13.5",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "618.1",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "116.0",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.2",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "11.6",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "1.1",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.7",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "6.9",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "2.7",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "123.6",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "5.8",
+      "total_sugars": "2.2",
+      "added_sugars": "1.4",
+      "total_fat": "10.3",
+      "sat_fat": "12.3",
+      "trans_fat": "0.0",
+      "sodium": "6.2"
+    }
+  },
+  "claims": [
+    "0g Trans Fat",
+    "Crispy Kettle Style"
+  ],
+  "allow_inconsistent": false
+}

@@ -1,0 +1,38 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. K. Specimen, MBBS, MD",
+  "reg_no": "DEMO-91902",
+  "patient_pseudonym": "Specimen Patient #738",
+  "age": 61,
+  "rx_date": "2026-11-13",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "with food",
+      "days": 10
+    },
+    {
+      "name": "Paracetamol",
+      "strength": "500 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "any time",
+      "days": 7
+    },
+    {
+      "name": "Ibuprofen",
+      "strength": "400 mg",
+      "dose_pattern": "1-0-1",
+      "food_relation": "with food",
+      "days": 3
+    }
+  ],
+  "advice": [
+    "Complete full course as directed",
+    "Monitor temperature twice daily"
+  ],
+  "follow_up_date": "2026-11-27",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

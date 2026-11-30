@@ -1,0 +1,171 @@
+{
+  "brand": "Tiffin Tales",
+  "product_name": "Butter Jeera Biscuits",
+  "category": "biscuits",
+  "pack_shape": "biscuit_wrapper",
+  "layout_id": "vertical_table",
+  "colours": {
+    "background": "#EFF6FF",
+    "accent": "#2F5DA8",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "17727837763612",
+  "veg_mark": "veg",
+  "net_qty_value": "75",
+  "net_qty_unit": "g",
+  "serving_size_g": "25",
+  "servings_per_pack": "3.0",
+  "mrp_inr": "10.00",
+  "mfd_date": "2026-10-05",
+  "best_before": "9 months from manufacture",
+  "batch_no": "LPI2610302",
+  "manufacturer": "Desi Dabba Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-6724",
+  "ingredients": [
+    {
+      "name": "Refined Wheat Flour (Maida)",
+      "pct": "52",
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Oil (Palm)",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Invert Sugar Syrup",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Raising Agent (Ammonium Hydrogen Carbonate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 503(ii)"
+      ]
+    }
+  ],
+  "allergens": [
+    "Soy",
+    "Mustard"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "497.3",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "8.90",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "65.11",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "16.06",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "12.47",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "23.14",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "12.18",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.20",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "450.8",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "124.33",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "2.23",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "16.28",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "4.02",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "3.12",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "5.79",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "3.05",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.05",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "112.70",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.2",
+      "total_sugars": "8.0",
+      "added_sugars": "6.2",
+      "total_fat": "8.6",
+      "sat_fat": "13.9",
+      "trans_fat": "2.5",
+      "sodium": "5.6"
+    }
+  },
+  "claims": [
+    "Source of Fibre",
+    "Contains Added Flavours"
+  ],
+  "allow_inconsistent": false
+}

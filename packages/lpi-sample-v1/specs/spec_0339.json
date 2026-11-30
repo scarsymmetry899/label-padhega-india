@@ -1,0 +1,45 @@
+{
+  "clinic": "Janata Demo Clinic (Educational)",
+  "doctor": "Dr. R. Sample, MBBS",
+  "reg_no": "DEMO-25736",
+  "patient_pseudonym": "Specimen Patient #956",
+  "age": 27,
+  "rx_date": "2026-11-19",
+  "layout_id": "pad",
+  "meds": [
+    {
+      "name": "Zinc Sulphate",
+      "strength": "20 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "before food",
+      "days": 3
+    },
+    {
+      "name": "Vitamin C (Ascorbic Acid)",
+      "strength": "500 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "any time",
+      "days": 7
+    },
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "dose_pattern": "0-0-1",
+      "food_relation": "before food",
+      "days": 5
+    },
+    {
+      "name": "Pantoprazole",
+      "strength": "40 mg",
+      "dose_pattern": "1-0-0",
+      "food_relation": "after food",
+      "days": 5
+    }
+  ],
+  "advice": [
+    "Avoid chilled beverages for 3 days",
+    "Complete full course as directed"
+  ],
+  "follow_up_date": "2026-11-24",
+  "watermark": "SPECIMEN, NOT A REAL PRESCRIPTION"
+}

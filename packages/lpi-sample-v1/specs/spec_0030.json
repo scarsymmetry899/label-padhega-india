@@ -1,0 +1,170 @@
+{
+  "brand": "Desi Dabba",
+  "product_name": "Dark Hazelnut Bite",
+  "category": "chocolate",
+  "pack_shape": "bar_wrapper",
+  "layout_id": "vertical_table",
+  "colours": {
+    "background": "#FFF7ED",
+    "accent": "#FF8C42",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Inter",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "22440966755364",
+  "veg_mark": "veg",
+  "net_qty_value": "110",
+  "net_qty_unit": "g",
+  "serving_size_g": "25",
+  "servings_per_pack": "4.4",
+  "mrp_inr": "99.00",
+  "mfd_date": "2026-09-08",
+  "best_before": "6 months from manufacture",
+  "batch_no": "LPI2609423",
+  "manufacturer": "Masala Mantra Foods Pvt. Ltd., Unit 9, Sanand GIDC Phase II, Ahmedabad, Gujarat 382110",
+  "customer_care": "1800-102-7003",
+  "ingredients": [
+    {
+      "name": "Sugar",
+      "pct": "43",
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Cocoa Butter",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Milk Solids",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Edible Vegetable Fat",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Flavour Enhancer (Disodium 5'-Ribonucleotides)",
+      "pct": null,
+      "ins_codes": [
+        "INS 635"
+      ]
+    }
+  ],
+  "allergens": [
+    "Nuts",
+    "Milk"
+  ],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "514.1",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "7.75",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "52.58",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "46.04",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "33.29",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "29.81",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "15.81",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.10",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "85.2",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "128.53",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.94",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "13.15",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "11.51",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "8.32",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "7.45",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "3.95",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.03",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "21.30",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "6.4",
+      "total_sugars": "23.0",
+      "added_sugars": "16.6",
+      "total_fat": "11.1",
+      "sat_fat": "18.0",
+      "trans_fat": "1.5",
+      "sodium": "1.1"
+    }
+  },
+  "claims": [
+    "100% Sustainably Sourced Cocoa"
+  ],
+  "allow_inconsistent": false
+}

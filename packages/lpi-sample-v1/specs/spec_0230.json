@@ -1,0 +1,170 @@
+{
+  "brand": "Desi Dabba",
+  "product_name": "Pink Guava Sip",
+  "category": "juices",
+  "pack_shape": "tetra_pack",
+  "layout_id": "tetra_panel",
+  "colours": {
+    "background": "#FCE7F3",
+    "accent": "#BE185D",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Kalam",
+    "panel_font": "Roboto Condensed",
+    "indic_font": "Noto Sans Telugu"
+  },
+  "lang_mode": "en_te",
+  "fssai_lic_no": "14739450534384",
+  "veg_mark": "veg",
+  "net_qty_value": "200",
+  "net_qty_unit": "ml",
+  "serving_size_g": "250",
+  "servings_per_pack": "0.8",
+  "mrp_inr": "25.00",
+  "mfd_date": "2026-09-29",
+  "best_before": "12 months from manufacture",
+  "batch_no": "LPI2609666",
+  "manufacturer": "Biskoot Bros Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-8968",
+  "ingredients": [
+    {
+      "name": "Water",
+      "pct": "32",
+      "ins_codes": []
+    },
+    {
+      "name": "Fruit Pulp Concentrate",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Sugar",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Acidity Regulator (Sodium Citrate)",
+      "pct": null,
+      "ins_codes": [
+        "INS 331"
+      ]
+    },
+    {
+      "name": "Antioxidant (Ascorbic Acid)",
+      "pct": null,
+      "ins_codes": [
+        "INS 300"
+      ]
+    }
+  ],
+  "allergens": [],
+  "nutrition": {
+    "basis": "per_100ml",
+    "per_100": {
+      "energy": {
+        "value": "65.3",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.32",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "15.61",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "14.31",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "9.07",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.02",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "37.5",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "163.25",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "0.80",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "39.03",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "35.78",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "22.68",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "0.05",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.00",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.00",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "93.75",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "8.2",
+      "total_sugars": "71.6",
+      "added_sugars": "45.4",
+      "total_fat": "0.1",
+      "sat_fat": "0.0",
+      "trans_fat": "0.0",
+      "sodium": "4.7"
+    }
+  },
+  "claims": [
+    "Rich in Vitamin C",
+    "Serve Chilled"
+  ],
+  "allow_inconsistent": false
+}

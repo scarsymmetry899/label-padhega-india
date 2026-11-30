@@ -1,0 +1,173 @@
+{
+  "brand": "Crunchy Chacha",
+  "product_name": "Shahi Garam Masala",
+  "category": "masala",
+  "pack_shape": "masala_box",
+  "layout_id": "side_seam",
+  "colours": {
+    "background": "#FFF8E7",
+    "accent": "#F2B705",
+    "text": "#14213D",
+    "panel_bg": "#FFFFFF",
+    "panel_border": "#14213D"
+  },
+  "fonts": {
+    "brand_font": "Baloo 2",
+    "panel_font": "Liberation Sans",
+    "indic_font": "Noto Sans Devanagari"
+  },
+  "lang_mode": "en_hi",
+  "fssai_lic_no": "21546134585592",
+  "veg_mark": "veg",
+  "net_qty_value": "100",
+  "net_qty_unit": "g",
+  "serving_size_g": "10",
+  "servings_per_pack": "10.0",
+  "mrp_inr": "155.00",
+  "mfd_date": "2026-09-22",
+  "best_before": "12 months from manufacture",
+  "batch_no": "LPI2609959",
+  "manufacturer": "Gharana Grains Foods Pvt. Ltd., Plot 42, MIDC Bhosari, Pune, Maharashtra 411026",
+  "customer_care": "1800-102-9832",
+  "ingredients": [
+    {
+      "name": "Coriander",
+      "pct": "25",
+      "ins_codes": []
+    },
+    {
+      "name": "Cumin",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Red Chilli",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Turmeric",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Black Pepper",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Iodised Salt",
+      "pct": null,
+      "ins_codes": []
+    },
+    {
+      "name": "Anticaking Agent (Silicon Dioxide)",
+      "pct": null,
+      "ins_codes": [
+        "INS 551"
+      ]
+    }
+  ],
+  "allergens": [],
+  "nutrition": {
+    "basis": "per_100g",
+    "per_100": {
+      "energy": {
+        "value": "405.4",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "12.9",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "56.3",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "4.5",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "3.9",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "13.6",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "3.5",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "3743.5",
+        "unit": "mg"
+      }
+    },
+    "per_serve": {
+      "energy": {
+        "value": "40.5",
+        "unit": "kcal"
+      },
+      "protein": {
+        "value": "1.3",
+        "unit": "g"
+      },
+      "carbs": {
+        "value": "5.6",
+        "unit": "g"
+      },
+      "total_sugars": {
+        "value": "0.5",
+        "unit": "g"
+      },
+      "added_sugars": {
+        "value": "0.4",
+        "unit": "g"
+      },
+      "total_fat": {
+        "value": "1.4",
+        "unit": "g"
+      },
+      "sat_fat": {
+        "value": "0.4",
+        "unit": "g"
+      },
+      "trans_fat": {
+        "value": "0.0",
+        "unit": "g"
+      },
+      "cholesterol": {
+        "value": "0.0",
+        "unit": "mg"
+      },
+      "sodium": {
+        "value": "374.4",
+        "unit": "mg"
+      }
+    },
+    "rda_pct": {
+      "energy": "2.0",
+      "total_sugars": "1.0",
+      "added_sugars": "0.8",
+      "total_fat": "2.1",
+      "sat_fat": "1.8",
+      "trans_fat": "0.0",
+      "sodium": "18.7"
+    }
+  },
+  "claims": [
+    "100% Pure Spices",
+    "No Artificial Colour"
+  ],
+  "allow_inconsistent": false
+}

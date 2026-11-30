@@ -1,0 +1,30 @@
+{
+  "restaurant": "Darshini Express",
+  "address": "12 MG Road, Bengaluru 560001",
+  "gstin": "29EDKIR2489H4Z2",
+  "invoice_no": "LPI/2610/3978",
+  "bill_date": "2026-10-30",
+  "layout_id": "thermal_58mm",
+  "items": [
+    {
+      "name": "Butter Naan",
+      "qty": 2,
+      "rate": "55.00",
+      "hsn_sac": "996331"
+    },
+    {
+      "name": "Paneer Tikka",
+      "qty": 2,
+      "rate": "275.00",
+      "hsn_sac": "996331"
+    }
+  ],
+  "service_charge_pct": null,
+  "discount": "0.00",
+  "cgst_pct": "2.5",
+  "sgst_pct": "2.5",
+  "cgst_amount": "16.50",
+  "sgst_amount": "16.50",
+  "round_off": "0.00",
+  "total": "693.00"
+}
