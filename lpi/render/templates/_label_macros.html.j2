@@ -1,0 +1,65 @@
+{% macro veg_badge(veg_mark) %}
+  <span class="veg-box {{ 'nonveg' if veg_mark == 'non_veg' else 'veg' }}" data-field="veg_mark" title="{{ veg_mark }}">
+    {% if veg_mark == 'non_veg' %}
+      <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="7,2 12,12 2,12" fill="#7A3E1D"/></svg>
+    {% else %}
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="#1E8E3E"/></svg>
+    {% endif %}
+  </span>
+{% endmacro %}
+
+{% macro fssai_badge(lic_no) %}
+  <div class="fssai-block">
+    <span class="fssai-mark">fssai</span>
+    <span class="fssai-lic" data-field="fssai_lic_no">Lic. No. {{ lic_no }}</span>
+  </div>
+{% endmacro %}
+
+{% macro nutrition_table(spec, t, show_serve, show_rda, compact=False) %}
+  <div class="nut-wrap {{ 'compact' if compact else '' }}" data-field="nutrition_table">
+    <div class="nut-title">{{ t.nutrition_title }}</div>
+    <div class="nut-sub" data-field="serving_size">
+      {{ t.serving_size }}: {{ spec.serving_size_g }} {{ spec.net_qty_unit }} · Servings/pack: {{ spec.servings_per_pack }}
+    </div>
+    <table class="nut-table">
+      <thead>
+        <tr>
+          <th>Nutrient</th>
+          <th>{{ t.per_100ml if spec.nutrition.basis == 'per_100ml' else t.per_100g }}</th>
+          {% if show_serve and spec.nutrition.per_serve %}
+            <th>{{ t.per_serve }}</th>
+          {% endif %}
+          {% if show_rda and spec.nutrition.rda_pct %}
+            <th>{{ t.rda_pct }}</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% set rows = [
+          ('energy', t.energy, spec.nutrition.per_100.energy, spec.nutrition.per_serve.energy if spec.nutrition.per_serve else None, spec.nutrition.rda_pct.energy if spec.nutrition.rda_pct else None),
+          ('protein', t.protein, spec.nutrition.per_100.protein, spec.nutrition.per_serve.protein if spec.nutrition.per_serve else None, None),
+          ('carbs', t.carbs, spec.nutrition.per_100.carbs, spec.nutrition.per_serve.carbs if spec.nutrition.per_serve else None, None),
+          ('total_sugars', t.total_sugars, spec.nutrition.per_100.total_sugars, spec.nutrition.per_serve.total_sugars if spec.nutrition.per_serve else None, spec.nutrition.rda_pct.total_sugars if spec.nutrition.rda_pct else None),
+          ('added_sugars', t.added_sugars, spec.nutrition.per_100.added_sugars, spec.nutrition.per_serve.added_sugars if spec.nutrition.per_serve else None, spec.nutrition.rda_pct.added_sugars if spec.nutrition.rda_pct else None),
+          ('total_fat', t.total_fat, spec.nutrition.per_100.total_fat, spec.nutrition.per_serve.total_fat if spec.nutrition.per_serve else None, spec.nutrition.rda_pct.total_fat if spec.nutrition.rda_pct else None),
+          ('sat_fat', t.sat_fat, spec.nutrition.per_100.sat_fat, spec.nutrition.per_serve.sat_fat if spec.nutrition.per_serve else None, spec.nutrition.rda_pct.sat_fat if spec.nutrition.rda_pct else None),
+          ('trans_fat', t.trans_fat, spec.nutrition.per_100.trans_fat, spec.nutrition.per_serve.trans_fat if spec.nutrition.per_serve else None, spec.nutrition.rda_pct.trans_fat if spec.nutrition.rda_pct else None),
+          ('cholesterol', t.cholesterol, spec.nutrition.per_100.cholesterol, spec.nutrition.per_serve.cholesterol if spec.nutrition.per_serve else None, None),
+          ('sodium', t.sodium, spec.nutrition.per_100.sodium, spec.nutrition.per_serve.sodium if spec.nutrition.per_serve else None, spec.nutrition.rda_pct.sodium if spec.nutrition.rda_pct else None),
+        ] %}
+        {% for key, label, v100, vserve, vrda in rows %}
+        <tr>
+          <td>{{ label }}</td>
+          <td class="num" data-field="per_100_{{ key }}">{{ v100.value }} {{ v100.unit }}</td>
+          {% if show_serve and spec.nutrition.per_serve %}
+            <td class="num" data-field="per_serve_{{ key }}">{{ vserve.value }} {{ vserve.unit }}</td>
+          {% endif %}
+          {% if show_rda and spec.nutrition.rda_pct %}
+            <td class="num" data-field="rda_{{ key }}">{{ (vrda ~ '%') if vrda is not none else '-' }}</td>
+          {% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endmacro %}

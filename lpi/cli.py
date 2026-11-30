@@ -22,6 +22,7 @@ from lpi.ingest.robots import (
 from lpi.ingest.stats import write_real_label_stats
 from lpi.ingest.verify import verify_batch
 from lpi.render.font_torture import render_font_torture_png
+from lpi.render.gallery import build_p2_gallery
 
 app = typer.Typer(
     name="lpi",
@@ -112,6 +113,20 @@ def ingest(
         f"Verified (OCR match): {len(verified)} | Needs review: {len(needs_review)} | "
         f"Stats: {stats_path}"
     )
+
+
+@app.command("render-gallery")
+def render_gallery(
+    out_dir: Path = typer.Option(
+        Path("reports/p2_gallery"),
+        "--out-dir",
+        help="Directory to write 30 sample renders and gallery index.html.",
+    ),
+    seed: int = typer.Option(42, "--seed", help="Random seed for deterministic generation."),
+) -> None:
+    """Render 30 diverse P2 samples across all 3 families and 10 layouts."""
+    index_path, artifacts = build_p2_gallery(out_dir=out_dir, seed=seed)
+    typer.echo(f"Rendered {len(artifacts)} samples -> {index_path}")
 
 
 if __name__ == "__main__":

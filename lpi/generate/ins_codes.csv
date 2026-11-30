@@ -1,0 +1,34 @@
+# Source: Codex Alimentarius Class Names & International Numbering System (CXG 36-1989) and FSSAI Food Safety and Standards (Food Products Standards and Food Additives) Regulations (accessed 2026-12-01)
+code,name,ins_class
+INS 100,Curcumin,colour
+INS 102,Tartrazine,colour
+INS 110,Sunset Yellow FCF,colour
+INS 150d,Sulphite Ammonia Caramel,colour
+INS 160a,Beta-Carotene,colour
+INS 202,Potassium Sorbate,preservative
+INS 211,Sodium Benzoate,preservative
+INS 223,Sodium Metabisulphite,preservative
+INS 296,Malic Acid,acidity_regulator
+INS 300,Ascorbic Acid,antioxidant
+INS 319,TBHQ,antioxidant
+INS 320,BHA,antioxidant
+INS 322,Soy Lecithin,emulsifier
+INS 330,Citric Acid,acidity_regulator
+INS 331,Sodium Citrate,acidity_regulator
+INS 412,Guar Gum,thickener
+INS 415,Xanthan Gum,thickener
+INS 440,Pectin,thickener
+INS 450,Diphosphates,emulsifier
+INS 471,Mono- and Diglycerides of Fatty Acids,emulsifier
+INS 476,Polyglycerol Polyricinoleate,emulsifier
+INS 500(i),Sodium Carbonate,raising_agent
+INS 500(ii),Sodium Hydrogen Carbonate,raising_agent
+INS 503(i),Ammonium Carbonate,raising_agent
+INS 503(ii),Ammonium Hydrogen Carbonate,raising_agent
+INS 551,Silicon Dioxide,anticaking_agent
+INS 621,Monosodium Glutamate,flavour_enhancer
+INS 627,Disodium Guanylate,flavour_enhancer
+INS 631,Disodium Inosinate,flavour_enhancer
+INS 635,Disodium 5'-Ribonucleotides,flavour_enhancer
+INS 950,Acesulfame Potassium,sweetener
+INS 955,Sucralose,sweetener

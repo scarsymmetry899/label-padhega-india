@@ -35,6 +35,7 @@ web/static/fonts/*.woff2
 reports/*.log
 reports/*.png
 reports/*.html
+reports/p2_gallery/
 !reports/.gitkeep
 
 # OS / IDE

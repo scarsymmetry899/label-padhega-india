@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  {% include "_fonts.html.j2" %}
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #111827;
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .canvas {
+      display: inline-block;
+      padding: 12px;
+      background: #e5e7eb;
+    }
+    .receipt {
+      width: {{ '320px' if spec.layout_id == 'thermal_58mm' else '440px' }};
+      background: #fffdf7;
+      padding: 16px 14px;
+      border-top: 4px dashed #9ca3af;
+      border-bottom: 4px dashed #9ca3af;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      font-size: {{ '11px' if spec.layout_id == 'thermal_58mm' else '12.5px' }};
+      line-height: 1.45;
+    }
+    .center { text-align: center; }
+    .rest-name { font-size: 1.25em; font-weight: 700; text-transform: uppercase; }
+    .sep { border-top: 1px dashed #4b5563; margin: 8px 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 3px 2px; text-align: left; vertical-align: top; }
+    th.r, td.r { text-align: right; white-space: nowrap; }
+    .summary-row { display: flex; justify-content: space-between; padding: 2px 0; }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2em;
+      font-weight: 700;
+      border-top: 1.5px solid #111827;
+      border-bottom: 1.5px solid #111827;
+      padding: 5px 0;
+      margin: 6px 0;
+    }
+    .meta { font-size: 0.9em; color: #374151; }
+  </style>
+</head>
+<body>
+  <div class="canvas" id="capture-root">
+    <div class="receipt">
+      <div class="center">
+        <div class="rest-name" data-field="restaurant">{{ spec.restaurant }}</div>
+        <div class="meta" data-field="address">{{ spec.address }}</div>
+        <div class="meta" data-field="gstin">GSTIN: {{ spec.gstin }}</div>
+        <div class="meta">TAX INVOICE · SAC 996331</div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="summary-row meta">
+        <span data-field="invoice_no">Inv: {{ spec.invoice_no }}</span>
+        <span data-field="bill_date">Date: {{ spec.bill_date }}</span>
+      </div>
+      <div class="sep"></div>
+
+      <table data-field="items_table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th class="r">Qty</th>
+            <th class="r">Rate</th>
+            <th class="r">Amt</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in spec.items %}
+          <tr data-field="item_{{ loop.index0 }}">
+            <td>{{ item.name }}</td>
+            <td class="r">{{ item.qty }}</td>
+            <td class="r">{{ item.rate }}</td>
+            <td class="r">{{ item.line_total }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="sep"></div>
+      <div class="summary-row" data-field="subtotal">
+        <span>Subtotal ({{ spec.items | length }} items)</span>
+        <span>₹ {{ subtotal }}</span>
+      </div>
+      {% if spec.service_charge_pct is not none %}
+      <div class="summary-row" data-field="service_charge">
+        <span>Service Charge ({{ spec.service_charge_pct }}% optional)</span>
+        <span>₹ {{ service_charge }}</span>
+      </div>
+      {% endif %}
+      {% if spec.discount > 0 %}
+      <div class="summary-row" data-field="discount">
+        <span>Discount</span>
+        <span>-₹ {{ spec.discount }}</span>
+      </div>
+      {% endif %}
+      <div class="summary-row" data-field="taxable_value">
+        <span>Taxable Value</span>
+        <span>₹ {{ taxable }}</span>
+      </div>
+      <div class="summary-row" data-field="cgst_amount">
+        <span>CGST @ {{ spec.cgst_pct }}%</span>
+        <span>₹ {{ spec.cgst_amount }}</span>
+      </div>
+      <div class="summary-row" data-field="sgst_amount">
+        <span>SGST @ {{ spec.sgst_pct }}%</span>
+        <span>₹ {{ spec.sgst_amount }}</span>
+      </div>
+      <div class="summary-row" data-field="round_off">
+        <span>Round Off</span>
+        <span>{{ spec.round_off }}</span>
+      </div>
+
+      <div class="total-row" data-field="total">
+        <span>GRAND TOTAL</span>
+        <span>₹ {{ spec.total }}</span>
+      </div>
+
+      <div class="center meta">
+        Synthetic Demo Receipt · Not valid for tax credit<br />
+        Thank you! Visit again.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

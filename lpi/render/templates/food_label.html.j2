@@ -1,0 +1,322 @@
+{% from "_label_macros.html.j2" import veg_badge, fssai_badge, nutrition_table %}
+<!DOCTYPE html>
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="utf-8" />
+  {% include "_fonts.html.j2" %}
+  <style>
+    :root {
+      --pack-bg: {{ spec.colours.background }};
+      --pack-accent: {{ spec.colours.accent }};
+      --pack-text: {{ spec.colours.text }};
+      --panel-bg: {{ spec.colours.panel_bg }};
+      --panel-border: {{ spec.colours.panel_border }};
+      --brand-font: "{{ spec.fonts.brand_font }}", "{{ spec.fonts.indic_font }}", sans-serif;
+      --panel-font: "{{ spec.fonts.panel_font }}", "{{ spec.fonts.indic_font }}", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: var(--pack-text);
+      font-family: var(--panel-font);
+      line-height: {{ '1.6' if spec.lang_mode != 'en' else '1.35' }};
+    }
+    .canvas {
+      display: inline-block;
+      padding: 12px;
+      background: #f5f5f4;
+    }
+    .pack {
+      position: relative;
+      background: linear-gradient(135deg, var(--pack-bg) 0%, #ffffff 42%, var(--pack-bg) 100%);
+      border: 2px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow: hidden;
+    }
+    /* Pillow-pouch crimp lines */
+    .layout-vertical_table .pack,
+    .layout-tiny_pouch .pack {
+      border-top: 8px repeating-linear-gradient(90deg, var(--pack-accent) 0 4px, rgba(0,0,0,0.18) 4px 6px);
+      border-bottom: 8px repeating-linear-gradient(90deg, var(--pack-accent) 0 4px, rgba(0,0,0,0.18) 4px 6px);
+    }
+    .layout-vertical_table .pack { width: 540px; }
+    .layout-horizontal_strip .pack { width: 820px; }
+    .layout-two_column .pack { width: 720px; }
+    .layout-tetra_panel .pack { width: 380px; padding: 14px; }
+    .layout-tiny_pouch .pack { width: 420px; padding: 12px; font-size: 11px; }
+    .layout-side_seam .pack { width: auto; min-width: 680px; max-width: 1080px; }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed rgba(20, 33, 61, 0.25);
+      margin-bottom: 12px;
+    }
+    .brand-col { flex: 1; }
+    .brand {
+      font-family: var(--brand-font);
+      font-size: {{ '20px' if spec.layout_id == 'tiny_pouch' else '26px' }};
+      font-weight: 800;
+      color: var(--pack-accent);
+      text-shadow: 1px 1px 0 rgba(20, 33, 61, 0.2);
+      line-height: 1.2;
+    }
+    .product-name {
+      font-family: var(--brand-font);
+      font-size: {{ '15px' if spec.layout_id == 'tiny_pouch' else '18px' }};
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .claims {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .claim-pill {
+      background: var(--pack-accent);
+      color: #14213D;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #14213D;
+    }
+    .art-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .veg-box {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #1E8E3E;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .veg-box.nonveg { border-color: #7A3E1D; }
+
+    .body-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .layout-vertical_table .body-grid { grid-template-columns: 1fr; }
+    .layout-tetra_panel .body-grid { grid-template-columns: 1fr; }
+    .layout-tiny_pouch .body-grid { grid-template-columns: 1fr; gap: 8px; }
+    .layout-horizontal_strip .body-grid { grid-template-columns: 1.15fr 1fr; align-items: start; }
+    .layout-two_column .body-grid { grid-template-columns: 1fr 1.15fr; align-items: start; }
+    .layout-side_seam .body-grid { grid-template-columns: 320px auto; align-items: start; }
+
+    .side-seam-slot {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    .side-seam-rotated {
+      writing-mode: sideways-lr;
+      max-height: 500px;
+    }
+
+    .nut-wrap {
+      background: var(--panel-bg);
+      border: 2px solid var(--panel-border);
+      padding: 8px 10px;
+      font-size: {{ font_px }}px;
+      line-height: {{ '1.6' if spec.lang_mode != 'en' else '1.3' }};
+    }
+    .nut-wrap.compact { padding: 6px 7px; font-size: {{ [font_px - 1, 9] | max }}px; }
+    .nut-title {
+      font-weight: 700;
+      font-size: 1.05em;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid var(--panel-border);
+      padding-bottom: 3px;
+      margin-bottom: 3px;
+    }
+    .nut-sub {
+      font-size: 0.9em;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+    table.nut-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    table.nut-table th,
+    table.nut-table td {
+      border-bottom: 1px solid #cbd5e1;
+      padding: 2.5px 4px;
+      text-align: left;
+    }
+    table.nut-table th {
+      border-bottom: 1.5px solid var(--panel-border);
+      font-weight: 700;
+    }
+    table.nut-table td.num,
+    table.nut-table th:not(:first-child) {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(20, 33, 61, 0.3);
+      border-radius: 6px;
+      padding: 10px;
+      font-size: {{ font_px }}px;
+      line-height: {{ '1.65' if spec.lang_mode != 'en' else '1.4' }};
+    }
+    .info-box p { margin: 0 0 6px 0; }
+    .info-box p:last-child { margin-bottom: 0; }
+
+    .price-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 10px;
+      background: #fff;
+      border: 1.5px solid var(--panel-border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-family: "JetBrains Mono", "{{ spec.fonts.indic_font }}", monospace;
+      font-size: {{ [font_px, 10] | max }}px;
+    }
+    .price-strong { font-weight: 700; font-size: 1.1em; }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1.5px solid rgba(20, 33, 61, 0.25);
+      font-size: 11px;
+    }
+    .fssai-block {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1.5px solid #14213D;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .fssai-mark {
+      font-family: "Baloo 2", sans-serif;
+      font-weight: 800;
+      font-style: italic;
+      font-size: 14px;
+      border-right: 1px solid #cbd5e1;
+      padding-right: 6px;
+      letter-spacing: 0.5px;
+    }
+    .fssai-lic {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas layout-{{ spec.layout_id }}" id="capture-root">
+    <div class="pack">
+      <div class="top-bar">
+        <div class="brand-col">
+          <div class="brand" data-field="brand">{{ spec.brand }}</div>
+          <div class="product-name" data-field="product_name">{{ spec.product_name }}</div>
+          {% if spec.claims %}
+            <div class="claims" data-field="claims">
+              {% for cl in spec.claims %}
+                <span class="claim-pill">{{ cl }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+        <div class="art-mark">
+          <svg width="46" height="36" viewBox="0 0 46 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="14" fill="{{ spec.colours.accent }}" opacity="0.85"/>
+            <polygon points="28,6 42,30 14,30" fill="#14213D" opacity="0.2"/>
+          </svg>
+          {{ veg_badge(spec.veg_mark) }}
+        </div>
+      </div>
+
+      <div class="body-grid">
+        {% if spec.layout_id == 'two_column' or spec.layout_id == 'side_seam' %}
+          <div class="details-col">
+            <div class="info-box">
+              <p data-field="ingredients">
+                <strong>{{ t.ingredients }}:</strong>
+                {% for ing in spec.ingredients %}
+                  {{ ing.name }}{% if ing.pct %} ({{ ing.pct }}%){% endif %}{% if ing.ins_codes %} ({{ ing.ins_codes | join(', ') }}){% endif %}{% if not loop.last %}, {% endif %}
+                {% endfor %}.
+              </p>
+              {% if spec.allergens %}
+                <p data-field="allergens"><strong>{{ t.allergens }}:</strong> Contains {{ spec.allergens | join(', ') }}.</p>
+              {% endif %}
+              <p data-field="manufacturer"><strong>{{ t.mkt_by }}:</strong> {{ spec.manufacturer }}</p>
+              <p data-field="customer_care"><strong>{{ t.care }}:</strong> {{ spec.customer_care }}</p>
+            </div>
+            <div class="price-strip">
+              <div class="price-strong" data-field="mrp_inr">{{ t.mrp }}: ₹ {{ spec.mrp_inr }}</div>
+              <div class="price-strong" data-field="net_qty">{{ t.net_qty }}: {{ spec.net_qty_value }} {{ spec.net_qty_unit }}</div>
+              <div data-field="mfd_date">{{ t.mfd }}: {{ spec.mfd_date }}</div>
+              <div data-field="batch_no">{{ t.batch }}: {{ spec.batch_no }}</div>
+              <div data-field="best_before" style="grid-column: span 2;">{{ t.best_before }}: {{ spec.best_before }}</div>
+            </div>
+          </div>
+          {% if spec.layout_id == 'side_seam' %}
+            <div class="side-seam-slot">
+              <div class="side-seam-rotated">
+                {{ nutrition_table(spec, t, show_serve, show_rda, compact=True) }}
+              </div>
+            </div>
+          {% else %}
+            {{ nutrition_table(spec, t, show_serve, show_rda, compact=False) }}
+          {% endif %}
+        {% else %}
+          {{ nutrition_table(spec, t, show_serve, show_rda, compact=(spec.layout_id in ('tiny_pouch', 'tetra_panel'))) }}
+          <div class="details-col">
+            <div class="info-box">
+              <p data-field="ingredients">
+                <strong>{{ t.ingredients }}:</strong>
+                {% for ing in spec.ingredients %}
+                  {{ ing.name }}{% if ing.pct %} ({{ ing.pct }}%){% endif %}{% if ing.ins_codes %} ({{ ing.ins_codes | join(', ') }}){% endif %}{% if not loop.last %}, {% endif %}
+                {% endfor %}.
+              </p>
+              {% if spec.allergens %}
+                <p data-field="allergens"><strong>{{ t.allergens }}:</strong> Contains {{ spec.allergens | join(', ') }}.</p>
+              {% endif %}
+              <p data-field="manufacturer"><strong>{{ t.mkt_by }}:</strong> {{ spec.manufacturer }}</p>
+              <p data-field="customer_care"><strong>{{ t.care }}:</strong> {{ spec.customer_care }}</p>
+            </div>
+            <div class="price-strip">
+              <div class="price-strong" data-field="mrp_inr">{{ t.mrp }}: ₹ {{ spec.mrp_inr }}</div>
+              <div class="price-strong" data-field="net_qty">{{ t.net_qty }}: {{ spec.net_qty_value }} {{ spec.net_qty_unit }}</div>
+              <div data-field="mfd_date">{{ t.mfd }}: {{ spec.mfd_date }}</div>
+              <div data-field="batch_no">{{ t.batch }}: {{ spec.batch_no }}</div>
+              <div data-field="best_before" style="grid-column: span 2;">{{ t.best_before }}: {{ spec.best_before }}</div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="footer-bar">
+        {{ fssai_badge(spec.fssai_lic_no) }}
+        <span>Contains added flavours · Store in a cool, dry place</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
