@@ -159,8 +159,8 @@ def build_synthetic_tasks(
         Family.PRESCRIPTION: [t for t in templates if t.family == Family.PRESCRIPTION],
     }
 
-    # Budget base renders (~4 tasks/spec, min 24 specs so all layouts/categories appear)
-    n_base = max(min(count, 24), min(250, (count + 3) // 4))
+    # Budget base renders (~2-3 distinct tasks/spec so templates never collide on same spec)
+    n_base = max(min(count, 32), min(400, (count + 1) // 2))
     categories = sorted(CATEGORY_PROFILES.keys())
     difficulties = (Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD, Difficulty.ADVERSARIAL)
     langs = (LangMode.EN, LangMode.EN_HI, LangMode.EN_TE, LangMode.HI)
@@ -224,6 +224,7 @@ def build_synthetic_tasks(
         secondary_spec: LabelSpec | None = None
         secondary_art: RenderArtifact | None = None
 
+        round_idx = task_idx // len(base_entries)
         if family == Family.FOOD_LABEL:
             assert isinstance(spec, LabelSpec)
             if want_unanswerable:
@@ -241,7 +242,7 @@ def build_synthetic_tasks(
                     and (t.id != "multi_hi_heading_total_fat" or spec.lang_mode == LangMode.EN_HI)
                     and (t.id != "compare_sodium_two_packs" or len(food_entries) >= 2)
                 ]
-                tpl = candidates[task_idx % len(candidates)]
+                tpl = candidates[(task_idx + round_idx * 5) % len(candidates)]
                 occlude_target = None
                 if tpl.id == "compare_sodium_two_packs":
                     other = food_entries[(task_idx + 1) % len(food_entries)]
@@ -254,7 +255,7 @@ def build_synthetic_tasks(
                 for t in by_family[family]
                 if t.id != "rx_followup" or getattr(spec, "follow_up_date", None) is not None
             ]
-            tpl = candidates[task_idx % len(candidates)]
+            tpl = candidates[(task_idx + round_idx * 3) % len(candidates)]
             preview = _compute_oracle(tpl.id, spec)
             occlude_target = (
                 preview.required_fields[0]
@@ -262,12 +263,13 @@ def build_synthetic_tasks(
                 else None
             )
 
-        # Clean vs perturbed twin assignment
-        is_clean_twin = include_clean_twins and (task_idx % 3 == 0) and occlude_target is None
+        # Clean vs perturbed twin assignment with full category x difficulty coverage
+        is_clean_twin = include_clean_twins and (task_idx % 4 == 0) and occlude_target is None
+        cycled_diff = difficulties[(task_idx + round_idx) % 4]
         task_diff = (
             Difficulty.ADVERSARIAL
-            if want_unanswerable
-            else (Difficulty.EASY if is_clean_twin else base_diff)
+            if (want_unanswerable and task_idx % 2 == 0)
+            else (Difficulty.EASY if is_clean_twin else cycled_diff)
         )
 
         p_steps: list[PerturbationSpec] = (

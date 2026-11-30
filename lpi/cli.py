@@ -7,6 +7,7 @@ from pathlib import Path
 import typer
 
 from lpi import __version__
+from lpi.diversity.metrics import deduplicate_tasks, write_diversity_report
 from lpi.ingest.dump_loader import (
     load_local_parquet,
     save_off_india_outputs,
@@ -24,6 +25,7 @@ from lpi.ingest.verify import verify_batch
 from lpi.questions.generator import (
     build_real_anchor_tasks,
     build_synthetic_tasks,
+    load_tasks_jsonl,
     revalidate_task_package,
 )
 from lpi.render.font_torture import render_font_torture_png
@@ -165,6 +167,20 @@ def validate(
     typer.echo(f"Revalidated {checked} tasks: {failures} oracle failures")
     if failures > 0:
         raise typer.Exit(code=1)
+
+
+@app.command()
+def diversity(
+    tasks_path: Path = typer.Option(Path("data/generated/tasks.jsonl"), "--tasks"),
+    out: Path = typer.Option(Path("reports/diversity.md"), "--out"),
+    dedupe: bool = typer.Option(True, "--dedupe/--no-dedupe"),
+) -> None:
+    """Run exact + near-duplicate filtering and emit reports/diversity.md."""
+    tasks = load_tasks_jsonl(tasks_path)
+    summary = deduplicate_tasks(tasks) if dedupe else None
+    final_tasks = summary.kept if summary is not None else tasks
+    report = write_diversity_report(final_tasks, dedupe=summary, out_path=out)
+    typer.echo(f"Kept {len(final_tasks)}/{len(tasks)} tasks -> {report}")
 
 
 if __name__ == "__main__":
