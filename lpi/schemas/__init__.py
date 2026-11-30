@@ -28,6 +28,7 @@ from lpi.schemas.label import (
     RDAPercentages,
 )
 from lpi.schemas.manifest import Manifest, PackageFileEntry
+from lpi.schemas.real import RealProductRecord
 from lpi.schemas.rx import MedItem, RxSpec
 from lpi.schemas.task import PerturbationRecord, Task, TaskSource
 
@@ -55,6 +56,7 @@ __all__ = [
     "Provenance",
     "QuestionCategory",
     "RDAPercentages",
+    "RealProductRecord",
     "RxSpec",
     "ScoreRecord",
     "ScoreStatus",

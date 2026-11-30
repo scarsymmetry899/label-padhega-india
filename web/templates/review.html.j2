@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real-Label Review · Label Padhega India</title>
+  <style>
+    @font-face { font-family: "Baloo 2"; src: url("/static/fonts/Baloo2.ttf") format("truetype"); font-weight: 400 800; }
+    @font-face { font-family: "Inter"; src: url("/static/fonts/Inter.ttf") format("truetype"); font-weight: 400 700; }
+    @font-face { font-family: "JetBrains Mono"; src: url("/static/fonts/JetBrainsMono.ttf") format("truetype"); font-weight: 400 700; }
+    @font-face { font-family: "Kalam"; src: url("/static/fonts/Kalam-Regular.ttf") format("truetype"); }
+
+    :root {
+      --haldi: #F2B705;
+      --fssai-green: #1E8E3E;
+      --sindoor: #D7263D;
+      --kattha: #7A3E1D;
+      --notebook: #2F5DA8;
+      --ink: #14213D;
+      --rasoi: #FFF8E7;
+      --steel: #C9CED6;
+      --slate: #5B6573;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--rasoi);
+      background-image:
+        linear-gradient(to right, transparent 48px, rgba(215, 38, 61, 0.25) 48px, rgba(215, 38, 61, 0.25) 50px, transparent 50px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(47, 93, 168, 0.06) 31px, rgba(47, 93, 168, 0.06) 32px);
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px 16px 72px;
+      border-bottom: 2px solid var(--ink);
+      background: rgba(255, 248, 231, 0.92);
+    }
+    .brand {
+      font-family: "Baloo 2", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .stats {
+      display: flex;
+      gap: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--steel);
+      background: #fff;
+    }
+    .pill.verified { border-color: var(--fssai-green); color: var(--fssai-green); font-weight: 700; }
+    main {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 24px 40px 64px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--steel);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 0 #0000000F, 0 6px 16px -8px #14213D33;
+    }
+    .stamp {
+      display: inline-block;
+      border: 2px solid var(--kattha);
+      color: var(--kattha);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      transform: rotate(-4deg);
+      margin-bottom: 10px;
+    }
+    img.panel {
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border: 1px solid var(--steel);
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--steel);
+      text-align: left;
+      font-size: 14px;
+    }
+    td.num { font-family: "JetBrains Mono", monospace; font-weight: 600; }
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    button {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      font-family: "Inter", sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button.approve { background: var(--fssai-green); color: #fff; border-color: var(--fssai-green); }
+    button.reject { background: var(--sindoor); color: #fff; border-color: var(--sindoor); }
+    button:focus-visible { outline: 3px solid var(--notebook); outline-offset: 2px; }
+    .kalam { font-family: "Kalam", cursive; color: var(--sindoor); font-size: 16px; }
+    .prov { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--slate); word-break: break-all; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Label Padhega India · Asli Label Review</div>
+    <div class="stats">
+      <span class="pill verified">Verified: {{ verified_count }}</span>
+      <span class="pill">Needs Review: {{ pending_count }}</span>
+    </div>
+  </header>
+
+  <main>
+    {% if current %}
+    <div class="grid">
+      <section class="card">
+        <span class="stamp">ASLI LABEL · OFF</span>
+        <h2>{{ current.product_name }}</h2>
+        <p class="prov">
+          Barcode: {{ current.barcode }} · Brands: {{ current.brands | join(", ") or "Unknown" }}<br />
+          Source: <a href="{{ current.provenance.source_url }}" target="_blank" rel="noopener">{{ current.provenance.source_url }}</a><br />
+          Licence: {{ current.provenance.licence }} · Confidence: {{ current.provenance.confidence }}
+        </p>
+        {% if image_url %}
+          <img class="panel" src="{{ image_url }}" alt="Nutrition panel for {{ current.product_name }}" />
+        {% else %}
+          <p class="kalam">No nutrition panel image available for this item.</p>
+        {% endif %}
+        {% if current.image_attribution %}
+          <p class="prov">{{ current.image_attribution }}</p>
+        {% endif %}
+      </section>
+
+      <section class="card">
+        <h2>Structured Nutrition (per 100 g/ml)</h2>
+        <table>
+          <thead><tr><th>Nutrient</th><th>Value</th><th>Unit</th></tr></thead>
+          <tbody>
+            {% for key, nv in current.nutriments_per_100.items() %}
+            <tr>
+              <td>{{ key }}</td>
+              <td class="num">{{ nv.value }}</td>
+              <td>{{ nv.unit }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% if current.ins_codes %}
+          <p><strong>INS Codes:</strong> {{ current.ins_codes | join(", ") }}</p>
+        {% endif %}
+        <p class="kalam">Check every number against the photo before marking verified!</p>
+
+        <form method="post" action="/review/{{ current.barcode }}" class="actions">
+          <button type="submit" name="decision" value="approve" class="approve">✔ Confirm Ground Truth</button>
+          <button type="submit" name="decision" value="reject" class="reject">✖ Reject / Skip</button>
+        </form>
+      </section>
+    </div>
+    {% else %}
+    <section class="card">
+      <h2>Shabash! Queue complete.</h2>
+      <p>Abhi koi aur label review ke liye baaki nahi hai. Verified records: <strong>{{ verified_count }}</strong>.</p>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

@@ -7,6 +7,20 @@ from pathlib import Path
 import typer
 
 from lpi import __version__
+from lpi.ingest.dump_loader import (
+    load_local_parquet,
+    save_off_india_outputs,
+    stream_hf_india_products,
+)
+from lpi.ingest.images import download_nutrition_images, update_attribution_doc
+from lpi.ingest.normalise import normalise_off_product
+from lpi.ingest.robots import (
+    DEFAULT_RETAIL_TARGETS,
+    check_robots_url,
+    write_source_audit_doc,
+)
+from lpi.ingest.stats import write_real_label_stats
+from lpi.ingest.verify import verify_batch
 from lpi.render.font_torture import render_font_torture_png
 
 app = typer.Typer(
@@ -33,6 +47,71 @@ def render_font_torture(
     """Render the Indic + rupee font torture page via Playwright Chromium."""
     png_path, dom_text = render_font_torture_png(out)
     typer.echo(f"Rendered {png_path} ({len(dom_text)} chars in DOM)")
+
+
+@app.command("audit-sources")
+def audit_sources(
+    out: Path = typer.Option(
+        Path("docs/source-audit.md"),
+        "--out",
+        help="Markdown file path for robots.txt audit report.",
+    ),
+) -> None:
+    """Check robots.txt across Open Food Facts and Indian retail sites without scraping."""
+    results = [
+        check_robots_url(
+            name=name,
+            robots_url=url,
+            sample_path=sample_path,
+            tos_and_licence=tos_note,
+        )
+        for name, url, sample_path, tos_note in DEFAULT_RETAIL_TARGETS
+    ]
+    written = write_source_audit_doc(results, out_path=out)
+    typer.echo(f"Wrote source audit to {written} ({len(results)} targets)")
+
+
+@app.command()
+def ingest(
+    limit: int = typer.Option(250, "--limit", help="Max Indian products to stream from OFF dump."),
+    max_images: int = typer.Option(
+        150, "--max-images", help="Max nutrition panel images to fetch."
+    ),
+    max_row_groups: int = typer.Option(
+        250, "--max-row-groups", help="Max Parquet row groups to inspect."
+    ),
+    refresh: bool = typer.Option(
+        False,
+        "--refresh",
+        help="Re-stream from Hugging Face even if data/raw/off_india.parquet exists.",
+    ),
+) -> None:
+    """Ingest, normalise, fetch panel images, OCR-verify, and stat real Indian labels."""
+    raw_parquet = Path("data/raw/off_india.parquet")
+    if raw_parquet.exists() and not refresh:
+        typer.echo(f"Loading cached Indian products from {raw_parquet}...")
+        raw_rows = load_local_parquet(raw_parquet)[:limit]
+    else:
+        typer.echo(f"Streaming up to {limit} Indian products from Open Food Facts Parquet...")
+        raw_rows, schema = stream_hf_india_products(
+            limit=limit,
+            max_row_groups=max_row_groups,
+            require_nutrition_image=True,
+        )
+        save_off_india_outputs(raw_rows, schema=schema, sample_size=min(200, len(raw_rows)))
+
+    normalised = [rec for row in raw_rows if (rec := normalise_off_product(row)) is not None]
+    typer.echo(f"Normalised {len(normalised)} Indian products with nutrition facts.")
+
+    with_images = download_nutrition_images(normalised, max_images=max_images)
+    update_attribution_doc(with_images)
+
+    verified, needs_review = verify_batch(with_images)
+    stats_path = write_real_label_stats(with_images, verified)
+    typer.echo(
+        f"Verified (OCR match): {len(verified)} | Needs review: {len(needs_review)} | "
+        f"Stats: {stats_path}"
+    )
 
 
 if __name__ == "__main__":
