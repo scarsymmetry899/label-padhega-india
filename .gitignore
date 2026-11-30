@@ -1,0 +1,42 @@
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+.venv/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Raw downloaded dumps & large generated packages (keep small committed samples)
+data/raw/*
+!data/raw/.gitkeep
+packages/*.zip
+packages/*.tar.gz
+
+# Downloaded font binaries (reproducible via scripts/fetch_fonts.py)
+lpi/render/fonts/*.ttf
+lpi/render/fonts/*.otf
+lpi/render/fonts/*.woff2
+web/static/fonts/*.ttf
+web/static/fonts/*.otf
+web/static/fonts/*.woff2
+
+# Local reports & logs (keep committed deliverables explicitly if desired)
+reports/*.log
+reports/*.png
+reports/*.html
+!reports/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db

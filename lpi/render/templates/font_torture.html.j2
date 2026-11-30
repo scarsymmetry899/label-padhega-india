@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Label Padhega India — Font Torture Test</title>
+  <style>
+    @font-face {
+      font-family: "Baloo 2";
+      src: url("{{ fonts_uri }}/Baloo2.ttf") format("truetype");
+      font-weight: 400 800;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Baloo Tammudu 2";
+      src: url("{{ fonts_uri }}/BalooTammudu2.ttf") format("truetype");
+      font-weight: 400 800;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("{{ fonts_uri }}/Inter.ttf") format("truetype");
+      font-weight: 400 700;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Noto Sans Devanagari";
+      src: url("{{ fonts_uri }}/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 400 700;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Noto Sans Telugu";
+      src: url("{{ fonts_uri }}/NotoSansTelugu.ttf") format("truetype");
+      font-weight: 400 700;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("{{ fonts_uri }}/JetBrainsMono.ttf") format("truetype");
+      font-weight: 400 700;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Kalam";
+      src: url("{{ fonts_uri }}/Kalam-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Kalam";
+      src: url("{{ fonts_uri }}/Kalam-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Liberation Sans";
+      src: url("{{ fonts_uri }}/LiberationSans-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Liberation Sans";
+      src: url("{{ fonts_uri }}/LiberationSans-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Roboto Condensed";
+      src: url("{{ fonts_uri }}/RobotoCondensed.ttf") format("truetype");
+      font-weight: 400 700;
+      font-display: block;
+    }
+
+    :root {
+      --haldi: #F2B705;
+      --fssai-green: #1E8E3E;
+      --sindoor: #D7263D;
+      --kattha: #7A3E1D;
+      --notebook: #2F5DA8;
+      --ink: #14213D;
+      --rasoi: #FFF8E7;
+      --steel: #C9CED6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 32px;
+      width: 1120px;
+      background-color: var(--rasoi);
+      background-image:
+        linear-gradient(to right, transparent 60px, rgba(215, 38, 61, 0.25) 60px, rgba(215, 38, 61, 0.25) 62px, transparent 62px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(47, 93, 168, 0.08) 31px, rgba(47, 93, 168, 0.08) 32px);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-left: 48px;
+      border-bottom: 3px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .badge {
+      background: var(--haldi);
+      color: var(--ink);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding-left: 48px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--steel);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px rgba(20, 33, 61, 0.08);
+    }
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-family: "Baloo 2", sans-serif;
+      font-size: 18px;
+      color: var(--notebook);
+    }
+    .hi {
+      font-family: "Noto Sans Devanagari", "Baloo 2", sans-serif;
+      font-size: 20px;
+      line-height: 1.7;
+    }
+    .hi-display {
+      font-family: "Baloo 2", "Noto Sans Devanagari", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.65;
+    }
+    .hi-kalam {
+      font-family: "Kalam", "Noto Sans Devanagari", cursive;
+      font-size: 20px;
+      color: var(--sindoor);
+      line-height: 1.7;
+    }
+    .te {
+      font-family: "Noto Sans Telugu", sans-serif;
+      font-size: 20px;
+      line-height: 1.75;
+    }
+    .te-display {
+      font-family: "Baloo Tammudu 2", "Noto Sans Telugu", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .panel-sample {
+      font-family: "Liberation Sans", "Roboto Condensed", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      border: 2px solid var(--ink);
+      padding: 10px 12px;
+    }
+    .panel-sample strong {
+      font-family: "Roboto Condensed", "Liberation Sans", sans-serif;
+    }
+    .marks {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .mark-box {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--fssai-green);
+      background: #fff;
+    }
+    .mark-box.nonveg { border-color: var(--kattha); }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Label Padhega India · <span lang="hi">पढ़ेगा इंडिया</span> · <span lang="te">చదువుతుంది</span></h1>
+      <div class="mono" data-field="tagline">MRP ₹ 20.00 (Incl. of all taxes) · Per 100 g, zero hallucination</div>
+    </div>
+    <div class="badge">P0 FONT TORTURE · OFL SELF-HOSTED</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Devanagari Conjuncts &amp; Red Pen (Hindi)</h2>
+      <div class="hi-display" lang="hi" data-field="hi_display">क्षत्रिय · श्री · क्ष · श्र · ज्ञ · ड़ · नमकीन</div>
+      <div class="hi" lang="hi" data-field="hi_body">प्रति 100 ग्राम में कितनी चीनी है? कुल वसा (Total Fat) और सोडियम।</div>
+      <div class="hi-kalam" lang="hi" data-field="hi_kalam">रट्टा मारा! 12.5 g ≠ 3.7 g — फिर से पढ़ो।</div>
+    </div>
+
+    <div class="card">
+      <h2>Telugu Shaping &amp; Matras (Telugu)</h2>
+      <div class="te-display" lang="te" data-field="te_display">చక్కెర · ఉప్పు · కొవ్వు · పిండి పదార్థాలు</div>
+      <div class="te" lang="te" data-field="te_body">100 గ్రాములకు ఎంత చక్కెర ఉంది? మొత్తం శక్తి (kcal) మరియు సోడియం.</div>
+      <div class="mono" data-field="currency">₹ 1,234.50 · 12.5 g · 450 mg · 4.184 kJ/kcal</div>
+    </div>
+
+    <div class="card">
+      <h2>Nutrition Panel Typography (Liberation Sans / Roboto Condensed)</h2>
+      <div class="panel-sample" data-field="panel_sample">
+        <strong>NUTRITIONAL INFORMATION (Approx.) per 100 g / per serve (30 g)</strong><br />
+        Energy: 532 kcal | Protein: 6.8 g | Carbohydrate: 54.2 g | Total Sugars: 2.4 g |
+        Total Fat: 32.0 g | Saturated Fat: 14.5 g | Sodium: 680 mg<br />
+        Emulsifier (INS 322), Flavour Enhancer (INS 627, 631) · FSSAI Lic. No. 10012011000123
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Pass/Fail Marks &amp; Tabular Mono</h2>
+      <div class="mono" data-field="table_row">
+        sugar_per_serve = 18.4 g × 30 g / 100 = 5.52 g → 5.5 g (±0.1)
+      </div>
+      <div class="marks">
+        <span class="mark-box" title="Veg / Pass">
+          <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="#1E8E3E"/></svg>
+        </span>
+        <span class="mono">Correct / Veg dot</span>
+        <span class="mark-box nonveg" title="Non-Veg / Fail">
+          <svg width="14" height="14" viewBox="0 0 14 14"><polygon points="7,2 12,12 2,12" fill="#7A3E1D"/></svg>
+        </span>
+        <span class="mono">Wrong / Non-veg triangle</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

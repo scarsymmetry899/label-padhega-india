@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "label-padhega-india"
+version = "0.1.0"
+description = "Visual Task Factory for evaluating multimodal AI on Indian packaged-food labels, GST bills, and synthetic prescriptions."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Abhi Teja" }]
+dependencies = [
+    "jinja2>=3.1.4",
+    "numpy>=2.1.0",
+    "playwright>=1.48.0",
+    "pydantic>=2.9.2",
+    "structlog>=24.4.0",
+    "typer>=0.12.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis>=6.112.0",
+    "mypy>=1.13.0",
+    "pytest>=8.3.3",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+lpi = "lpi.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["lpi"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["lpi.schemas.*", "lpi.validate.*"]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
