@@ -1,0 +1,45 @@
+# Model evaluation configurations (cheap flash/mini/haiku/open tiers + local baseline)
+# Prices are approximate USD per 1M tokens for dry-run cost estimation and $10 budget guard.
+
+budget_cap_usd: 10.0
+
+models:
+  - id: gemini-2.5-flash
+    display_name: Gemini 2.5 Flash
+    provider: gemini
+    model_name: gemini-2.5-flash
+    env_key: GEMINI_API_KEY
+    input_cost_per_1m: 0.15
+    output_cost_per_1m: 0.60
+
+  - id: gpt-4o-mini
+    display_name: GPT-4o mini
+    provider: openai
+    model_name: gpt-4o-mini
+    env_key: OPENAI_API_KEY
+    input_cost_per_1m: 0.15
+    output_cost_per_1m: 0.60
+
+  - id: claude-3-5-haiku
+    display_name: Claude 3.5 Haiku
+    provider: anthropic
+    model_name: claude-3-5-haiku-latest
+    env_key: ANTHROPIC_API_KEY
+    input_cost_per_1m: 0.80
+    output_cost_per_1m: 4.00
+
+  - id: qwen2.5-vl-7b
+    display_name: Qwen 2.5 VL 7B (OpenRouter)
+    provider: openrouter
+    model_name: qwen/qwen-2.5-vl-7b-instruct
+    env_key: OPENROUTER_API_KEY
+    input_cost_per_1m: 0.20
+    output_cost_per_1m: 0.20
+
+  - id: rapidocr-baseline
+    display_name: RapidOCR Heuristic Baseline (Local)
+    provider: local_ocr
+    model_name: rapidocr-v4-regex
+    env_key: ""
+    input_cost_per_1m: 0.0
+    output_cost_per_1m: 0.0

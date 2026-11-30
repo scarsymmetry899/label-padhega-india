@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import asyncio
 from pathlib import Path
 
 import typer
 
 from lpi import __version__
 from lpi.diversity.metrics import deduplicate_tasks, write_diversity_report
+from lpi.evalh.runner import run_evaluation
 from lpi.ingest.dump_loader import (
     load_local_parquet,
     save_off_india_outputs,
@@ -181,6 +183,32 @@ def diversity(
     final_tasks = summary.kept if summary is not None else tasks
     report = write_diversity_report(final_tasks, dedupe=summary, out_path=out)
     typer.echo(f"Kept {len(final_tasks)}/{len(tasks)} tasks -> {report}")
+
+
+@app.command("eval")
+def eval_models(
+    tasks_path: Path = typer.Option(Path("data/generated/tasks.jsonl"), "--tasks"),
+    models: str = typer.Option(
+        "",
+        "--models",
+        help="Comma-separated model IDs or providers (empty = all configured).",
+    ),
+    limit: int = typer.Option(100, "--limit", help="Max tasks to evaluate."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Estimate cost without calling models."),
+) -> None:
+    """Evaluate configured models (skipping missing API keys) and emit Merit List."""
+    tasks = load_tasks_jsonl(tasks_path)
+    model_ids = [m.strip() for m in models.split(",") if m.strip()] or None
+    results, scores, skipped = asyncio.run(
+        run_evaluation(tasks=tasks, model_ids=model_ids, limit=limit, dry_run=dry_run)
+    )
+    if skipped:
+        typer.echo(f"Warning: skipped models missing API keys: {', '.join(skipped)}")
+    if dry_run:
+        typer.echo("Dry-run cost estimate written to reports/cost.md")
+    else:
+        hits = sum(1 for s in scores if s.is_correct)
+        typer.echo(f"Evaluated {len(results)} responses ({hits}/{len(scores)} correct) -> reports/")
 
 
 if __name__ == "__main__":

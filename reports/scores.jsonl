@@ -1,0 +1,50 @@
+{"task_id":"lpi-food-42-0000","model_id":"rapidocr-baseline","status":"correct","is_correct":true,"abs_error":"0","notes":""}
+{"task_id":"lpi-food-42-0001","model_id":"rapidocr-baseline","status":"hallucinated","is_correct":false,"abs_error":null,"notes":"Ratta maara (hallucinated on unanswerable)"}
+{"task_id":"lpi-food-42-0002","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":""}
+{"task_id":"lpi-food-42-0003","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-food-42-0004","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-food-42-0005","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-gst_-42-0006","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-gst_-42-0007","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-pres-42-0008","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-pres-42-0009","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":""}
+{"task_id":"lpi-food-42-0010","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"expected=['ins 100', 'ins 102', 'ins 450'], got=[]"}
+{"task_id":"lpi-food-42-0011","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-food-42-0012","model_id":"rapidocr-baseline","status":"correct","is_correct":true,"abs_error":"0","notes":""}
+{"task_id":"lpi-food-42-0013","model_id":"rapidocr-baseline","status":"hallucinated","is_correct":false,"abs_error":null,"notes":"Ratta maara (hallucinated on unanswerable)"}
+{"task_id":"lpi-food-42-0014","model_id":"rapidocr-baseline","status":"hallucinated","is_correct":false,"abs_error":null,"notes":"Ratta maara (hallucinated on unanswerable)"}
+{"task_id":"lpi-food-42-0015","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-gst_-42-0016","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":""}
+{"task_id":"lpi-gst_-42-0017","model_id":"rapidocr-baseline","status":"abstain_correct","is_correct":true,"abs_error":null,"notes":"Abstained accurately"}
+{"task_id":"lpi-pres-42-0018","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":""}
+{"task_id":"lpi-pres-42-0019","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-food-42-0020","model_id":"rapidocr-baseline","status":"correct","is_correct":true,"abs_error":"0","notes":""}
+{"task_id":"lpi-food-42-0021","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":"2237.10","notes":"expected=2249.7, got=12.6"}
+{"task_id":"lpi-food-42-0022","model_id":"rapidocr-baseline","status":"correct","is_correct":true,"abs_error":null,"notes":""}
+{"task_id":"lpi-food-42-0023","model_id":"rapidocr-baseline","status":"hallucinated","is_correct":false,"abs_error":null,"notes":"Ratta maara (hallucinated on unanswerable)"}
+{"task_id":"lpi-food-42-0024","model_id":"rapidocr-baseline","status":"hallucinated","is_correct":false,"abs_error":null,"notes":"Ratta maara (hallucinated on unanswerable)"}
+{"task_id":"lpi-food-42-0025","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":""}
+{"task_id":"lpi-gst_-42-0026","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-gst_-42-0027","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-pres-42-0028","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-pres-42-0029","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-food-42-0030","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":"43.04","notes":"expected=46.04, got=3.0"}
+{"task_id":"lpi-food-42-0031","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-food-42-0032","model_id":"rapidocr-baseline","status":"correct","is_correct":true,"abs_error":null,"notes":""}
+{"task_id":"lpi-food-42-0033","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-food-42-0034","model_id":"rapidocr-baseline","status":"abstain_correct","is_correct":true,"abs_error":null,"notes":"Abstained accurately"}
+{"task_id":"lpi-food-42-0035","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-gst_-42-0036","model_id":"rapidocr-baseline","status":"correct","is_correct":true,"abs_error":null,"notes":""}
+{"task_id":"lpi-gst_-42-0037","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-pres-42-0038","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-pres-42-0039","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":""}
+{"task_id":"lpi-food-42-0040","model_id":"rapidocr-baseline","status":"correct","is_correct":true,"abs_error":null,"notes":""}
+{"task_id":"lpi-food-42-0041","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":""}
+{"task_id":"lpi-food-42-0042","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-food-42-0043","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}
+{"task_id":"lpi-food-42-0044","model_id":"rapidocr-baseline","status":"correct","is_correct":true,"abs_error":"0","notes":""}
+{"task_id":"lpi-food-42-0045","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":"485.20","notes":"expected=21.80, got=507.0"}
+{"task_id":"lpi-gst_-42-0046","model_id":"rapidocr-baseline","status":"correct","is_correct":true,"abs_error":"0","notes":""}
+{"task_id":"lpi-gst_-42-0047","model_id":"rapidocr-baseline","status":"abstain_correct","is_correct":true,"abs_error":null,"notes":"Abstained accurately"}
+{"task_id":"lpi-pres-42-0048","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":""}
+{"task_id":"lpi-pres-42-0049","model_id":"rapidocr-baseline","status":"wrong","is_correct":false,"abs_error":null,"notes":"non_numeric_output"}

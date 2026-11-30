@@ -1,0 +1,52 @@
+[
+  {
+    "model_id": "rapidocr-baseline",
+    "total": 50,
+    "overall_acc": 24.0,
+    "by_family": {
+      "food_label": 26.7,
+      "gst_bill": 40.0,
+      "prescription": 0.0
+    },
+    "by_difficulty": {
+      "1": 58.3,
+      "2": 7.7,
+      "3": 27.3,
+      "4": 7.1
+    },
+    "by_perturbation": {
+      "blur": 8.3,
+      "colour_cast": 25.0,
+      "crumple": 0.0,
+      "glare": 14.3,
+      "jpeg": 0.0,
+      "low_res": 0.0,
+      "occlusion": 50.0,
+      "perspective": 50.0,
+      "rotation": 0.0,
+      "shadow": 0.0
+    },
+    "by_category": {
+      "additive": 25.0,
+      "arithmetic": 15.4,
+      "counting": 0.0,
+      "lookup": 23.1,
+      "multilingual": 25.0,
+      "threshold": 100.0,
+      "unanswerable": 44.4
+    },
+    "by_language": {
+      "en": 23.9,
+      "hi": 50.0,
+      "te": 0.0
+    },
+    "robustness_drop": 45.1,
+    "abstention_f1": 15.4,
+    "hallucinations": 5,
+    "cost_per_100_usd": 0.0,
+    "latency_p50_ms": 26420.3,
+    "avg_conf_correct": 0.632,
+    "avg_conf_wrong": 0.421,
+    "remark": "See me after class \u2014 needs dense-table practice. Weak in crumple (-58%). Ratta maara: 5 hallucinated on unanswerables. Trips on GST bill maths."
+  }
+]
