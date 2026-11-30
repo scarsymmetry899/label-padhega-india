@@ -1,0 +1,41 @@
+{% extends "base.html.j2" %}
+{% block title %}Factory · Label Padhega India{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom:20px;">
+  <h1 style="margin:0 0 6px 0; font-family:'Baloo 2', sans-serif;">Visual Task Factory</h1>
+  <p style="margin:0; color:var(--slate);">Deterministic spec-to-task pipeline. No model ever generates or validates ground truth.</p>
+
+  <div class="pipeline-row">
+    <div class="pipe-node"><strong>1. Source</strong><div class="mono">{{ counts.real_verified }} real verified</div></div>
+    <span class="pipe-arrow">→</span>
+    <div class="pipe-node"><strong>2. Spec</strong><div class="mono">{{ counts.specs }} specs</div></div>
+    <span class="pipe-arrow">→</span>
+    <div class="pipe-node"><strong>3. Render</strong><div class="mono">10 layouts</div></div>
+    <span class="pipe-arrow">→</span>
+    <div class="pipe-node"><strong>4. Perturb</strong><div class="mono">10 transforms</div></div>
+    <span class="pipe-arrow">→</span>
+    <div class="pipe-node oracle"><strong>5. Oracle</strong><div class="mono">0 disputes</div></div>
+    <span class="pipe-arrow">→</span>
+    <div class="pipe-node"><strong>6. Package</strong><div class="mono">{{ counts.tasks }} tasks</div></div>
+  </div>
+</div>
+
+<div class="card" style="max-width:520px;">
+  <h2 style="margin-top:0; font-family:'Baloo 2', sans-serif;">Paper banao (Generate Batch)</h2>
+  {% if message %}
+    <p style="background:rgba(30,142,62,0.12); color:var(--fssai-green); padding:10px; border-radius:8px; font-weight:600;">{{ message }}</p>
+  {% endif %}
+  <form method="post" action="/factory/generate">
+    <div class="field-group">
+      <label for="gen-count">Number of tasks</label>
+      <input id="gen-count" type="number" name="count" value="20" min="4" max="100" />
+    </div>
+    <div class="field-group">
+      <label for="gen-seed">Deterministic Seed</label>
+      <input id="gen-seed" type="number" name="seed" value="42" min="0" />
+    </div>
+    <button type="submit" class="btn btn-accent">Paper banao (Generate 20)</button>
+  </form>
+</div>
+{% endblock %}

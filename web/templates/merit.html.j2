@@ -1,0 +1,77 @@
+{% extends "base.html.j2" %}
+{% block title %}Merit List · Label Padhega India{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom:20px;">
+  <h1 style="margin:0 0 6px 0; font-family:'Baloo 2', sans-serif;">Merit List (Leaderboard)</h1>
+  <p style="margin:0; color:var(--slate);">Copies check ho rahi hain — every model graded against deterministic spec ground truth.</p>
+</div>
+
+{% if rows %}
+<div class="card" style="overflow-x:auto; margin-bottom:20px;">
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Model</th>
+        <th>Overall</th>
+        <th>Food</th>
+        <th>Bill</th>
+        <th>Rx</th>
+        <th>Robustness Δ</th>
+        <th>Abstention F1</th>
+        <th>Cost / 100</th>
+        <th>p50 (ms)</th>
+        <th>Teacher's Remarks (Rule-Based)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td class="mono"><strong>#{{ loop.index }}</strong></td>
+        <td class="mono"><strong>{{ r.model_id }}</strong><br/><span style="font-size:11px; color:var(--slate);">n={{ r.total }}</span></td>
+        <td class="mono"><strong>{{ "%.1f"|format(r.overall_acc) }}%</strong></td>
+        <td class="mono">{{ "%.1f"|format(r.by_family.get("food_label", 0.0)) }}%</td>
+        <td class="mono">{{ "%.1f"|format(r.by_family.get("gst_bill", 0.0)) }}%</td>
+        <td class="mono">{{ "%.1f"|format(r.by_family.get("prescription", 0.0)) }}%</td>
+        <td class="mono">{{ "%+.1f"|format(r.robustness_drop) }}%</td>
+        <td class="mono">{{ "%.1f"|format(r.abstention_f1) }}%</td>
+        <td class="mono">${{ "%.4f"|format(r.cost_per_100_usd) }}</td>
+        <td class="mono">{{ "%.0f"|format(r.latency_p50_ms) }}</td>
+        <td class="kalam">{{ r.remark }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card" style="overflow-x:auto;">
+  <h2 style="margin-top:0; font-family:'Baloo 2', sans-serif;">Accuracy by Perturbation (%)</h2>
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Model</th>
+        {% for p in pert_cols %}<th>{{ p }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td class="mono"><strong>{{ r.model_id }}</strong></td>
+        {% for p in pert_cols %}
+          {% set val = r.by_perturbation.get(p) %}
+          <td class="mono" style="background: {{ 'rgba(30,142,62,0.16)' if val is not none and val >= 60 else ('rgba(215,38,61,0.14)' if val is not none and val < 35 else 'transparent') }};">
+            {{ ("%.1f%%"|format(val)) if val is not none else "-" }}
+          </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card">
+  <p class="kalam">No evaluation scores recorded yet. Run <code>uv run lpi eval</code> to populate the Merit List.</p>
+</div>
+{% endif %}
+{% endblock %}

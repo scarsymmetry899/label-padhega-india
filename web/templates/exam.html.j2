@@ -1,0 +1,131 @@
+{% extends "base.html.j2" %}
+{% block title %}Exam Paper · Label Padhega India{% endblock %}
+
+{% block content %}
+<div class="three-pane">
+  <aside class="rail" aria-label="Task filters">
+    <h2 style="margin-top:0; font-family:'Baloo 2', sans-serif;">Exam Paper Filters</h2>
+    <form method="get" action="/">
+      <div class="field-group">
+        <label for="f-family">Family</label>
+        <select id="f-family" name="family">
+          <option value="">All families</option>
+          {% for opt in ['food_label', 'gst_bill', 'prescription'] %}
+            <option value="{{ opt }}" {{ 'selected' if filters.family == opt else '' }}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="f-diff">Difficulty</label>
+        <select id="f-diff" name="difficulty">
+          <option value="">All levels</option>
+          <option value="1" {{ 'selected' if filters.difficulty == '1' else '' }}>Section A · Easy (1)</option>
+          <option value="2" {{ 'selected' if filters.difficulty == '2' else '' }}>Section B · Medium (2)</option>
+          <option value="3" {{ 'selected' if filters.difficulty == '3' else '' }}>Section C · Hard (3)</option>
+          <option value="4" {{ 'selected' if filters.difficulty == '4' else '' }}>Bonus · Trick (4)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="f-cat">Category</label>
+        <select id="f-cat" name="category">
+          <option value="">All categories</option>
+          {% for opt in ['lookup','arithmetic','comparison','threshold','additive','counting','multilingual','unanswerable'] %}
+            <option value="{{ opt }}" {{ 'selected' if filters.category == opt else '' }}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="f-pert">Perturbation</label>
+        <select id="f-pert" name="perturbation">
+          <option value="">Any</option>
+          <option value="clean" {{ 'selected' if filters.perturbation == 'clean' else '' }}>clean</option>
+          {% for opt in ['rotation','perspective','blur','glare','crumple','low_res','jpeg','occlusion','shadow','colour_cast'] %}
+            <option value="{{ opt }}" {{ 'selected' if filters.perturbation == opt else '' }}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="f-lang">Language</label>
+        <select id="f-lang" name="lang">
+          <option value="">All</option>
+          {% for opt in ['en','hi','te','en_hi','en_te'] %}
+            <option value="{{ opt }}" {{ 'selected' if filters.lang == opt else '' }}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="f-src">Source</label>
+        <select id="f-src" name="source">
+          <option value="">Synthetic + Real</option>
+          <option value="synthetic" {{ 'selected' if filters.source == 'synthetic' else '' }}>Synthetic</option>
+          <option value="real" {{ 'selected' if filters.source == 'real' else '' }}>Real (Asli Label)</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button type="submit" class="btn btn-primary" style="flex:1;">Filter</button>
+        <a href="/" class="btn btn-ghost">Reset</a>
+      </div>
+    </form>
+  </aside>
+
+  <section>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <div>
+        <h1 style="margin:0; font-family:'Baloo 2', sans-serif; font-size:28px;">Exam Paper</h1>
+        <div class="mono" style="font-size:13px; color:var(--slate);">Showing {{ tasks | length }} of {{ total_count }} tasks</div>
+      </div>
+      <a href="/factory" class="btn btn-accent">Paper banao (Generate)</a>
+    </div>
+
+    {% if tasks %}
+      <div class="task-grid">
+        {% for item in tasks %}
+        {% set t = item.task %}
+        <a class="task-card" href="/task/{{ t.id }}">
+          <div class="strip-{{ t.family.value }}"></div>
+          <div class="thumb-wrap">
+            <img src="{{ item.image_url }}" alt="Task {{ t.id }}" loading="lazy" />
+            {% if t.source.kind.value == 'real' %}
+              <span class="asli-stamp">ASLI LABEL</span>
+            {% endif %}
+          </div>
+          <div class="card-body">
+            <div class="badges-row">
+              <span class="diff-badge diff-{{ t.difficulty.value }}">
+                {% if t.difficulty.value == 1 %}Section A · Easy
+                {% elif t.difficulty.value == 2 %}Section B · Med
+                {% elif t.difficulty.value == 3 %}Section C · Hard
+                {% else %}Bonus · Trick{% endif %}
+              </span>
+              <span class="chip">{{ t.question_lang.value | upper }}</span>
+              <span class="chip">{{ t.category.value }}</span>
+            </div>
+            <div class="q-clamp">{{ t.question }}</div>
+            <div class="badges-row" style="margin-top:auto;">
+              {% if t.perturbations %}
+                {% for p in t.perturbations[:2] %}
+                  <span class="chip">{{ p.name }} s{{ p.severity }}</span>
+                {% endfor %}
+                {% if t.perturbations | length > 2 %}
+                  <span class="chip">+{{ (t.perturbations | length) - 2 }}</span>
+                {% endif %}
+              {% else %}
+                <span class="chip">clean</span>
+              {% endif %}
+              {% if item.score_chip %}
+                <span class="chip {{ item.score_chip.css }}">{{ item.score_chip.label }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="text-align:center; padding:48px;">
+        <p class="kalam" style="font-size:22px;">Abhi tak koi sawaal nahi. Generate karo!</p>
+        <a href="/factory" class="btn btn-accent">Go to Factory</a>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

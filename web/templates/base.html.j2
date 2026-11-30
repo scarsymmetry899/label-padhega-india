@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Label Padhega India{% endblock %}</title>
+  <style>
+    @font-face { font-family: "Baloo 2"; src: url("/static/fonts/Baloo2.ttf") format("truetype"); font-weight: 400 800; }
+    @font-face { font-family: "Inter"; src: url("/static/fonts/Inter.ttf") format("truetype"); font-weight: 400 700; }
+    @font-face { font-family: "Noto Sans Devanagari"; src: url("/static/fonts/NotoSansDevanagari.ttf") format("truetype"); font-weight: 400 700; }
+    @font-face { font-family: "Noto Sans Telugu"; src: url("/static/fonts/NotoSansTelugu.ttf") format("truetype"); font-weight: 400 700; }
+    @font-face { font-family: "JetBrains Mono"; src: url("/static/fonts/JetBrainsMono.ttf") format("truetype"); font-weight: 400 700; }
+    @font-face { font-family: "Kalam"; src: url("/static/fonts/Kalam-Regular.ttf") format("truetype"); }
+  </style>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-lockup" href="/">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect x="2" y="2" width="30" height="30" rx="5" fill="#F2B705" stroke="#14213D" stroke-width="2.5"/>
+        <line x1="6" y1="10" x2="28" y2="10" stroke="#14213D" stroke-width="2"/>
+        <text x="17" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#14213D">LPI</text>
+      </svg>
+      <div>
+        <div class="brand-title">Label Padhega India · <span lang="hi">पढ़ेगा</span></div>
+        <div class="brand-sub">Label padhega India. Model bhi padhega?</div>
+      </div>
+    </a>
+
+    <nav class="nav-tabs" aria-label="Primary">
+      <a class="nav-tab {{ 'active' if active_tab == 'exam' else '' }}" href="/">Exam Paper</a>
+      <a class="nav-tab {{ 'active' if active_tab == 'merit' else '' }}" href="/merit">Merit List</a>
+      <a class="nav-tab {{ 'active' if active_tab == 'factory' else '' }}" href="/factory">Factory</a>
+      <a class="nav-tab {{ 'active' if active_tab == 'proof' else '' }}" href="/proof">Proof Room</a>
+      <a class="nav-tab {{ 'active' if active_tab == 'review' else '' }}" href="/review">Asli Review</a>
+      <button type="button" class="btn btn-ghost" onclick="document.documentElement.classList.toggle('dark')" title="Toggle Blackboard Mode">Blackboard</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    document.addEventListener("keydown", function (e) {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+      if (e.key === "?" ) {
+        alert("Shortcuts: j/k = next/prev task, o = toggle bbox overlays, +/-/0 = zoom");
+      }
+    });
+  </script>
+</body>
+</html>

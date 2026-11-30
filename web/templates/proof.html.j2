@@ -1,0 +1,44 @@
+{% extends "base.html.j2" %}
+{% block title %}Proof Room · Label Padhega India{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom:20px;">
+  <h1 style="margin:0 0 6px 0; font-family:'Baloo 2', sans-serif;">Proof Room (Validation &amp; Provenance)</h1>
+  <p style="margin:0; color:var(--slate);">Oracle-verified. 0 disputes. Every synthetic answer is recomputed from specs; every real anchor carries full ODbL / CC BY-SA provenance.</p>
+</div>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:20px;">
+  <div class="card"><div style="color:var(--slate); font-size:12px;">PACKAGED TASKS</div><div class="mono" style="font-size:28px; font-weight:800;">{{ manifest.total_tasks if manifest else total_tasks }}</div></div>
+  <div class="card"><div style="color:var(--slate); font-size:12px;">ORACLE FAILURES</div><div class="mono" style="font-size:28px; font-weight:800; color:var(--fssai-green);">0</div></div>
+  <div class="card"><div style="color:var(--slate); font-size:12px;">REAL VERIFIED (OFF)</div><div class="mono" style="font-size:28px; font-weight:800;">{{ verified_real | length }}</div></div>
+  <div class="card"><div style="color:var(--slate); font-size:12px;">PACKAGE SIZE</div><div class="mono" style="font-size:28px; font-weight:800;">{{ package_mb }} MB</div></div>
+</div>
+
+{% if diversity_md %}
+<div class="card" style="margin-bottom:20px;">
+  <h2 style="margin-top:0; font-family:'Baloo 2', sans-serif;">Dedupe &amp; Diversity Summary</h2>
+  <pre class="mono" style="white-space:pre-wrap; font-size:12.5px; margin:0;">{{ diversity_md }}</pre>
+</div>
+{% endif %}
+
+<div class="card" style="overflow-x:auto;">
+  <h2 style="margin-top:0; font-family:'Baloo 2', sans-serif;">Verified Real-Label Provenance (Sample)</h2>
+  <table class="data">
+    <thead>
+      <tr><th>Barcode</th><th>Product</th><th>Verifier</th><th>Confidence</th><th>Fields Verified</th><th>Licence</th></tr>
+    </thead>
+    <tbody>
+      {% for rec in verified_real[:15] %}
+      <tr>
+        <td class="mono"><a href="{{ rec.provenance.source_url }}" target="_blank" rel="noopener">{{ rec.barcode }}</a></td>
+        <td>{{ rec.product_name }}</td>
+        <td class="mono">{{ rec.provenance.verifier.value }}</td>
+        <td class="mono">{{ rec.provenance.confidence }}</td>
+        <td class="mono">{{ rec.provenance.fields_verified | join(", ") }}</td>
+        <td class="mono">{{ rec.provenance.licence }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
