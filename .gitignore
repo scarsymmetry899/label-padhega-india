@@ -36,6 +36,7 @@ reports/*.log
 reports/*.png
 reports/*.html
 reports/p2_gallery/
+reports/p3_gallery/
 !reports/.gitkeep
 
 # OS / IDE
