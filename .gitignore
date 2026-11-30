@@ -20,6 +20,7 @@ build/
 # Raw downloaded dumps & large generated packages (keep small committed samples)
 data/raw/*
 !data/raw/.gitkeep
+data/generated/
 packages/*.zip
 packages/*.tar.gz
 

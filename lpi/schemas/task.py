@@ -71,6 +71,10 @@ class Task(StrictModel):
 
     @model_validator(mode="after")
     def _validate_unanswerable_token(self) -> Task:
+        if self.answer_type == AnswerType.TEXT and isinstance(self.answer, Decimal):
+            self.answer = str(self.answer)
+        elif self.answer_type == AnswerType.NUMBER and isinstance(self.answer, str):
+            self.answer = Decimal(self.answer)
         if self.answer_type == AnswerType.UNANSWERABLE and self.answer not in (
             "NOT_VISIBLE",
             "NOT_ON_LABEL",

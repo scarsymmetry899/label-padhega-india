@@ -1,0 +1,59 @@
+# Nutrition threshold rules with official citations and access dates.
+# Excluded draft rules have status: draft and MUST NOT be used for scoring.
+
+rules:
+  uk_fsa_high_sugars:
+    status: active
+    label: "UK FSA Front-of-Pack High in Sugars"
+    source: "UK Department of Health / Food Standards Agency - Guide to creating a front of pack (FoP) nutrition label for pre-packed products sold through retail outlets (2016)"
+    url: "https://www.food.gov.uk/business-guidance/nutrition-labelling"
+    accessed_at: "2026-12-01"
+    solid_gt_per_100g: 22.5
+    liquid_gt_per_100ml: 11.25
+    unit: "g"
+
+  uk_fsa_high_fat:
+    status: active
+    label: "UK FSA Front-of-Pack High in Fat"
+    source: "UK Department of Health / Food Standards Agency FoP Nutrition Labelling Guide (2016)"
+    url: "https://www.food.gov.uk/business-guidance/nutrition-labelling"
+    accessed_at: "2026-12-01"
+    solid_gt_per_100g: 17.5
+    liquid_gt_per_100ml: 8.75
+    unit: "g"
+
+  uk_fsa_high_sat_fat:
+    status: active
+    label: "UK FSA Front-of-Pack High in Saturated Fat"
+    source: "UK Department of Health / Food Standards Agency FoP Nutrition Labelling Guide (2016)"
+    url: "https://www.food.gov.uk/business-guidance/nutrition-labelling"
+    accessed_at: "2026-12-01"
+    solid_gt_per_100g: 5.0
+    liquid_gt_per_100ml: 2.5
+    unit: "g"
+
+  uk_fsa_high_salt:
+    status: active
+    label: "UK FSA Front-of-Pack High in Salt"
+    source: "UK Department of Health / Food Standards Agency FoP Nutrition Labelling Guide (2016); salt = sodium * 2.5"
+    url: "https://www.food.gov.uk/business-guidance/nutrition-labelling"
+    accessed_at: "2026-12-01"
+    solid_gt_per_100g: 1.5
+    liquid_gt_per_100ml: 0.75
+    unit: "g"
+
+  who_free_sugars_guideline:
+    status: active
+    label: "WHO Adult Free Sugars 10% Energy Reference"
+    source: "WHO Guideline: Sugars intake for adults and children (2015)"
+    url: "https://www.who.int/publications/i/item/9789241549028"
+    accessed_at: "2026-12-01"
+    daily_limit_g: 50.0
+    conditional_limit_g: 25.0
+
+  who_searo_nutrient_profile_draft:
+    status: draft
+    label: "WHO-SEARO Nutrient Profile Model (excluded from scoring until verified against exact sub-category table)"
+    source: "WHO Regional Office for South-East Asia Nutrient Profile Model"
+    url: "https://www.who.int/southeastasia"
+    accessed_at: "2026-12-01"

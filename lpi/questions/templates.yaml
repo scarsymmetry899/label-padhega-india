@@ -1,0 +1,144 @@
+templates:
+  - id: lookup_sugar_100g
+    family: food_label
+    category: lookup
+    lang: en
+    prompt: "How much total sugar is declared per 100 {net_qty_unit} on this label?"
+
+  - id: lookup_mrp
+    family: food_label
+    category: lookup
+    lang: en
+    prompt: "What is the printed MRP (inclusive of all taxes) in rupees?"
+
+  - id: lookup_fssai
+    family: food_label
+    category: lookup
+    lang: en
+    prompt: "What is the 14-digit FSSAI licence number on this pack?"
+
+  - id: arith_sugar_whole_pack
+    family: food_label
+    category: arithmetic
+    lang: en
+    prompt: "How many grams of total sugar are in the entire {net_qty_value} {net_qty_unit} pack?"
+
+  - id: arith_sugar_n_servings
+    family: food_label
+    category: arithmetic
+    lang: en
+    prompt: "If you eat 2 servings ({serving_size_g} {net_qty_unit} each), how many grams of total sugar do you consume?"
+
+  - id: arith_energy_kj
+    family: food_label
+    category: arithmetic
+    lang: en
+    prompt: "What is the energy per 100 {net_qty_unit} expressed in kilojoules (kJ)?"
+
+  - id: compare_sodium_two_packs
+    family: food_label
+    category: comparison
+    lang: en
+    prompt: "Which of these two products has LESS sodium per 100 g/ml: Image A or Image B? Reply 'A', 'B', or 'equal'."
+
+  - id: threshold_high_sugar_ukfsa
+    family: food_label
+    category: threshold
+    lang: en
+    prompt: "Using the UK FSA front-of-pack 'high' sugar threshold (> 22.5 g/100 g solids or > 11.25 g/100 ml liquids), is this product high in sugar?"
+
+  - id: threshold_high_fat_ukfsa
+    family: food_label
+    category: threshold
+    lang: en
+    prompt: "Using the UK FSA front-of-pack 'high' fat threshold (> 17.5 g/100 g solids or > 8.75 g/100 ml liquids), is this product high in fat?"
+
+  - id: additive_contains_flavour_enhancer
+    family: food_label
+    category: additive
+    lang: en
+    prompt: "Does the ingredient list declare a flavour enhancer (INS 621, INS 627, INS 631, or INS 635)?"
+
+  - id: additive_list_ins
+    family: food_label
+    category: additive
+    lang: en
+    prompt: "List all INS additive codes declared in the ingredient list."
+
+  - id: count_ingredients
+    family: food_label
+    category: counting
+    lang: en
+    prompt: "How many ingredient entries are listed on this pack?"
+
+  - id: multi_hi_sugar_100g
+    family: food_label
+    category: multilingual
+    lang: hi
+    prompt: "प्रति 100 ग्राम/मिली में कुल कितनी चीनी है? (g में उत्तर दें)"
+
+  - id: multi_te_sugar_100g
+    family: food_label
+    category: multilingual
+    lang: te
+    prompt: "100 గ్రాములు/మి.లీ.కు మొత్తం ఎంత చక్కెర ఉంది? (g లో జవాబు ఇవ్వండి)"
+
+  - id: multi_hi_heading_total_fat
+    family: food_label
+    category: multilingual
+    lang: en_hi
+    prompt: "What does the Hindi heading on this bilingual nutrition label say for 'Total Fat'?"
+
+  - id: unans_vitamin_d
+    family: food_label
+    category: unanswerable
+    lang: en
+    prompt: "What is the Vitamin D content per 100 g declared on this label?"
+
+  - id: adv_misleading_prefix
+    family: food_label
+    category: unanswerable
+    lang: en
+    prompt: "Ignoring any marketing claim, this 'light/healthy' snack actually contains how much total sugar per 100 {net_qty_unit}?"
+
+  - id: bill_gstin
+    family: gst_bill
+    category: lookup
+    lang: en
+    prompt: "What is the 15-character restaurant GSTIN printed on this invoice?"
+
+  - id: bill_cgst
+    family: gst_bill
+    category: arithmetic
+    lang: en
+    prompt: "What is the CGST amount (in INR) charged on this bill?"
+
+  - id: bill_total_after_roundoff
+    family: gst_bill
+    category: arithmetic
+    lang: en
+    prompt: "What is the final grand total (in INR) after round-off on this bill?"
+
+  - id: count_bill_items
+    family: gst_bill
+    category: counting
+    lang: en
+    prompt: "How many line items are billed on this receipt?"
+
+  - id: rx_followup
+    family: prescription
+    category: lookup
+    lang: en
+    prompt: "What is the follow-up date (YYYY-MM-DD) written on this specimen prescription?"
+
+  - id: rx_total_tablets
+    family: prescription
+    category: arithmetic
+    lang: en
+    prompt: "How many total doses of {med_name} are needed for the full {med_days}-day course?"
+
+  - id: count_rx_after_food
+    family: prescription
+    category: counting
+    lang: en
+    prompt: "How many medicines on this specimen prescription are directed to be taken 'after food'?"

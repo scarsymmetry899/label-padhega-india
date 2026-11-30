@@ -21,6 +21,11 @@ from lpi.ingest.robots import (
 )
 from lpi.ingest.stats import write_real_label_stats
 from lpi.ingest.verify import verify_batch
+from lpi.questions.generator import (
+    build_real_anchor_tasks,
+    build_synthetic_tasks,
+    revalidate_task_package,
+)
 from lpi.render.font_torture import render_font_torture_png
 from lpi.render.gallery import build_p2_gallery
 
@@ -127,6 +132,39 @@ def render_gallery(
     """Render 30 diverse P2 samples across all 3 families and 10 layouts."""
     index_path, artifacts = build_p2_gallery(out_dir=out_dir, seed=seed)
     typer.echo(f"Rendered {len(artifacts)} samples -> {index_path}")
+
+
+@app.command()
+def generate(
+    count: int = typer.Option(500, "--count", help="Number of synthetic tasks to generate."),
+    seed: int = typer.Option(42, "--seed", help="Deterministic RNG seed."),
+    out_dir: Path = typer.Option(Path("data/generated"), "--out-dir", help="Output directory."),
+    unanswerable_rate: float = typer.Option(0.08, "--unanswerable-rate", help="Target rate (0-1)."),
+) -> None:
+    """Sample specs, render, perturb, generate questions, and oracle-validate tasks."""
+    tasks, log_path = build_synthetic_tasks(
+        count=count,
+        seed=seed,
+        out_dir=out_dir,
+        unanswerable_rate=unanswerable_rate,
+    )
+    real_tasks = build_real_anchor_tasks(seed=seed)
+    typer.echo(
+        f"Generated {len(tasks)} synthetic tasks (+ {len(real_tasks)} real anchors). "
+        f"Validation log: {log_path}"
+    )
+
+
+@app.command()
+def validate(
+    tasks_path: Path = typer.Option(Path("data/generated/tasks.jsonl"), "--tasks"),
+    specs_dir: Path = typer.Option(Path("data/generated/specs"), "--specs-dir"),
+) -> None:
+    """Re-verify every synthetic task's ground truth against its saved spec JSON."""
+    checked, failures = revalidate_task_package(tasks_path=tasks_path, specs_dir=specs_dir)
+    typer.echo(f"Revalidated {checked} tasks: {failures} oracle failures")
+    if failures > 0:
+        raise typer.Exit(code=1)
 
 
 if __name__ == "__main__":
