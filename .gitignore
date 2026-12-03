@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 .venv/
+.vercel/
 
 # Python caches & build artifacts
 __pycache__/
@@ -43,3 +44,6 @@ reports/p3_gallery/
 # OS / IDE
 .DS_Store
 Thumbs.db
+
+.vercel
+.env*
