@@ -5,10 +5,9 @@ from __future__ import annotations
 import re
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+from typing import Any
 
-from rapidocr_onnxruntime import RapidOCR
-
-_OCR_ENGINE: RapidOCR | None = None
+_OCR_ENGINE: Any = None
 
 FIELD_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
     (
@@ -86,9 +85,20 @@ FIELD_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
 ]
 
 
-def _get_engine() -> RapidOCR:
+def is_rapidocr_available() -> bool:
+    """Return True if rapidocr_onnxruntime is installed in the current environment."""
+    try:
+        import rapidocr_onnxruntime  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+def _get_engine() -> Any:
     global _OCR_ENGINE
     if _OCR_ENGINE is None:
+        from rapidocr_onnxruntime import RapidOCR
+
         _OCR_ENGINE = RapidOCR()
     return _OCR_ENGINE
 
@@ -119,7 +129,10 @@ def _group_boxes_into_rows(raw_result: list[object], y_tol: float = 12.0) -> lis
 
 def extract_text_from_image(image_path: Path) -> str:
     """Run RapidOCR on a nutrition panel image and return row-aligned line text."""
-    engine = _get_engine()
+    try:
+        engine = _get_engine()
+    except ImportError:
+        return ""
     result, _elapsed = engine(str(image_path))
     if not result:
         return ""

@@ -9,6 +9,7 @@ from pathlib import Path
 import typer
 
 from lpi import __version__
+from lpi.catalog.store import CatalogStore
 from lpi.diversity.metrics import deduplicate_tasks, write_diversity_report
 from lpi.evalh.runner import run_evaluation
 from lpi.ingest.dump_loader import (
@@ -34,10 +35,11 @@ from lpi.questions.generator import (
 )
 from lpi.render.font_torture import render_font_torture_png
 from lpi.render.gallery import build_p2_gallery
+from lpi.scanner.label_scanner import scan_image_bytes
 
 app = typer.Typer(
     name="lpi",
-    help="Label Padhega India: Visual Task Factory CLI.",
+    help="Label Padhega India: Consumer Food-Label Awareness & Database CLI.",
     no_args_is_help=True,
 )
 
@@ -244,6 +246,63 @@ def score(
     """Score an external predictions JSONL against a packaged LPI dataset."""
     summary = score_predictions_package(package_dir, predictions, model_id=model_id)
     typer.echo(json.dumps(summary, indent=2))
+
+
+@app.command("catalog-sync")
+def catalog_sync(
+    limit: int = typer.Option(
+        1000, "--limit", help="Max Indian products to stream from OFF Parquet."
+    ),
+    max_row_groups: int = typer.Option(180, "--max-row-groups", help="Max row groups to inspect."),
+    require_image: bool = typer.Option(
+        False, "--require-image", help="Require nutrition panel image."
+    ),
+    db_path: Path = typer.Option(Path("data/catalog/products.db"), "--db"),
+) -> None:
+    """Seed and expand the Indian packaged-food SQLite catalog from Open Food Facts."""
+    store = CatalogStore(db_path=db_path)
+    seeded = store.ensure_seeded()
+    typer.echo(f"Base local records in catalog: {seeded}")
+    rows, _schema = stream_hf_india_products(
+        limit=limit,
+        max_row_groups=max_row_groups,
+        require_nutrition_image=require_image,
+    )
+    normalised = [rec for row in rows if (rec := normalise_off_product(row)) is not None]
+    upserted = store.upsert_many(normalised, source_kind="openfoodfacts")
+    stats = store.catalog_stats()
+    typer.echo(
+        f"Synced {upserted} OFF India products -> total in DB: {stats['total']} "
+        f"(avg score: {stats['avg_score']}, grades: {stats['grades']})"
+    )
+
+
+@app.command("scan-label")
+def scan_label(
+    image: Path = typer.Option(..., "--image", help="Path to nutrition/ingredients label photo."),
+    name: str = typer.Option("", "--name", help="Optional product name hint."),
+) -> None:
+    """Run local OCR + deterministic health scorer on an uploaded label image."""
+    res = scan_image_bytes(
+        image.read_bytes(),
+        temp_dir=Path("data/raw/scans"),
+        product_name_hint=name,
+    )
+    typer.echo(
+        json.dumps(
+            {
+                "product_name": res.product_name,
+                "score": res.report.score,
+                "grade": res.report.grade,
+                "verdict": res.report.verdict.value,
+                "kid_verdict": res.report.kid_verdict.value,
+                "red_flags": res.report.red_flags,
+                "green_positives": res.report.green_positives,
+                "summary": res.report.plain_english_summary,
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

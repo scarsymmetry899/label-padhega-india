@@ -1,0 +1,203 @@
+{% extends "base.html.j2" %}
+{% block title %}{{ p.product_name }} · Health Report Card · Label Padhega India{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+  <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <a href="/" class="btn btn-ghost">← Back to Database</a>
+    <span class="chip">{{ r.consumer_category }}</span>
+    <span class="chip mono">Barcode: {{ p.barcode }}</span>
+  </div>
+  <a href="/compare?left={{ p.barcode }}" class="btn btn-accent">Compare with Another Product</a>
+</div>
+
+<div class="viewer-grid">
+  <section class="card" style="display:flex; flex-direction:column; gap:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h1 style="margin:0; font-family:'Baloo 2', sans-serif; font-size:28px; line-height:1.15;">{{ p.product_name }}</h1>
+        <div style="font-size:14px; color:var(--slate); margin-top:4px;">
+          Brand: <strong>{{ p.brands | join(', ') if p.brands else 'Unlisted' }}</strong> ·
+          NOVA Est. Group {{ r.ingredients_insights.nova_group_est }}
+          {% if r.ingredients_insights.nova_group_est == 4 %}(Ultra-Processed){% elif r.ingredients_insights.nova_group_est == 1 %}(Minimally Processed){% endif %}
+        </div>
+      </div>
+
+      <div style="text-align:right;">
+        <span class="grade-badge grade-{{ r.grade }}" style="font-size:18px; padding:8px 14px;">
+          {% if r.grade in ['A','B'] %}●{% elif r.grade == 'C' %}◆{% else %}▲{% endif %}
+          Grade {{ r.grade }} · {{ r.score }}/100
+        </span>
+        <div style="font-size:12.5px; font-weight:700; margin-top:6px;">
+          Verdict:
+          {% if r.verdict.value == 'healthy_choice' %}
+            <span class="light-green">Healthy Choice</span>
+          {% elif r.verdict.value == 'eat_occasionally' %}
+            <span class="light-amber">Eat Occasionally</span>
+          {% else %}
+            <span class="light-red">Limit / Watch Out</span>
+          {% endif %}
+          · Kids:
+          {% if r.kid_verdict.value == 'kid_friendly' %}
+            <span class="light-green">Kid-Friendly</span>
+          {% elif r.kid_verdict.value == 'occasional_treat' %}
+            <span class="light-amber">Occasional Treat</span>
+          {% else %}
+            <span class="light-red">Avoid for Kids</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="sugar-meter">
+      <div style="font-weight:700; font-size:14px;">Plain-English Verdict</div>
+      <p style="margin:4px 0 0; font-size:15px;">{{ r.plain_english_summary }}</p>
+      {% if r.teaspoons_sugar_per_serve is not none %}
+        <div class="mono" style="font-size:13px; margin-top:8px; padding-top:8px; border-top:1px dashed var(--kattha);">
+          Sugar check (per {{ r.serving_g_used }} g serve):
+          <strong>{{ r.teaspoons_sugar_per_serve }} teaspoons</strong> ·
+          <strong>{{ r.daily_sugar_pct_adult }}%</strong> of adult WHO daily cap (25 g) ·
+          <strong>{{ r.daily_sugar_pct_kid }}%</strong> of child daily cap (20 g)
+        </div>
+      {% endif %}
+    </div>
+
+    {% if r.red_flags %}
+    <div class="flag-box-red">
+      <div style="font-weight:800; color:var(--sindoor); margin-bottom:6px;">▲ What to Watch Out For ({{ r.red_flags | length }})</div>
+      <ul style="margin:0; padding-left:20px;">
+        {% for f in r.red_flags %}<li>{{ f }}</li>{% endfor %}
+        {% for kw in r.kid_warnings %}<li style="color:var(--kattha); font-weight:600;">Kid Alert: {{ kw }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if r.green_positives %}
+    <div class="flag-box-green">
+      <div style="font-weight:800; color:var(--fssai-green); margin-bottom:6px;">● What's Good Inside ({{ r.green_positives | length }})</div>
+      <ul style="margin:0; padding-left:20px;">
+        {% for g in r.green_positives %}<li>{{ g }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <div>
+      <h2 style="margin:0 0 8px 0; font-family:'Baloo 2', sans-serif; font-size:21px;">Nutrition Traffic Lights</h2>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Nutrient</th>
+            <th>Per 100 g/ml</th>
+            <th>Per Serve ({{ r.serving_g_used }} g)</th>
+            <th>Traffic Light &amp; Guidance</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in r.traffic_lights %}
+          <tr>
+            <td><strong>{{ item.label }}</strong></td>
+            <td class="mono">{{ item.per_100_value if item.per_100_value is not none else '—' }} {{ item.unit }}</td>
+            <td class="mono">{{ item.per_serve_value if item.per_serve_value is not none else '—' }} {{ item.unit }}</td>
+            <td>
+              <span class="light-{{ item.light.value }}">
+                {% if item.light.value == 'green' %}● Low / Good
+                {% elif item.light.value == 'amber' %}◆ Moderate
+                {% else %}▲ High / Limit{% endif %}
+              </span>
+              <div style="font-size:12px; color:var(--slate);">{{ item.note }}</div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h2 style="margin:0 0 8px 0; font-family:'Baloo 2', sans-serif; font-size:21px;">Ingredient &amp; INS Additive Decoder</h2>
+      {% if r.ingredients_insights.top_ingredients %}
+        <div style="margin-bottom:10px; font-size:13.5px;">
+          <strong>Top 3 Dominant Ingredients (highest % by weight):</strong>
+          {% for top in r.ingredients_insights.top_ingredients %}
+            <span class="chip">{{ loop.index }}. {{ top }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if p.ingredients_text %}
+        <p style="background:rgba(47,93,168,0.05); border:1px solid var(--steel); border-radius:8px; padding:10px; font-size:13px;">
+          {{ p.ingredients_text }}
+        </p>
+      {% else %}
+        <p style="font-size:13px; color:var(--slate);">Ingredient list not yet recorded for this product — upload a pack back-panel photo on <a href="/scan">Scan Label</a> to enrich it.</p>
+      {% endif %}
+
+      {% if r.decoded_additives %}
+        <table class="data" style="margin-top:10px;">
+          <thead>
+            <tr><th>INS Code</th><th>Name &amp; Role</th><th>Safety &amp; Impact</th></tr>
+          </thead>
+          <tbody>
+            {% for add in r.decoded_additives %}
+            <tr>
+              <td class="mono"><strong>{{ add.code }}</strong></td>
+              <td>
+                <strong>{{ add.name }}</strong>
+                <div style="font-size:12px; color:var(--slate);">{{ add.ins_class }}</div>
+              </td>
+              <td>
+                <span class="light-{{ add.risk_tier.value }}">
+                  {% if add.risk_tier.value == 'green' %}● Safe / Natural
+                  {% elif add.risk_tier.value == 'amber' %}◆ Moderate / Processed
+                  {% else %}▲ Avoid / Limit{% endif %}
+                </span>
+                <div style="font-size:12.5px;">{{ add.plain_english }}</div>
+                {% if add.kid_note %}<div class="kalam" style="font-size:13px;">Kid note: {{ add.kid_note }}</div>{% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+    </div>
+  </section>
+
+  <aside style="display:flex; flex-direction:column; gap:16px;">
+    <div class="card">
+      <h2 style="margin:0 0 10px 0; font-family:'Baloo 2', sans-serif; font-size:20px;">Pack / Nutrition Photo</h2>
+      <div class="stage-wrap" style="padding:8px; text-align:center;">
+        <img src="{{ thumb_url }}" alt="{{ p.product_name }}" style="max-width:100%; border-radius:8px;" />
+      </div>
+      <div style="font-size:12px; color:var(--slate); margin-top:8px;">
+        Source: <strong>{{ p.provenance.source }}</strong> ({{ p.provenance.licence }}) ·
+        <a href="{{ p.provenance.source_url }}" target="_blank" rel="noopener">Open Source Record</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 10px 0; font-family:'Baloo 2', sans-serif; font-size:21px;">Healthier Alternatives</h2>
+      <p style="font-size:13px; color:var(--slate); margin:0 0 10px 0;">Better-scoring options in our Indian DB &amp; whole-food kitchen swaps:</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        {% for alt in alternatives %}
+        <div style="border:1.5px solid {{ 'var(--fssai-green)' if alt.is_homemade_swap else 'var(--steel)' }}; border-radius:10px; padding:10px 12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span class="grade-badge grade-{{ alt.grade }}">● Grade {{ alt.grade }} · {{ alt.score }}</span>
+            {% if alt.is_homemade_swap %}
+              <span class="chip chip-pass">Whole-Food Swap</span>
+            {% endif %}
+          </div>
+          <div style="font-weight:700; margin-top:6px;">
+            {% if alt.barcode %}
+              <a href="/product/{{ alt.barcode }}">{{ alt.product_name }}</a>
+            {% else %}
+              {{ alt.product_name }}
+            {% endif %}
+          </div>
+          <div style="font-size:12.5px; color:var(--slate);">{{ alt.brands | join(', ') }}</div>
+          <div style="font-size:12.5px; margin-top:4px;">{{ alt.reason }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

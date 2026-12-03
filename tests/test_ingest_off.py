@@ -10,7 +10,6 @@ from pathlib import Path
 
 import httpx
 import pytest
-from fastapi.testclient import TestClient
 from PIL import Image
 
 from lpi.ingest.cache import IngestCache
@@ -26,7 +25,6 @@ from lpi.ingest.off_client import MissingContactEmailError, OFFClient, RateLimit
 from lpi.ingest.stats import write_real_label_stats
 from lpi.ingest.verify import apply_human_review, load_jsonl_records, verify_batch
 from lpi.schemas.common import NutritionUnit, VerifierType
-from web import app as web_app_module
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -218,19 +216,14 @@ def test_ocr_verification_and_human_review_flow(
     assert len(needs) == 1
     assert needs[0].barcode == rec2.barcode
 
-    # Test /review FastAPI UI approving rec2.
-    monkeypatch.setattr(web_app_module, "VERIFIED_PATH", verified_path)
-    monkeypatch.setattr(web_app_module, "NEEDS_REVIEW_PATH", needs_path)
-    monkeypatch.setattr(web_app_module, "RAW_IMAGES_DIR", tmp_path)
-    ui_client = TestClient(web_app_module.create_app())
-    resp = ui_client.get("/review")
-    assert resp.status_code == 200
-    assert rec2.product_name in resp.text
-
-    post = ui_client.post(
-        f"/review/{rec2.barcode}", data={"decision": "approve"}, follow_redirects=False
+    # Test human review workflow approving rec2.
+    reviewed = apply_human_review(
+        barcode=rec2.barcode,
+        approved=True,
+        verified_path=verified_path,
+        needs_review_path=needs_path,
     )
-    assert post.status_code == 303
+    assert reviewed is not None
     assert len(load_jsonl_records(verified_path)) == 2
     assert len(load_jsonl_records(needs_path)) == 0
     human_rec = [r for r in load_jsonl_records(verified_path) if r.barcode == rec2.barcode][0]

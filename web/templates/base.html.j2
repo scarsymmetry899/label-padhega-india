@@ -4,6 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{% block title %}Label Padhega India{% endblock %}</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     @font-face { font-family: "Baloo 2"; src: url("/static/fonts/Baloo2.ttf") format("truetype"); font-weight: 400 800; }
     @font-face { font-family: "Inter"; src: url("/static/fonts/Inter.ttf") format("truetype"); font-weight: 400 700; }
@@ -17,23 +21,24 @@
 <body>
   <header class="topbar">
     <a class="brand-lockup" href="/">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-        <rect x="2" y="2" width="30" height="30" rx="5" fill="#F2B705" stroke="#14213D" stroke-width="2.5"/>
-        <line x1="6" y1="10" x2="28" y2="10" stroke="#14213D" stroke-width="2"/>
-        <text x="17" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#14213D">LPI</text>
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="2" y="2" width="32" height="32" rx="6" fill="#F2B705" stroke="#14213D" stroke-width="2.5"/>
+        <circle cx="11" cy="11" r="3.5" fill="#1E8E3E"/>
+        <polygon points="25,7.5 28.5,14.5 21.5,14.5" fill="#D7263D"/>
+        <text x="18" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#14213D">LPI</text>
       </svg>
       <div>
         <div class="brand-title">Label Padhega India · <span lang="hi">पढ़ेगा</span></div>
-        <div class="brand-sub">Label padhega India. Model bhi padhega?</div>
+        <div class="brand-sub">Label padhega India, toh healthy khayega India.</div>
       </div>
     </a>
 
     <nav class="nav-tabs" aria-label="Primary">
-      <a class="nav-tab {{ 'active' if active_tab == 'exam' else '' }}" href="/">Exam Paper</a>
-      <a class="nav-tab {{ 'active' if active_tab == 'merit' else '' }}" href="/merit">Merit List</a>
-      <a class="nav-tab {{ 'active' if active_tab == 'factory' else '' }}" href="/factory">Factory</a>
-      <a class="nav-tab {{ 'active' if active_tab == 'proof' else '' }}" href="/proof">Proof Room</a>
-      <a class="nav-tab {{ 'active' if active_tab == 'review' else '' }}" href="/review">Asli Review</a>
+      <a class="nav-tab {{ 'active' if active_tab == 'discover' else '' }}" href="/">Discover DB</a>
+      <a class="nav-tab {{ 'active' if active_tab == 'scan' else '' }}" href="/scan">Scan Label</a>
+      <a class="nav-tab {{ 'active' if active_tab == 'compare' else '' }}" href="/compare">Compare</a>
+      <a class="nav-tab {{ 'active' if active_tab == 'additives' else '' }}" href="/additives">Additive Wiki</a>
+      <a class="nav-tab {{ 'active' if active_tab == 'contribute' else '' }}" href="/contribute">Contribute &amp; Sources</a>
       <button type="button" class="btn btn-ghost" onclick="document.documentElement.classList.toggle('dark')" title="Toggle Blackboard Mode">Blackboard</button>
     </nav>
   </header>
@@ -42,13 +47,9 @@
     {% block content %}{% endblock %}
   </main>
 
-  <script>
-    document.addEventListener("keydown", function (e) {
-      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
-      if (e.key === "?" ) {
-        alert("Shortcuts: j/k = next/prev task, o = toggle bbox overlays, +/-/0 = zoom");
-      }
-    });
-  </script>
+  <footer style="max-width:1280px; margin:0 auto 28px; padding:0 24px 0 68px; font-size:12.5px; color:var(--slate);">
+    Educational food-label transparency powered by deterministic FSSAI / WHO / ICMR-NIN thresholds ·
+    Real Indian data from <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (ODbL / DbCL; images CC BY-SA).
+  </footer>
 </body>
 </html>

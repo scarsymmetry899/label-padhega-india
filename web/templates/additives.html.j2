@@ -1,0 +1,72 @@
+{% extends "base.html.j2" %}
+{% block title %}INS Additive & Ingredient Wiki · Label Padhega India{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <h1 style="margin:0; font-family:'Baloo 2', sans-serif; font-size:28px;">Indian Food Additive (INS / E-Number) Wiki</h1>
+  <p style="margin:6px 0 0; color:var(--slate);">
+    Ever wondered what <strong>INS 319 (TBHQ)</strong>, <strong>INS 102 (Tartrazine)</strong>, <strong>INS 627</strong>, or <strong>INS 471</strong> actually are?
+    Search any INS code, additive name, or child-safety impact below, linked directly to Codex Alimentarius &amp; FSSAI classes.
+  </p>
+
+  <form method="get" action="/additives" class="search-bar-row">
+    <input type="text" name="q" class="search-input" value="{{ query }}" placeholder="Search e.g. INS 319, Tartrazine, sweetener, preservative, MSG..." />
+    <select name="tier" style="min-height:46px; border:2px solid var(--ink); border-radius:10px; padding:6px 12px; background:var(--card-bg); color:var(--ink);">
+      <option value="">All Risk Tiers ({{ all_count }})</option>
+      <option value="red" {{ 'selected' if tier == 'red' else '' }}>▲ Red — Limit / Avoid for Kids</option>
+      <option value="amber" {{ 'selected' if tier == 'amber' else '' }}>◆ Amber — Ultra-Processed Signal</option>
+      <option value="green" {{ 'selected' if tier == 'green' else '' }}>● Green — Natural / Benign</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Search Wiki</button>
+    {% if query or tier %}<a href="/additives" class="btn btn-ghost">Reset</a>{% endif %}
+  </form>
+</section>
+
+<div class="card">
+  <div class="mono" style="font-size:13px; color:var(--slate); margin-bottom:10px;">
+    Showing {{ additives | length }} INS/E additives · Catalog usage counts from {{ stats.total }} Indian products
+  </div>
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Chemical / Common Name</th>
+        <th>Risk &amp; Kid Safety</th>
+        <th>Plain-English Impact</th>
+        <th>In DB</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for add in additives %}
+      {% set cnt = product_counts.get(add.code, 0) %}
+      <tr>
+        <td class="mono"><strong>{{ add.code }}</strong></td>
+        <td>
+          <strong>{{ add.name }}</strong>
+          <div style="font-size:12px; color:var(--slate);">{{ add.ins_class }}</div>
+        </td>
+        <td>
+          <span class="light-{{ add.risk_tier.value }}">
+            {% if add.risk_tier.value == 'green' %}● Safe / Natural
+            {% elif add.risk_tier.value == 'amber' %}◆ Moderate
+            {% else %}▲ Avoid / Limit{% endif %}
+          </span>
+          <div style="font-size:12px;">{{ 'Kid-Safe' if add.kid_safe else 'Caution for Kids' }}</div>
+        </td>
+        <td>
+          <div>{{ add.plain_english }}</div>
+          {% if add.kid_note %}<div class="kalam" style="font-size:13px;">{{ add.kid_note }}</div>{% endif %}
+        </td>
+        <td class="mono">
+          {% if cnt > 0 %}
+            <a href="/?q={{ add.code }}">{{ cnt }} products →</a>
+          {% else %}
+            0
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

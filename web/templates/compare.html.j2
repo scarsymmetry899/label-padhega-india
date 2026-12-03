@@ -1,0 +1,93 @@
+{% extends "base.html.j2" %}
+{% block title %}Compare Two Products · Label Padhega India{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <h1 style="margin:0; font-family:'Baloo 2', sans-serif; font-size:28px;">Side-by-Side Product Battle (Cart Check)</h1>
+  <p style="margin:6px 0 0; color:var(--slate);">
+    Deciding between two items on Blinkit or a kirana shelf? Compare sugar teaspoons, sodium, Palm Oil, Maida, red additives, and kid safety head-to-head.
+  </p>
+
+  <form method="get" action="/compare" style="display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end; margin-top:14px;">
+    <div class="field-group" style="margin-bottom:0;">
+      <label for="cmp-left">Product A</label>
+      <select id="cmp-left" name="left">
+        {% for opt in options %}
+          <option value="{{ opt.barcode }}" {{ 'selected' if left_item and opt.barcode == left_item.record.barcode else '' }}>
+            [{{ opt.grade }} · {{ opt.score }}] {{ opt.product_name }}{% if opt.brands %} ({{ opt.brands }}){% endif %}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field-group" style="margin-bottom:0;">
+      <label for="cmp-right">Product B</label>
+      <select id="cmp-right" name="right">
+        {% for opt in options %}
+          <option value="{{ opt.barcode }}" {{ 'selected' if right_item and opt.barcode == right_item.record.barcode else '' }}>
+            [{{ opt.grade }} · {{ opt.score }}] {{ opt.product_name }}{% if opt.brands %} ({{ opt.brands }}){% endif %}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-accent">Compare</button>
+  </form>
+</section>
+
+{% if left_item and right_item %}
+  {% set lr = left_item.report %}
+  {% set rr = right_item.report %}
+  <div class="flag-box-green" style="margin-bottom:18px;">
+    <strong>Comparison Verdict:</strong>
+    {% if lr.score > rr.score %}
+      <span class="light-green">● {{ left_item.record.product_name }}</span> scores higher ({{ lr.score }}/100 vs {{ rr.score }}/100) and is the cleaner pick.
+    {% elif rr.score > lr.score %}
+      <span class="light-green">● {{ right_item.record.product_name }}</span> scores higher ({{ rr.score }}/100 vs {{ lr.score }}/100) and is the cleaner pick.
+    {% else %}
+      Both products tie at {{ lr.score }}/100 — inspect individual red flags below.
+    {% endif %}
+  </div>
+
+  <div class="compare-grid">
+    {% for label, side in [('Product A', left_item), ('Product B', right_item)] %}
+    {% set p = side.record %}
+    {% set r = side.report %}
+    <section class="card" style="border:{{ '2.5px solid var(--fssai-green)' if (label == 'Product A' and lr.score >= rr.score) or (label == 'Product B' and rr.score > lr.score) else '1px solid var(--steel)' }};">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span class="chip">{{ label }}</span>
+        <span class="grade-badge grade-{{ r.grade }}">Grade {{ r.grade }} · {{ r.score }}/100</span>
+      </div>
+      <h2 style="margin:0 0 4px; font-family:'Baloo 2', sans-serif; font-size:22px;">
+        <a href="/product/{{ p.barcode }}" style="color:inherit; text-decoration:none;">{{ p.product_name }}</a>
+      </h2>
+      <div style="font-size:13px; color:var(--slate); margin-bottom:12px;">
+        {{ p.brands | join(', ') if p.brands else 'Indian Grocery' }} · {{ r.consumer_category }}
+      </div>
+
+      <table class="data">
+        <tbody>
+          <tr><th>Kid Verdict</th><td><strong>{{ r.kid_verdict.value.replace('_', ' ').title() }}</strong></td></tr>
+          <tr><th>Sugar / 100g</th><td class="mono">{{ r.teaspoons_sugar_per_100 if r.teaspoons_sugar_per_100 is not none else '—' }} tsp</td></tr>
+          <tr><th>Palm Oil</th><td>{{ '▲ Yes' if r.ingredients_insights.palm_oil else '● No' }}</td></tr>
+          <tr><th>Maida (Refined)</th><td>{{ '▲ Yes' if r.ingredients_insights.refined_flour_maida else '● No' }}</td></tr>
+          <tr><th>NOVA Processing</th><td class="mono">Group {{ r.ingredients_insights.nova_group_est }}</td></tr>
+          <tr><th>INS Additives</th><td class="mono">{{ r.decoded_additives | length }} ({{ r.decoded_additives | selectattr('risk_tier.value', 'equalto', 'red') | list | length }} Red)</td></tr>
+        </tbody>
+      </table>
+
+      {% if r.red_flags %}
+        <div class="flag-box-red" style="margin-top:12px; font-size:13px;">
+          <strong>Red Flags:</strong>
+          <ul style="margin:4px 0 0; padding-left:18px;">{% for f in r.red_flags %}<li>{{ f }}</li>{% endfor %}</ul>
+        </div>
+      {% endif %}
+      {% if r.green_positives %}
+        <div class="flag-box-green" style="margin-top:10px; font-size:13px;">
+          <strong>Positives:</strong>
+          <ul style="margin:4px 0 0; padding-left:18px;">{% for g in r.green_positives %}<li>{{ g }}</li>{% endfor %}</ul>
+        </div>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

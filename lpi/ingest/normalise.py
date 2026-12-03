@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
-from lpi.ingest.cache import IngestCache
 from lpi.schemas.common import NutrientValue, NutritionUnit, Provenance, VerifierType
 from lpi.schemas.real import RealProductRecord
 
@@ -42,6 +43,7 @@ NUTRIMENT_SPECS: list[tuple[str, str, NutritionUnit]] = [
     ("total_fat", "fat_100g", NutritionUnit.G),
     ("sat_fat", "saturated-fat_100g", NutritionUnit.G),
     ("trans_fat", "trans-fat_100g", NutritionUnit.G),
+    ("fiber", "fiber_100g", NutritionUnit.G),
     ("cholesterol", "cholesterol_100g", NutritionUnit.G),
     ("sodium", "sodium_100g", NutritionUnit.G),
     ("salt", "salt_100g", NutritionUnit.G),
@@ -93,11 +95,14 @@ def extract_ins_codes(additives_tags: list[str] | None, ingredients_text: str | 
 
     if ingredients_text:
         for match in re.finditer(
-            r"\b(?:INS|E)[\s\-]?(\d{3,4})(\([ivx]+\))?\b", ingredients_text, re.I
+            r"\b(?:INS|E)[\s\-]?(\d{3,4})(?:\s*(\([ivx]+\))|([a-z]{1,2})\b)?",
+            ingredients_text,
+            re.I,
         ):
             num = match.group(1)
-            suffix_raw = (match.group(2) or "").lower()
-            code = f"INS {num}{suffix_raw}"
+            suffix_raw = (match.group(2) or match.group(3) or "").lower()
+            suffix_str = ROMAN_SUFFIXES.get(suffix_raw, suffix_raw)
+            code = f"INS {num}{suffix_str}"
             if code not in seen:
                 seen.add(code)
                 found.append(code)
@@ -316,7 +321,9 @@ def normalise_off_product(
     if ts.tzinfo is None:
         ts = ts.replace(tzinfo=IST)
 
-    payload_sha = IngestCache.sha256_json(raw)
+    payload_sha = hashlib.sha256(
+        json.dumps(raw, sort_keys=True, ensure_ascii=False, default=str).encode("utf-8")
+    ).hexdigest()
     prov = Provenance(
         source="openfoodfacts",
         source_url=f"https://world.openfoodfacts.org/product/{barcode}",
