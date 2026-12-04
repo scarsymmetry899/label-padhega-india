@@ -21,12 +21,14 @@ class HealthVerdict(StrEnum):
     HEALTHY_CHOICE = "healthy_choice"
     EAT_OCCASIONALLY = "eat_occasionally"
     LIMIT_UNHEALTHY = "limit_unhealthy"
+    INSUFFICIENT_DATA = "insufficient_data"
 
 
 class KidVerdict(StrEnum):
     KID_FRIENDLY = "kid_friendly"
     OCCASIONAL_TREAT = "occasional_treat"
     AVOID_FOR_KIDS = "avoid_for_kids"
+    INSUFFICIENT_DATA = "insufficient_data"
 
 
 class DecodedAdditive(StrictModel):
@@ -74,7 +76,7 @@ class ProductHealthReport(StrictModel):
     """Complete deterministic consumer health verdict for an Indian packaged food."""
 
     score: int = Field(ge=0, le=100)
-    grade: str = Field(pattern="^[A-E]$")
+    grade: str = Field(pattern="^[A-EU]$")
     verdict: HealthVerdict
     kid_verdict: KidVerdict
     consumer_category: str

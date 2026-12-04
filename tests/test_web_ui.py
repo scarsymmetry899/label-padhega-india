@@ -129,6 +129,40 @@ def test_consumer_ui_routes_filters_scan_compare_and_contribute(
     assert detail.status_code == 200
     assert "PureNut" in detail.text
 
+    bomb = client.get("/product/8900000000002")
+    assert bomb.status_code == 200
+    assert "What to Watch Out For (" in bomb.text
+    assert "Healthy Choice" not in bomb.text or "Limit" in bomb.text
+
+    scan_page = client.get("/scan")
+    inter_font = Path(__file__).resolve().parents[1] / "web" / "static" / "fonts" / "Inter.ttf"
+    if inter_font.is_file():
+        assert "/static/fonts/Inter.ttf" in scan_page.text
+        assert client.get("/static/fonts/Inter.ttf").status_code == 200
+    else:
+        assert "/static/fonts/Inter.ttf" not in scan_page.text
+    assert "Kid-Friendly" in scan_resp.text or "Healthy Choice" in scan_resp.text
+    assert "Verdict:" in scan_resp.text
+
+    compare = client.get("/compare")
+    assert compare.status_code == 200
+    assert compare.text.count('value="8900000000001"') == 2
+    assert compare.text.count('value="8900000000002"') == 2
+    assert compare.text.count("<option") == 8
+
+    robots = client.get("/robots.txt")
+    assert robots.status_code == 200
+    assert "User-agent: *" in robots.text
+    assert "Sitemap:" in robots.text
+    sitemap = client.get("/sitemap.xml")
+    assert sitemap.status_code == 200
+    assert "<urlset" in sitemap.text
+    assert "/product/8900000000001" in sitemap.text
+    assert client.head("/").status_code == 200
+    css = client.get("/static/styles.css")
+    assert css.status_code == 200
+    assert "max-age=86400" in css.headers.get("cache-control", "")
+
 
 def test_vercel_serverless_entrypoint(tmp_path: Path, monkeypatch) -> None:
     import api.index as vercel_entry
@@ -145,3 +179,50 @@ def test_vercel_serverless_entrypoint(tmp_path: Path, monkeypatch) -> None:
     assert client.get("/").status_code == 200
     assert client.get("/scan").status_code == 200
     assert client.get("/additives").status_code == 200
+
+
+def test_added_sugar_product_shows_sugar_check_and_watch_count(tmp_path: Path, monkeypatch) -> None:
+    from lpi.catalog.store import reset_catalog_store_cache
+
+    reset_catalog_store_cache()
+    monkeypatch.delenv("VERCEL", raising=False)
+    db = tmp_path / "added.db"
+    store = CatalogStore(db_path=db)
+    prov = Provenance(
+        source="openfoodfacts",
+        source_url="https://world.openfoodfacts.org/product/8906069691949",
+        licence="ODbL-1.0",
+        retrieved_at=datetime.now(tz=IST),
+        sha256="e" * 64,
+        fields_verified=["added_sugars"],
+        confidence=1.0,
+        verifier=VerifierType.HUMAN,
+    )
+    store.upsert_product(
+        RealProductRecord(
+            barcode="8906069691949",
+            product_name="Apple Drink",
+            brands=["Sample"],
+            categories=["en:beverages"],
+            serving_size_g=Decimal("30"),
+            ingredients_text="Apple Juice, Sugar, Preservative (INS 211), Colour (INS 150d)",
+            ins_codes=["INS 211", "INS 150d"],
+            nutriments_per_100={
+                "added_sugars": NutrientValue(value=Decimal("23.15"), unit=NutritionUnit.G),
+            },
+            provenance=prov,
+        ),
+        source_kind="openfoodfacts",
+    )
+    monkeypatch.setattr(web_app_module, "DEFAULT_DB_PATH", db)
+    monkeypatch.setenv("MONGODB_URI", "")
+    client = TestClient(web_app_module.create_app())
+    page = client.get("/product/8906069691949")
+    assert page.status_code == 200
+    assert "Sugar check" in page.text
+    assert "teaspoons" in page.text
+    assert "What to Watch Out For (1)" not in page.text or "Kid Alert" in page.text
+    assert page.text.count("What to Watch Out For") == 1
+    compare = client.get("/compare?left=8906069691949&right=8906069691949")
+    assert "— tsp" not in compare.text
+    assert "tsp" in compare.text

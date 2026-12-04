@@ -14,8 +14,10 @@ from lpi.catalog.common import (
     DEFAULT_REAL_SOURCES,
     CatalogItem,
     build_catalog_doc,
-    load_seed_records,
+    hydrate_catalog_item,
+    load_seed_items,
     parse_csv_records,
+    picker_option,
 )
 from lpi.health.alternatives import find_healthier_alternatives
 from lpi.ingest.normalise import extract_ins_codes
@@ -75,6 +77,10 @@ class MongoCatalogStore:
             # Index creation is best-effort if restricted permissions are used.
             pass
 
+    def ping(self) -> None:
+        """Raise if the cluster cannot be reached. Does not log the URI."""
+        self._col.database.client.admin.command("ping")
+
     def count(self) -> int:
         return int(self._col.count_documents({}))
 
@@ -87,10 +93,16 @@ class MongoCatalogStore:
         current = self.count()
         if current > 0:
             return current
-        loaded = load_seed_records(jsonl_paths=jsonl_paths, sqlite_seed_path=sqlite_seed_path)
-        if loaded:
-            return self.upsert_many(loaded, source_kind="openfoodfacts")
-        return 0
+        loaded = load_seed_items(jsonl_paths=jsonl_paths, sqlite_seed_path=sqlite_seed_path)
+        if not loaded:
+            return 0
+        grouped: dict[str, list[RealProductRecord]] = {}
+        for rec, kind in loaded:
+            grouped.setdefault(kind, []).append(rec)
+        inserted = 0
+        for kind, recs in grouped.items():
+            inserted += self.upsert_many(recs, source_kind=kind)
+        return inserted
 
     def upsert_product(
         self,
@@ -123,10 +135,10 @@ class MongoCatalogStore:
 
     @staticmethod
     def _hydrate(doc: dict[str, Any]) -> CatalogItem:
-        return CatalogItem(
+        return hydrate_catalog_item(
             record=RealProductRecord.model_validate_json(doc["record_json"]),
             report=ProductHealthReport.model_validate_json(doc["report_json"]),
-            source_kind=str(doc.get("source_kind") or "openfoodfacts"),
+            stored_source=str(doc.get("source_kind") or ""),
         )
 
     def get_product(self, barcode: str) -> CatalogItem | None:
@@ -181,16 +193,47 @@ class MongoCatalogStore:
 
         filt: dict[str, Any] = {"$and": and_clauses} if and_clauses else {}
         sort_map: dict[str, list[tuple[str, int]]] = {
-            "score_desc": [("score", DESCENDING), ("product_name", ASCENDING)],
-            "score_asc": [("score", ASCENDING), ("product_name", ASCENDING)],
-            "sugar_asc": [("sugar_100g", ASCENDING), ("score", DESCENDING)],
-            "sugar_desc": [("sugar_100g", DESCENDING), ("score", ASCENDING)],
-            "name_asc": [("product_name", ASCENDING)],
+            "score_desc": [
+                ("score", DESCENDING),
+                ("product_name", ASCENDING),
+                ("barcode", ASCENDING),
+            ],
+            "score_asc": [
+                ("score", ASCENDING),
+                ("product_name", ASCENDING),
+                ("barcode", ASCENDING),
+            ],
+            "name_asc": [("product_name", ASCENDING), ("barcode", ASCENDING)],
         }
-        sort_spec = sort_map.get(sort_by, [("score", DESCENDING), ("product_name", ASCENDING)])
+        sort_spec = sort_map.get(
+            sort_by,
+            [("score", DESCENDING), ("product_name", ASCENDING), ("barcode", ASCENDING)],
+        )
 
         total = int(self._col.count_documents(filt))
-        docs = list(self._col.find(filt).sort(sort_spec).skip(offset).limit(limit))
+        if sort_by in ("sugar_asc", "sugar_desc"):
+            # SQLite uses COALESCE so unknown sugar sorts last. Mongo's native
+            # ascending sort puts nulls first, which disagreed with the local DB.
+            missing = 9999 if sort_by == "sugar_asc" else -1
+            sugar_dir = ASCENDING if sort_by == "sugar_asc" else DESCENDING
+            score_dir = DESCENDING if sort_by == "sugar_asc" else ASCENDING
+            pipeline: list[dict[str, Any]] = [
+                {"$match": filt},
+                {"$addFields": {"_sugar_sort": {"$ifNull": ["$sugar_100g", missing]}}},
+                {
+                    "$sort": {
+                        "_sugar_sort": sugar_dir,
+                        "score": score_dir,
+                        "product_name": ASCENDING,
+                        "barcode": ASCENDING,
+                    }
+                },
+                {"$skip": offset},
+                {"$limit": limit},
+            ]
+            docs = list(self._col.aggregate(pipeline))
+        else:
+            docs = list(self._col.find(filt).sort(sort_spec).skip(offset).limit(limit))
         return [self._hydrate(d) for d in docs], total
 
     def get_alternatives_for(
@@ -198,18 +241,45 @@ class MongoCatalogStore:
     ) -> list[AlternativeSuggestion]:
         """Return healthier packaged alternatives + kitchen swaps from MongoDB."""
         min_score = max(item.report.score + 4, 60)
-        docs = list(
+        rank = [
+            ("score", DESCENDING),
+            ("product_name", ASCENDING),
+            ("barcode", ASCENDING),
+        ]
+        same = list(
             self._col.find(
                 {
                     "barcode": {"$ne": item.record.barcode},
                     "score": {"$gt": min_score},
+                    "consumer_category": item.report.consumer_category,
                 }
             )
-            .sort([("score", DESCENDING)])
+            .sort(rank)
             .limit(120)
         )
-        candidates = [(self._hydrate(d).record, self._hydrate(d).report) for d in docs]
+        rest: list[dict[str, Any]] = []
+        if len(same) < 120:
+            rest = list(
+                self._col.find(
+                    {
+                        "barcode": {"$ne": item.record.barcode},
+                        "score": {"$gt": min_score},
+                        "consumer_category": {"$ne": item.report.consumer_category},
+                    }
+                )
+                .sort(rank)
+                .limit(120 - len(same))
+            )
+        candidates: list[tuple[RealProductRecord, ProductHealthReport]] = []
+        for doc in [*same, *rest]:
+            hydrated = self._hydrate(doc)
+            candidates.append((hydrated.record, hydrated.report))
         return find_healthier_alternatives(item.record, item.report, candidates, limit=limit)
+
+    def list_picker_options(self) -> list[dict[str, Any]]:
+        """Return every product for the compare picker, without hydrating full reports."""
+        docs = self._col.find({}).sort([("product_name", ASCENDING), ("barcode", ASCENDING)])
+        return [picker_option(doc) for doc in docs]
 
     def list_categories(self) -> list[tuple[str, int]]:
         pipeline = [

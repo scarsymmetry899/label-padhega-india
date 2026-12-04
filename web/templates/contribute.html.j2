@@ -35,11 +35,11 @@
   <section class="card">
     <h2 style="margin:0 0 12px 0; font-family:'Baloo 2', sans-serif; font-size:21px;">Add Verified Product Manually</h2>
     <form method="post" action="/contribute/manual" style="display:flex; flex-direction:column; gap:10px;">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div class="form-grid-2">
         <div class="field-group"><label for="m-bc">Barcode (optional)</label><input id="m-bc" type="text" name="barcode" placeholder="8901234567890" /></div>
         <div class="field-group"><label for="m-name">Product Name *</label><input id="m-name" type="text" name="product_name" required placeholder="e.g. Organic Ragi Cookies" /></div>
       </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div class="form-grid-2">
         <div class="field-group"><label for="m-brand">Brand</label><input id="m-brand" type="text" name="brands_text" placeholder="e.g. Slurrp Farm" /></div>
         <div class="field-group"><label for="m-srv">Serving Size (g/ml)</label><input id="m-srv" type="text" name="serving_size_g" placeholder="30" /></div>
       </div>

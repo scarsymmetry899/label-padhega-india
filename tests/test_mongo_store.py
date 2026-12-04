@@ -104,7 +104,46 @@ class _FakeMongoCollection:
         for op in ops:
             self.update_one(op._filter, op._doc, upsert=op._upsert)
 
+    def _eval(self, expr: Any, doc: dict[str, Any]) -> Any:
+        if isinstance(expr, dict) and "$ifNull" in expr:
+            field_ref, fallback = expr["$ifNull"]
+            key = field_ref[1:] if isinstance(field_ref, str) and field_ref.startswith("$") else ""
+            val = doc.get(key)
+            return fallback if val is None else val
+        if isinstance(expr, dict) and "$cond" in expr:
+            cond, yes, no = expr["$cond"]
+            if isinstance(cond, dict) and "$eq" in cond:
+                left, right = cond["$eq"]
+                left_val = (
+                    doc.get(left[1:]) if isinstance(left, str) and left.startswith("$") else left
+                )
+                return yes if left_val == right else no
+        return expr
+
+    def _aggregate_pipeline(self, pipeline: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        docs = [dict(d) for d in self.docs.values()]
+        for stage in pipeline:
+            if "$match" in stage:
+                docs = [d for d in docs if self._matches(d, stage["$match"])]
+            elif "$addFields" in stage:
+                for doc in docs:
+                    for field, expr in stage["$addFields"].items():
+                        doc[field] = self._eval(expr, doc)
+            elif "$sort" in stage:
+                for field, direction in reversed(list(stage["$sort"].items())):
+                    docs.sort(
+                        key=lambda d, f=field: (d.get(f) is None, d.get(f)),
+                        reverse=direction < 0,
+                    )
+            elif "$skip" in stage:
+                docs = docs[int(stage["$skip"]) :]
+            elif "$limit" in stage:
+                docs = docs[: int(stage["$limit"])]
+        return docs
+
     def aggregate(self, pipeline: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        if pipeline and "$group" not in pipeline[0]:
+            return self._aggregate_pipeline(pipeline)
         stage = pipeline[0]["$group"]
         grp_key = stage["_id"]
         if grp_key is None:
@@ -218,6 +257,113 @@ def test_mongo_catalog_store_parity_and_sqlite_seed(tmp_path: Path, monkeypatch)
     monkeypatch.setenv("MONGODB_URI", "mongodb+srv://user:pass@cluster.mongodb.net/lpi")
     status = storage_backend_status()
     assert status["kind"] == "mongodb"
+
+
+def _bare(barcode: str, name: str, **nutrients: str) -> RealProductRecord:
+    nutriments = {
+        key: NutrientValue(
+            value=Decimal(value),
+            unit=NutritionUnit.MG if key == "sodium" else NutritionUnit.G,
+        )
+        for key, value in nutrients.items()
+    }
+    source = "icmr-nin-ifct2017" if barcode.startswith("IFCT-") else "openfoodfacts"
+    return RealProductRecord(
+        barcode=barcode,
+        product_name=name,
+        brands=["ICMR-NIN IFCT 2017"] if barcode.startswith("IFCT-") else ["TestBrand"],
+        categories=["Cereals and Millets"] if barcode.startswith("IFCT-") else ["en:snacks"],
+        serving_size_g=Decimal("30"),
+        ingredients_text="Whole Indian food (Cereals)" if barcode.startswith("IFCT-") else name,
+        nutriments_per_100=nutriments,
+        provenance=Provenance(
+            source=source,
+            source_url="https://github.com/nodef/ifct2017"
+            if barcode.startswith("IFCT-")
+            else f"https://world.openfoodfacts.org/product/{barcode}",
+            licence="MIT / ICMR-NIN IFCT 2017" if barcode.startswith("IFCT-") else "ODbL-1.0",
+            retrieved_at=datetime.now(tz=IST),
+            sha256="d" * 64,
+            fields_verified=list(nutriments),
+            confidence=1.0,
+            verifier=VerifierType.SOURCE_STRUCTURED
+            if barcode.startswith("IFCT-")
+            else VerifierType.HUMAN,
+        ),
+    )
+
+
+def test_source_stamp_and_sugar_sort_match_across_backends(tmp_path: Path) -> None:
+    from lpi.catalog.common import build_catalog_doc
+
+    sweet = _bare("8901", "Sweet Snack", total_sugars="20", protein="4")
+    mild = _bare("8902", "Mild Snack", total_sugars="1", protein="4")
+    unknown = _bare("8903", "Mystery Snack", protein="6", sodium="80")
+    ifct = _bare("IFCT-A003", "Bajra", total_sugars="0.8", protein="11")
+
+    sqlite_db = tmp_path / "parity.db"
+    sq = CatalogStore(db_path=sqlite_db)
+    assert sq.upsert_product(ifct, source_kind="icmr_nin_ifct").source_kind == "icmr_nin_ifct"
+    sq.upsert_many([sweet, mild, unknown], source_kind="openfoodfacts")
+
+    fake_col = _FakeMongoCollection()
+    mg = MongoCatalogStore(uri="mongodb://fake", collection=fake_col)
+    wrong = build_catalog_doc(ifct, "openfoodfacts")
+    fake_col.docs[ifct.barcode] = wrong
+    for rec in (sweet, mild, unknown):
+        mg.upsert_product(rec, source_kind="openfoodfacts")
+
+    assert mg.get_product("IFCT-A003") is not None
+    assert mg.get_product("IFCT-A003").source_kind == "icmr_nin_ifct"
+    assert sq.get_product("IFCT-A003").source_kind == mg.get_product("IFCT-A003").source_kind
+
+    for sort_by in ("sugar_asc", "sugar_desc", "score_desc", "score_asc", "name_asc"):
+        sq_items, sq_total = sq.search_products(sort_by=sort_by, limit=10)
+        mg_items, mg_total = mg.search_products(sort_by=sort_by, limit=10)
+        assert sq_total == mg_total == 4
+        assert [it.record.barcode for it in sq_items] == [it.record.barcode for it in mg_items]
+
+    sq_sugar, _ = sq.search_products(sort_by="sugar_asc", limit=10)
+    assert [it.record.barcode for it in sq_sugar] == ["IFCT-A003", "8902", "8901", "8903"]
+    sq_desc, _ = sq.search_products(sort_by="sugar_desc", limit=10)
+    assert sq_desc[-1].record.barcode == "8903"
+    assert sq_desc[0].record.barcode == "8901"
+
+    sq_alts = [s.barcode for s in sq.get_alternatives_for(sq.get_product("8901"), limit=4)]
+    mg_alts = [s.barcode for s in mg.get_alternatives_for(mg.get_product("8901"), limit=4)]
+    assert sq_alts == mg_alts
+    assert len(sq.list_picker_options()) == len(mg.list_picker_options()) == 4
+
+
+def test_mongo_uri_unreachable_falls_back_to_sqlite(tmp_path: Path, monkeypatch) -> None:
+    from pymongo.errors import ConfigurationError
+
+    from lpi.catalog.store import reset_catalog_store_cache
+
+    reset_catalog_store_cache()
+    monkeypatch.delenv("VERCEL", raising=False)
+    sqlite_db = tmp_path / "fallback.db"
+    CatalogStore(db_path=sqlite_db).upsert_product(
+        _bare("8909", "Fallback Makhana", total_sugars="1", protein="8"),
+        source_kind="openfoodfacts",
+    )
+
+    class _Boom:
+        def __init__(self, *_args: Any, **_kwargs: Any) -> None:
+            raise ConfigurationError("DNS response does not contain an answer")
+
+    monkeypatch.setenv("MONGODB_URI", "mongodb+srv://user:pass@cluster.mongodb.net/lpi")
+    monkeypatch.setattr("lpi.catalog.store.MongoCatalogStore", _Boom)
+    try:
+        store = create_catalog_store(db_path=sqlite_db)
+        assert isinstance(store, CatalogStore)
+        assert store.get_product("8909") is not None
+        status = storage_backend_status()
+        assert status["warning"] is True
+        assert status["kind"] == "sqlite_fallback"
+        assert "unreachable" in status["label"].lower()
+    finally:
+        reset_catalog_store_cache()
 
 
 def test_ifct_csv_parser() -> None:

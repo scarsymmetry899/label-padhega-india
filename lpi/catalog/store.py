@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Protocol
 
+import structlog
 from dotenv import load_dotenv
 
 from lpi.catalog.common import (
@@ -17,14 +18,24 @@ from lpi.catalog.common import (
     DEFAULT_REAL_SOURCES,
     CatalogItem,
     build_catalog_doc,
-    load_seed_records,
+    hydrate_catalog_item,
+    load_seed_items,
     parse_csv_records,
+    picker_option,
 )
 from lpi.catalog.mongo_store import MongoCatalogStore
 from lpi.health.alternatives import find_healthier_alternatives
 from lpi.ingest.normalise import extract_ins_codes
 from lpi.schemas.health import AlternativeSuggestion, ProductHealthReport
 from lpi.schemas.real import RealProductRecord
+
+log = structlog.get_logger(__name__)
+
+# Process-local store and the last Mongo fallback, so an unreachable Atlas URI
+# does not raise on every page and the DB pill can report the SQLite fallback.
+_STORE_CACHE: tuple[tuple[str, str, str], CatalogStore | MongoCatalogStore] | None = None
+_FALLBACK_URI: str | None = None
+_FALLBACK_STATUS: dict[str, Any] | None = None
 
 
 class CatalogBackend(Protocol):
@@ -60,6 +71,7 @@ class CatalogBackend(Protocol):
     def additive_product_counts(self) -> dict[str, int]: ...
     def catalog_stats(self) -> dict[str, Any]: ...
     def import_csv_text(self, csv_text: str, source_label: str = "csv_import") -> int: ...
+    def list_picker_options(self) -> list[dict[str, Any]]: ...
 
 
 class CatalogStore:
@@ -121,10 +133,16 @@ class CatalogStore:
         """Seed the SQLite catalog from existing real Indian JSONL files if empty."""
         if self.count() > 0:
             return self.count()
-        loaded = load_seed_records(jsonl_paths=jsonl_paths)
-        if loaded:
-            return self.upsert_many(loaded, source_kind="openfoodfacts")
-        return 0
+        loaded = load_seed_items(jsonl_paths=jsonl_paths)
+        if not loaded:
+            return 0
+        grouped: dict[str, list[RealProductRecord]] = {}
+        for rec, kind in loaded:
+            grouped.setdefault(kind, []).append(rec)
+        inserted = 0
+        for kind, recs in grouped.items():
+            inserted += self.upsert_many(recs, source_kind=kind)
+        return inserted
 
     @staticmethod
     def _doc_to_tuple(doc: dict[str, Any]) -> tuple[Any, ...]:
@@ -243,10 +261,10 @@ class CatalogStore:
         return len(rows)
 
     def _hydrate(self, row: sqlite3.Row) -> CatalogItem:
-        return CatalogItem(
+        return hydrate_catalog_item(
             record=RealProductRecord.model_validate_json(row["record_json"]),
             report=ProductHealthReport.model_validate_json(row["report_json"]),
-            source_kind=str(row["source_kind"]),
+            stored_source=str(row["source_kind"]),
         )
 
     def get_product(self, barcode: str) -> CatalogItem | None:
@@ -303,13 +321,17 @@ class CatalogStore:
 
         where_sql = " AND ".join(clauses)
         order_map = {
-            "score_desc": "score DESC, product_name ASC",
-            "score_asc": "score ASC, product_name ASC",
-            "sugar_asc": "COALESCE(sugar_100g, 9999) ASC, score DESC",
-            "sugar_desc": "COALESCE(sugar_100g, -1) DESC, score ASC",
-            "name_asc": "product_name ASC",
+            "score_desc": "score DESC, product_name ASC, barcode ASC",
+            "score_asc": "score ASC, product_name ASC, barcode ASC",
+            "sugar_asc": (
+                "COALESCE(sugar_100g, 9999) ASC, score DESC, product_name ASC, barcode ASC"
+            ),
+            "sugar_desc": (
+                "COALESCE(sugar_100g, -1) DESC, score ASC, product_name ASC, barcode ASC"
+            ),
+            "name_asc": "product_name ASC, barcode ASC",
         }
-        order_sql = order_map.get(sort_by, "score DESC, product_name ASC")
+        order_sql = order_map.get(sort_by, "score DESC, product_name ASC, barcode ASC")
 
         with self._connect() as conn:
             total_row = conn.execute(
@@ -333,7 +355,8 @@ class CatalogStore:
                 """
                 SELECT * FROM catalog_products
                 WHERE barcode != ? AND score > ?
-                ORDER BY CASE WHEN consumer_category = ? THEN 0 ELSE 1 END, score DESC
+                ORDER BY CASE WHEN consumer_category = ? THEN 0 ELSE 1 END,
+                         score DESC, product_name ASC, barcode ASC
                 LIMIT 120
                 """,
                 (
@@ -342,8 +365,20 @@ class CatalogStore:
                     item.report.consumer_category,
                 ),
             ).fetchall()
-        candidates = [(self._hydrate(r).record, self._hydrate(r).report) for r in rows]
+        candidates = []
+        for row in rows:
+            hydrated = self._hydrate(row)
+            candidates.append((hydrated.record, hydrated.report))
         return find_healthier_alternatives(item.record, item.report, candidates, limit=limit)
+
+    def list_picker_options(self) -> list[dict[str, Any]]:
+        """Return every product for the compare picker, without parsing report JSON."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT barcode, product_name, brands_text, score, grade "
+                "FROM catalog_products ORDER BY product_name ASC, barcode ASC"
+            ).fetchall()
+        return [picker_option(dict(row)) for row in rows]
 
     def list_categories(self) -> list[tuple[str, int]]:
         with self._connect() as conn:
@@ -408,46 +443,50 @@ class CatalogStore:
         return self.upsert_many(records, source_kind=source_label)
 
 
+def reset_catalog_store_cache() -> None:
+    """Drop the process-local store cache. Used by tests that change backends."""
+    global _STORE_CACHE, _FALLBACK_URI, _FALLBACK_STATUS
+    _STORE_CACHE = None
+    _FALLBACK_URI = None
+    _FALLBACK_STATUS = None
+
+
 def storage_backend_status() -> dict[str, Any]:
     """Return active storage backend details without exposing secret credentials."""
     load_dotenv(override=False)
     mongo_uri = os.getenv("MONGODB_URI", "").strip()
+    if (
+        _FALLBACK_STATUS is not None
+        and _FALLBACK_URI
+        and mongo_uri == _FALLBACK_URI
+        and mongo_uri.startswith(("mongodb://", "mongodb+srv://"))
+    ):
+        return dict(_FALLBACK_STATUS)
     if mongo_uri.startswith(("mongodb://", "mongodb+srv://")):
         db_name = os.getenv("MONGODB_DB_NAME", "label_padhega_india").strip()
         return {
             "kind": "mongodb",
             "label": f"MongoDB Atlas ({db_name})",
             "persistent": True,
+            "warning": False,
         }
     if os.getenv("VERCEL"):
         return {
             "kind": "sqlite_tmp",
             "label": "SQLite Serverless (/tmp fallback — add MONGODB_URI for cloud persistence)",
             "persistent": False,
+            "warning": False,
         }
     return {
         "kind": "sqlite_local",
         "label": "SQLite Local (data/catalog/products.db)",
         "persistent": True,
+        "warning": False,
     }
 
 
-def create_catalog_store(
-    db_path: Path = DEFAULT_DB_PATH,
-    mongo_uri: str | None = None,
-) -> CatalogStore | MongoCatalogStore:
-    """Instantiate MongoCatalogStore when MONGODB_URI is set, else SQLite CatalogStore."""
-    load_dotenv(override=False)
-    uri = (mongo_uri if mongo_uri is not None else os.getenv("MONGODB_URI", "")).strip()
-    if uri.startswith(("mongodb://", "mongodb+srv://")):
-        db_name = (
-            os.getenv("MONGODB_DB_NAME", "label_padhega_india").strip() or "label_padhega_india"
-        )
-        col_name = os.getenv("MONGODB_COLLECTION", "catalog_products").strip() or "catalog_products"
-        mongo_store = MongoCatalogStore(uri=uri, db_name=db_name, collection_name=col_name)
-        mongo_store.ensure_seeded(sqlite_seed_path=db_path)
-        return mongo_store
-
+def _open_sqlite_store(db_path: Path) -> CatalogStore:
+    """Open the local catalog, copying the seed DB into /tmp on Vercel."""
     effective_path = db_path
     if os.getenv("VERCEL"):
         tmp_db = Path(tempfile.gettempdir()) / "lpi_products.db"
@@ -456,4 +495,65 @@ def create_catalog_store(
         effective_path = tmp_db
     sqlite_store = CatalogStore(db_path=effective_path)
     sqlite_store.ensure_seeded()
+    return sqlite_store
+
+
+def _mongo_fallback_status() -> dict[str, Any]:
+    if os.getenv("VERCEL"):
+        return {
+            "kind": "sqlite_tmp",
+            "label": "SQLite Serverless (MongoDB unreachable — /tmp fallback)",
+            "persistent": False,
+            "warning": True,
+        }
+    return {
+        "kind": "sqlite_fallback",
+        "label": "SQLite Local (MongoDB unreachable — data/catalog/products.db)",
+        "persistent": True,
+        "warning": True,
+    }
+
+
+def create_catalog_store(
+    db_path: Path = DEFAULT_DB_PATH,
+    mongo_uri: str | None = None,
+) -> CatalogStore | MongoCatalogStore:
+    """Open Mongo when it answers, otherwise the SQLite catalog.
+
+    A configured but unreachable Atlas URI used to raise ``ConfigurationError``
+    on every page. The first failed probe falls back to SQLite for this process
+    and ``storage_backend_status`` reports that warning on the DB pill.
+    """
+    global _STORE_CACHE, _FALLBACK_URI, _FALLBACK_STATUS
+    load_dotenv(override=False)
+    uri = (mongo_uri if mongo_uri is not None else os.getenv("MONGODB_URI", "")).strip()
+    cache_key = (uri, str(db_path), os.getenv("VERCEL", ""))
+    if _STORE_CACHE is not None and _STORE_CACHE[0] == cache_key:
+        return _STORE_CACHE[1]
+
+    if uri.startswith(("mongodb://", "mongodb+srv://")):
+        db_name = (
+            os.getenv("MONGODB_DB_NAME", "label_padhega_india").strip() or "label_padhega_india"
+        )
+        col_name = os.getenv("MONGODB_COLLECTION", "catalog_products").strip() or "catalog_products"
+        try:
+            mongo_store = MongoCatalogStore(uri=uri, db_name=db_name, collection_name=col_name)
+            mongo_store.ping()
+            mongo_store.ensure_seeded(sqlite_seed_path=db_path)
+        except Exception as exc:
+            log.warning("mongodb_unreachable_sqlite_fallback", error_type=type(exc).__name__)
+            sqlite_store = _open_sqlite_store(db_path)
+            _FALLBACK_URI = uri
+            _FALLBACK_STATUS = _mongo_fallback_status()
+            _STORE_CACHE = (cache_key, sqlite_store)
+            return sqlite_store
+        _FALLBACK_URI = None
+        _FALLBACK_STATUS = None
+        _STORE_CACHE = (cache_key, mongo_store)
+        return mongo_store
+
+    _FALLBACK_URI = None
+    _FALLBACK_STATUS = None
+    sqlite_store = _open_sqlite_store(db_path)
+    _STORE_CACHE = (cache_key, sqlite_store)
     return sqlite_store

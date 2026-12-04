@@ -187,3 +187,69 @@ def test_scanner_text_and_image_pipeline(tmp_path: Path) -> None:
     )
     assert img_res.product_name == "OCR Snack"
     assert img_res.report.score <= 100
+
+
+def test_added_sugars_used_when_total_sugars_missing() -> None:
+    drink = _sample_unhealthy().model_copy(
+        update={
+            "barcode": "8906069691949",
+            "product_name": "Apple Drink",
+            "categories": ["en:beverages"],
+            "serving_size_g": Decimal("30"),
+            "nutriments_per_100": {
+                "added_sugars": NutrientValue(value=Decimal("23.15"), unit=NutritionUnit.G),
+            },
+        }
+    )
+    report = score_product(drink)
+    assert report.teaspoons_sugar_per_100 == Decimal("5.8")
+    assert report.teaspoons_sugar_per_serve == Decimal("1.7")
+    assert report.daily_sugar_pct_adult == Decimal("27.8")
+    assert report.daily_sugar_pct_kid == Decimal("34.8")
+    assert report.grade != "A"
+    assert any(item.key == "added_sugars" for item in report.traffic_lights)
+
+    both = drink.model_copy(
+        update={
+            "nutriments_per_100": {
+                "total_sugars": NutrientValue(value=Decimal("4.5"), unit=NutritionUnit.G),
+                "added_sugars": NutrientValue(value=Decimal("3.0"), unit=NutritionUnit.G),
+            }
+        }
+    )
+    both_report = score_product(both)
+    assert both_report.teaspoons_sugar_per_100 == Decimal("1.1")
+
+
+def test_missing_nutrition_is_ungraded() -> None:
+    bare = _sample_healthy().model_copy(
+        update={
+            "nutriments_per_100": {},
+            "nutriments_per_serve": {},
+            "ingredients_text": "Whole Indian food (Cereals and Millets)",
+            "ins_codes": [],
+        }
+    )
+    report = score_product(bare)
+    assert report.grade == "U"
+    assert report.score == 0
+    assert report.verdict == HealthVerdict.INSUFFICIENT_DATA
+    assert report.kid_verdict == KidVerdict.INSUFFICIENT_DATA
+    assert "Insufficient nutrition data" in report.plain_english_summary
+
+
+def test_product_name_case_and_ocr_title() -> None:
+    from lpi.scanner.label_scanner import extract_product_name_from_ocr, normalise_product_name
+
+    assert normalise_product_name("MASALA POTATO CHIPS") == "Masala Potato Chips"
+    assert normalise_product_name("Masala Potato Chips") == "Masala Potato Chips"
+    assert normalise_product_name("masala potato chips") == "Masala Potato Chips"
+    ocr = "MASALA POTATO CHIPS\nIngredients: Potato 58%, Palmolein Oil, Sugar\nEnergy 536 kcal\n"
+    assert extract_product_name_from_ocr(ocr) == "MASALA POTATO CHIPS"
+    scanned = scan_manual_or_text(
+        product_name="MASALA POTATO CHIPS",
+        ingredients_text="Potato 58%, Palmolein Oil, Sugar",
+        total_sugars_g="4.5",
+    )
+    assert scanned.product_name == "Masala Potato Chips"
+    assert scanned.report.consumer_category == "Chips & Namkeen"
