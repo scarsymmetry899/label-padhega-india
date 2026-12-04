@@ -135,7 +135,12 @@ def test_consumer_ui_routes_filters_scan_compare_and_contribute(
     assert "Healthy Choice" not in bomb.text or "Limit" in bomb.text
 
     scan_page = client.get("/scan")
-    assert "/static/fonts/Inter.ttf" not in scan_page.text
+    inter_font = Path(__file__).resolve().parents[1] / "web" / "static" / "fonts" / "Inter.ttf"
+    if inter_font.is_file():
+        assert "/static/fonts/Inter.ttf" in scan_page.text
+        assert client.get("/static/fonts/Inter.ttf").status_code == 200
+    else:
+        assert "/static/fonts/Inter.ttf" not in scan_page.text
     assert "Kid-Friendly" in scan_resp.text or "Healthy Choice" in scan_resp.text
     assert "Verdict:" in scan_resp.text
 
