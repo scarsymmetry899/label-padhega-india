@@ -70,6 +70,7 @@ def test_consumer_ui_routes_filters_scan_compare_and_contribute(
     _seed_tmp_store(tmp_db)
     monkeypatch.setattr(web_app_module, "DEFAULT_DB_PATH", tmp_db)
     monkeypatch.setattr(web_app_module, "SCANS_DIR", tmp_path / "scans")
+    monkeypatch.setenv("MONGODB_URI", "")
 
     client = TestClient(web_app_module.create_app())
 
@@ -135,6 +136,7 @@ def test_vercel_serverless_entrypoint(tmp_path: Path, monkeypatch) -> None:
     tmp_db = tmp_path / "src_products.db"
     _seed_tmp_store(tmp_db)
     monkeypatch.setattr(web_app_module, "DEFAULT_DB_PATH", tmp_db)
+    monkeypatch.setenv("MONGODB_URI", "")
     monkeypatch.setenv("VERCEL", "1")
     monkeypatch.setenv("TEMP", str(tmp_path))
     monkeypatch.setenv("TMP", str(tmp_path))

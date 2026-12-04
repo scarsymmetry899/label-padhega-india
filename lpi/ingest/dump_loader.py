@@ -13,6 +13,7 @@ from typing import Any
 import httpx
 import pyarrow as pa
 import pyarrow.parquet as pq
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 HF_FOOD_PARQUET_URL = (
     "https://huggingface.co/datasets/openfoodfacts/product-database/resolve/main/food.parquet"
@@ -43,7 +44,7 @@ class HTTPRangeFile(io.RawIOBase):
     def __init__(
         self,
         url: str,
-        timeout: float = 30.0,
+        timeout: float = 45.0,
         block_size: int = 2 * 1024 * 1024,
         max_blocks: int = 32,
     ) -> None:
@@ -82,6 +83,19 @@ class HTTPRangeFile(io.RawIOBase):
     def tell(self) -> int:
         return self._pos
 
+    @retry(
+        retry=retry_if_exception_type(
+            (httpx.ConnectTimeout, httpx.ReadTimeout, httpx.ConnectError)
+        ),
+        stop=stop_after_attempt(4),
+        wait=wait_exponential(multiplier=1, min=1, max=8),
+        reraise=True,
+    )
+    def _fetch_range(self, start: int, end: int) -> bytes:
+        resp = self._client.get(self.url, headers={"Range": f"bytes={start}-{end}"})
+        resp.raise_for_status()
+        return resp.content
+
     def _get_block(self, block_idx: int) -> bytes:
         cached = self._blocks.get(block_idx)
         if cached is not None:
@@ -89,9 +103,7 @@ class HTTPRangeFile(io.RawIOBase):
             return cached
         start = block_idx * self._block_size
         end = min(start + self._block_size - 1, self.size - 1)
-        resp = self._client.get(self.url, headers={"Range": f"bytes={start}-{end}"})
-        resp.raise_for_status()
-        data = resp.content
+        data = self._fetch_range(start, end)
         self._blocks[block_idx] = data
         if len(self._blocks) > self._max_blocks:
             self._blocks.popitem(last=False)
@@ -198,13 +210,17 @@ def stream_hf_india_products(
             if scanned >= max_row_groups or len(selected_rows) >= limit:
                 break
             scanned += 1
-            countries_tbl = pf.read_row_group(rg, columns=["countries_tags"])
-            mask = [
-                bool(c and "en:india" in c) for c in countries_tbl["countries_tags"].to_pylist()
-            ]
-            if not any(mask):
-                continue
-            rg_tbl = pf.read_row_group(rg, columns=cols)
+            try:
+                countries_tbl = pf.read_row_group(rg, columns=["countries_tags"])
+                mask = [
+                    bool(c and "en:india" in c) for c in countries_tbl["countries_tags"].to_pylist()
+                ]
+                if not any(mask):
+                    continue
+                rg_tbl = pf.read_row_group(rg, columns=cols)
+            except httpx.HTTPError:
+                # Preserve all gathered rows if a remote range request times out mid-stream.
+                break
             for row, is_india in zip(rg_tbl.to_pylist(), mask, strict=True):
                 if not is_india:
                     continue

@@ -21,6 +21,7 @@ dependencies = [
     "playwright>=1.48.0",
     "pyarrow>=18.0.0",
     "pydantic>=2.9.2",
+    "pymongo>=4.10.0",
     "python-dotenv>=1.0.1",
     "python-multipart>=0.0.12",
     "pyyaml>=6.0.2",

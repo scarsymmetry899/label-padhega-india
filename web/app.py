@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import os
-import shutil
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,7 +14,13 @@ from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from lpi.catalog.store import DEFAULT_DB_PATH, CatalogItem, CatalogStore
+from lpi.catalog.store import (
+    DEFAULT_DB_PATH,
+    CatalogBackend,
+    CatalogItem,
+    create_catalog_store,
+    storage_backend_status,
+)
 from lpi.health.additives import ADDITIVE_REGISTRY, search_additives
 from lpi.scanner.label_scanner import (
     active_vision_status,
@@ -61,16 +66,8 @@ def _resolve_thumb_url(item: CatalogItem) -> str:
     )
 
 
-def _get_store() -> CatalogStore:
-    db_path = DEFAULT_DB_PATH
-    if os.getenv("VERCEL"):
-        tmp_db = Path(tempfile.gettempdir()) / "lpi_products.db"
-        if not tmp_db.exists() and db_path.exists():
-            shutil.copy2(db_path, tmp_db)
-        db_path = tmp_db
-    store = CatalogStore(db_path=db_path)
-    store.ensure_seeded()
-    return store
+def _get_store() -> CatalogBackend:
+    return create_catalog_store(db_path=DEFAULT_DB_PATH)
 
 
 def create_app() -> FastAPI:
@@ -388,6 +385,7 @@ def create_app() -> FastAPI:
             {
                 "active_tab": "contribute",
                 "stats": store.catalog_stats(),
+                "storage_status": storage_backend_status(),
                 "message": message,
             },
         )
@@ -434,6 +432,7 @@ def create_app() -> FastAPI:
             {
                 "active_tab": "contribute",
                 "stats": store.catalog_stats(),
+                "storage_status": storage_backend_status(),
                 "message": (
                     f"Added '{saved.record.product_name}' "
                     f"(Grade {saved.report.grade} · {saved.report.score}/100, "
@@ -457,6 +456,7 @@ def create_app() -> FastAPI:
             {
                 "active_tab": "contribute",
                 "stats": store.catalog_stats(),
+                "storage_status": storage_backend_status(),
                 "message": f"Imported {added} products cleanly from CSV.",
             },
         )

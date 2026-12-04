@@ -9,7 +9,8 @@ from pathlib import Path
 import typer
 
 from lpi import __version__
-from lpi.catalog.store import CatalogStore
+from lpi.catalog.common import load_seed_records
+from lpi.catalog.store import CatalogStore, create_catalog_store, storage_backend_status
 from lpi.diversity.metrics import deduplicate_tasks, write_diversity_report
 from lpi.evalh.runner import run_evaluation
 from lpi.ingest.dump_loader import (
@@ -17,6 +18,7 @@ from lpi.ingest.dump_loader import (
     save_off_india_outputs,
     stream_hf_india_products,
 )
+from lpi.ingest.ifct_loader import fetch_ifct_records
 from lpi.ingest.images import download_nutrition_images, update_attribution_doc
 from lpi.ingest.normalise import normalise_off_product
 from lpi.ingest.robots import (
@@ -272,9 +274,53 @@ def catalog_sync(
     upserted = store.upsert_many(normalised, source_kind="openfoodfacts")
     stats = store.catalog_stats()
     typer.echo(
-        f"Synced {upserted} OFF India products -> total in DB: {stats['total']} "
+        f"Synced {upserted} OFF India products -> total in SQLite: {stats['total']} "
         f"(avg score: {stats['avg_score']}, grades: {stats['grades']})"
     )
+    backend_info = storage_backend_status()
+    if backend_info["kind"] == "mongodb":
+        mongo_store = create_catalog_store(db_path=db_path)
+        m_upserted = mongo_store.upsert_many(normalised, source_kind="openfoodfacts")
+        typer.echo(
+            f"Also synced {m_upserted} products to {backend_info['label']} "
+            f"(total: {mongo_store.count()})"
+        )
+
+
+@app.command("mongo-sync")
+def mongo_sync(
+    db_path: Path = typer.Option(Path("data/catalog/products.db"), "--from-sqlite"),
+) -> None:
+    """Push all products from local SQLite catalog into configured MONGODB_URI."""
+    info = storage_backend_status()
+    if info["kind"] != "mongodb":
+        typer.echo("MONGODB_URI is not set in .env or environment; cannot sync to MongoDB.")
+        raise typer.Exit(code=1)
+    records = load_seed_records(sqlite_seed_path=db_path)
+    mongo_store = create_catalog_store(db_path=db_path)
+    n = mongo_store.upsert_many(records, source_kind="openfoodfacts")
+    typer.echo(f"Synced {n} records to {info['label']} -> total documents: {mongo_store.count()}")
+
+
+@app.command("ifct-sync")
+def ifct_sync(
+    db_path: Path = typer.Option(Path("data/catalog/products.db"), "--db"),
+) -> None:
+    """Import ICMR-NIN Indian Food Composition Tables 2017 (540+ Indian foods) into catalog."""
+    records = fetch_ifct_records()
+    sqlite_store = CatalogStore(db_path=db_path)
+    sqlite_store.ensure_seeded()
+    added = sqlite_store.upsert_many(records, source_kind="icmr_nin_ifct")
+    stats = sqlite_store.catalog_stats()
+    typer.echo(
+        f"Synced {added} ICMR-NIN IFCT 2017 Indian foods -> SQLite total: {stats['total']} "
+        f"(avg score: {stats['avg_score']})"
+    )
+    info = storage_backend_status()
+    if info["kind"] == "mongodb":
+        mongo_store = create_catalog_store(db_path=db_path)
+        mongo_store.upsert_many(records, source_kind="icmr_nin_ifct")
+        typer.echo(f"Also synced IFCT foods to {info['label']} (total: {mongo_store.count()})")
 
 
 @app.command("scan-label")

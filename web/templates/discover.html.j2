@@ -132,7 +132,7 @@
             <div class="thumb-wrap">
               <img src="{{ row.thumb_url }}" alt="{{ p.product_name }} pack" loading="lazy" />
               <span class="asli-stamp">
-                {% if row.item.source_kind == 'openfoodfacts' %}OFF VERIFIED{% else %}COMMUNITY SCAN{% endif %}
+                {% if row.item.source_kind == 'openfoodfacts' %}OFF VERIFIED{% elif row.item.source_kind == 'icmr_nin_ifct' %}ICMR-NIN IFCT{% else %}COMMUNITY SCAN{% endif %}
               </span>
             </div>
           </a>
