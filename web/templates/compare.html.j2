@@ -8,9 +8,10 @@
     Deciding between two items on Blinkit or a kirana shelf? Compare sugar teaspoons, sodium, Palm Oil, Maida, red additives, and kid safety head-to-head.
   </p>
 
-  <form method="get" action="/compare" style="display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end; margin-top:14px;">
+  <form method="get" action="/compare" class="compare-form">
     <div class="field-group" style="margin-bottom:0;">
       <label for="cmp-left">Product A</label>
+      <input type="search" class="picker-filter" placeholder="Filter all {{ options | length }} products" oninput="filterPicker('cmp-left', this.value)" aria-label="Filter product A" />
       <select id="cmp-left" name="left">
         {% for opt in options %}
           <option value="{{ opt.barcode }}" {{ 'selected' if left_item and opt.barcode == left_item.record.barcode else '' }}>
@@ -21,6 +22,7 @@
     </div>
     <div class="field-group" style="margin-bottom:0;">
       <label for="cmp-right">Product B</label>
+      <input type="search" class="picker-filter" placeholder="Filter all {{ options | length }} products" oninput="filterPicker('cmp-right', this.value)" aria-label="Filter product B" />
       <select id="cmp-right" name="right">
         {% for opt in options %}
           <option value="{{ opt.barcode }}" {{ 'selected' if right_item and opt.barcode == right_item.record.barcode else '' }}>
@@ -54,7 +56,7 @@
     <section class="card" style="border:{{ '2.5px solid var(--fssai-green)' if (label == 'Product A' and lr.score >= rr.score) or (label == 'Product B' and rr.score > lr.score) else '1px solid var(--steel)' }};">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <span class="chip">{{ label }}</span>
-        <span class="grade-badge grade-{{ r.grade }}">Grade {{ r.grade }} · {{ r.score }}/100</span>
+        <span class="grade-badge grade-{{ r.grade }}">{% if r.grade == 'U' %}◆ Ungraded{% else %}Grade {{ r.grade }} · {{ r.score }}/100{% endif %}</span>
       </div>
       <h2 style="margin:0 0 4px; font-family:'Baloo 2', sans-serif; font-size:22px;">
         <a href="/product/{{ p.barcode }}" style="color:inherit; text-decoration:none;">{{ p.product_name }}</a>
@@ -90,4 +92,16 @@
     {% endfor %}
   </div>
 {% endif %}
+<script>
+function filterPicker(selectId, query) {
+  const sel = document.getElementById(selectId);
+  const needle = (query || "").trim().toLowerCase();
+  for (const opt of sel.options) {
+    const show = !needle || opt.text.toLowerCase().includes(needle) || opt.value.toLowerCase().includes(needle);
+    const keep = show || opt.selected;
+    opt.hidden = !keep;
+    opt.disabled = !keep;
+  }
+}
+</script>
 {% endblock %}

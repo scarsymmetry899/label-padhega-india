@@ -230,8 +230,12 @@ def score_product(record: RealProductRecord) -> ProductHealthReport:
         record.ingredients_text, decoded_additives=decoded_adds, product_name=record.product_name
     )
 
-    sugar_100 = _get_val(p100, "total_sugars")
+    total_sugar_100 = _get_val(p100, "total_sugars")
     added_sugar_100 = _get_val(p100, "added_sugars")
+    # Labels often print added sugars and leave total sugars blank. Use added
+    # sugars for the teaspoon / WHO check in that case, without double-counting.
+    sugar_from_added_only = total_sugar_100 is None and added_sugar_100 is not None
+    sugar_100 = added_sugar_100 if sugar_from_added_only else total_sugar_100
     sat_fat_100 = _get_val(p100, "sat_fat")
     trans_fat_100 = _get_val(p100, "trans_fat")
     sodium_100 = _get_val(p100, "sodium")
@@ -239,7 +243,15 @@ def score_product(record: RealProductRecord) -> ProductHealthReport:
     fiber_100 = _get_val(p100, "fiber")
     kcal_100 = _get_val(p100, "energy_kcal")
 
-    sugar_serve = per_serve("total_sugars")
+    if sugar_from_added_only:
+        if "added_sugars" in ps:
+            sugar_serve = ps["added_sugars"].value
+        elif added_sugar_100 is not None:
+            sugar_serve = _q2(added_sugar_100 * serving_g / Decimal("100"))
+        else:
+            sugar_serve = None
+    else:
+        sugar_serve = per_serve("total_sugars")
     tsp_100 = _q1(sugar_100 / GRAMS_PER_TEASPOON) if sugar_100 is not None else None
     tsp_serve = _q1(sugar_serve / GRAMS_PER_TEASPOON) if sugar_serve is not None else None
     pct_adult = (
@@ -307,8 +319,8 @@ def score_product(record: RealProductRecord) -> ProductHealthReport:
         )
         traffic.append(
             NutrientTrafficItem(
-                key="total_sugars",
-                label="Total Sugars",
+                key="added_sugars" if sugar_from_added_only else "total_sugars",
+                label="Added Sugars" if sugar_from_added_only else "Total Sugars",
                 per_100_value=sugar_100,
                 per_serve_value=sugar_serve,
                 unit="g",
@@ -318,7 +330,7 @@ def score_product(record: RealProductRecord) -> ProductHealthReport:
             )
         )
 
-    if added_sugar_100 is not None and added_sugar_100 > Decimal("0"):
+    if added_sugar_100 is not None and added_sugar_100 > Decimal("0") and not sugar_from_added_only:
         add_s_serve = per_serve("added_sugars")
         add_light = TrafficLight.RED if added_sugar_100 > Decimal("10") else TrafficLight.AMBER
         if added_sugar_100 > Decimal("10"):
@@ -525,6 +537,45 @@ def score_product(record: RealProductRecord) -> ProductHealthReport:
         green_positives.append("Minimally processed / single-ingredient style food (NOVA 1)")
     elif insights.nova_group_est == 4:
         score -= Decimal("5")
+
+    nutrition_present = any(
+        key in p100
+        for key in (
+            "energy_kcal",
+            "total_sugars",
+            "added_sugars",
+            "sat_fat",
+            "trans_fat",
+            "sodium",
+            "protein",
+            "fiber",
+        )
+    )
+    if not nutrition_present:
+        summary = "Insufficient nutrition data to grade this product."
+        if red_flags:
+            summary += " Ingredient warnings are listed, but there is no nutrition panel to score."
+        return ProductHealthReport(
+            score=0,
+            grade="U",
+            verdict=HealthVerdict.INSUFFICIENT_DATA,
+            kid_verdict=KidVerdict.INSUFFICIENT_DATA,
+            consumer_category=category,
+            is_beverage=is_beverage,
+            serving_g_used=serving_g,
+            teaspoons_sugar_per_100=None,
+            teaspoons_sugar_per_serve=None,
+            daily_sugar_pct_adult=None,
+            daily_sugar_pct_kid=None,
+            traffic_lights=traffic,
+            decoded_additives=decoded_adds,
+            ingredients_insights=insights,
+            red_flags=red_flags,
+            green_positives=[],
+            kid_warnings=kid_warnings,
+            plain_english_summary=summary,
+            is_organic_or_clean=False,
+        )
 
     clamped = int(
         max(Decimal("0"), min(Decimal("100"), score.quantize(Decimal("1"), rounding=ROUND_HALF_UP)))

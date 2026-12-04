@@ -122,7 +122,7 @@ def find_healthier_alternatives(
             )
         )
 
-    ranked.sort(key=lambda item: (-item[0], item[1].product_name))
+    ranked.sort(key=lambda item: (-item[0], item[1].product_name, item[1].barcode or ""))
     out = [item[1] for item in ranked[:limit]]
 
     # Always append real-food kitchen swap(s) if category matches

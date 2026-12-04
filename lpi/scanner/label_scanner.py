@@ -101,6 +101,50 @@ def _parse_extra_fields(text: str) -> dict[str, NutrientValue]:
     return out
 
 
+_NAME_SKIP_RE = re.compile(
+    r"^(?:ingredients?|nutrition(?:al)?(?:\s+information|\s+facts)?|per\s+100|"
+    r"energy|protein|carb(?:ohydrate)?s?|total\s+fat|saturated|trans|"
+    r"sodium|salts?|sugars?|added\s+sugars?|serving|net\s+(?:qty|quantity|wt|weight)|"
+    r"m\.?r\.?p|best\s+before|allergen|contains|mfd|batch|fssai|expiry|exp\.?|storage)\b",
+    re.I,
+)
+
+
+def normalise_product_name(name: str) -> str:
+    """Collapse whitespace and title-case all-caps or all-lower OCR names.
+
+    Gemini and RapidOCR return the same label as ``MASALA POTATO CHIPS`` or
+    ``Masala Potato Chips`` on different runs. Mixed-case names are left as typed.
+    """
+    cleaned = " ".join(name.split())
+    if not cleaned:
+        return cleaned
+    letters = [ch for ch in cleaned if ch.isalpha()]
+    if not letters:
+        return cleaned
+    upper = sum(1 for ch in letters if ch.isupper())
+    if upper in (0, len(letters)):
+        return cleaned.title()
+    return cleaned
+
+
+def extract_product_name_from_ocr(text: str) -> str | None:
+    """Pick the product title from row-aligned RapidOCR text, when one is present."""
+    for raw_line in text.splitlines():
+        line = " ".join(raw_line.split()).strip(" :-|")
+        if len(line) < 3 or len(line) > 80:
+            continue
+        if _NAME_SKIP_RE.search(line):
+            continue
+        letters = [ch for ch in line if ch.isalpha()]
+        if len(letters) < 3:
+            continue
+        if sum(ch.isdigit() for ch in line) > len(letters):
+            continue
+        return line
+    return None
+
+
 def _extract_ingredients_from_text(text: str) -> str | None:
     m = INGREDIENTS_BLOCK_RE.search(text)
     if m:
@@ -200,7 +244,7 @@ def scan_manual_or_text(
         srv = None
 
     final_ing = ingredients_text.strip() or _extract_ingredients_from_text(combined_text)
-    final_name = product_name.strip() or "Scanned Packaged Food"
+    final_name = normalise_product_name(product_name.strip() or "Scanned Packaged Food")
     brands = [b.strip() for b in brands_text.split(",") if b.strip()]
     bc = barcode.strip() or (
         "SCAN-" + hashlib.sha1(f"{final_name}|{final_ing or ''}".encode()).hexdigest()[:10].upper()
@@ -340,8 +384,9 @@ def scan_image_bytes(
             barcode=bc,
         ).model_copy(update={"extractor_used": extractor, "ocr_raw_text": raw_ocr})
 
+    ocr_name = extract_product_name_from_ocr(raw_ocr) if raw_ocr else None
     result = scan_manual_or_text(
-        product_name=product_name_hint.strip() or "Scanned Product Label",
+        product_name=product_name_hint.strip() or ocr_name or "Scanned Product Label",
         brands_text=brands_hint,
         ingredients_text=ingredients_override,
         raw_label_text=raw_ocr,

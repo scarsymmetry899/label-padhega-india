@@ -109,6 +109,8 @@ body {
   align-items: center;
   gap: 6px;
   text-decoration: none;
+  white-space: normal;
+  text-align: left;
 }
 
 .btn-primary { background: var(--ink); color: var(--rasoi); }
@@ -385,6 +387,7 @@ table.data th { font-weight: 700; background: rgba(47, 93, 168, 0.06); }
 .grade-C { background: rgba(255, 140, 66, 0.16); color: #9A3412; }
 .grade-D { background: rgba(215, 38, 61, 0.12); color: var(--sindoor); }
 .grade-E { background: rgba(122, 62, 29, 0.16); color: var(--kattha); }
+.grade-U { background: rgba(91, 101, 115, 0.14); color: var(--slate); }
 
 .light-green { color: var(--fssai-green); font-weight: 700; }
 .light-amber { color: #B45309; font-weight: 700; }
@@ -429,4 +432,79 @@ textarea.label-textarea {
   color: var(--ink);
   font-family: "Inter", sans-serif;
   font-size: 14px;
+}
+
+/* Keep every page inside the viewport. Grid/flex min-content and wide
+   <select> option text were stretching /scan, /compare, /additives, /contribute. */
+img, svg, video, canvas, input, select, textarea, button, code {
+  max-width: 100%;
+}
+.shell, .topbar, .hero-banner, .card, .viewer-grid, .compare-grid, .search-bar-row, form {
+  min-width: 0;
+  max-width: 100%;
+}
+.search-input {
+  min-width: 0;
+  width: 100%;
+  flex: 1 1 12rem;
+}
+.search-bar-row > * { min-width: 0; max-width: 100%; }
+.field-group input, .field-group select, .field-group textarea, .picker-filter {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.filter-select {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.compare-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  margin-top: 14px;
+}
+.site-footer {
+  max-width: 1280px;
+  margin: 0 auto 28px;
+  padding: 0 24px 0 68px;
+  font-size: 12.5px;
+  color: var(--slate);
+}
+.storage-warning {
+  max-width: 1280px;
+  margin: 12px auto 0;
+  padding: 10px 16px;
+  border: 1.5px solid var(--mango);
+  border-radius: 10px;
+  background: rgba(255, 140, 66, 0.12);
+  color: var(--ink);
+  font-weight: 700;
+}
+code, .mono { overflow-wrap: anywhere; }
+table.data {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+table.data thead, table.data tbody {
+  display: table;
+  width: max-content;
+  min-width: 100%;
+}
+
+@media (max-width: 800px) {
+  .compare-form { grid-template-columns: minmax(0, 1fr); }
+  .shell, .topbar, .site-footer, .storage-warning { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 640px) {
+  .form-grid-2 { grid-template-columns: minmax(0, 1fr); }
 }

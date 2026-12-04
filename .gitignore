@@ -45,5 +45,5 @@ reports/p3_gallery/
 .DS_Store
 Thumbs.db
 
-.vercel
-.env*
+# Keep the example env tracked. A later `.env*` pattern would override `!.env.example`.
+!.env.example

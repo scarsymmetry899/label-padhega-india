@@ -36,10 +36,95 @@ class CatalogItem:
     source_kind: str
 
 
+_CORE_NUTRIENTS = (
+    "energy_kcal",
+    "total_sugars",
+    "added_sugars",
+    "sat_fat",
+    "trans_fat",
+    "sodium",
+    "protein",
+    "fiber",
+)
+
+
+def effective_sugar(nutriments: dict[str, NutrientValue]) -> NutrientValue | None:
+    """Return total sugars, or added sugars when the label omitted the total."""
+    total = nutriments.get("total_sugars")
+    if total is not None:
+        return total
+    return nutriments.get("added_sugars")
+
+
+def resolve_source_kind(record: RealProductRecord, stored: str | None) -> str:
+    """Choose a source stamp that matches across SQLite and Mongo reads.
+
+    Atlas rows seeded in one batch were stored with ``source_kind=openfoodfacts``
+    even for ICMR-NIN IFCT foods. The record provenance and ``IFCT-`` barcode are
+    the stable source of truth, so both backends show the same stamp.
+    """
+    stored_norm = (stored or "").strip().lower()
+    prov = record.provenance.source.strip().lower()
+    barcode = record.barcode.strip().upper()
+    if barcode.startswith("IFCT-") or "ifct" in prov or "icmr" in prov:
+        return "icmr_nin_ifct"
+    if stored_norm in {"community_scan", "csv_import", "icmr_nin_ifct"}:
+        return stored_norm
+    if "openfoodfacts" in prov or prov in {"off", "open food facts"}:
+        return "openfoodfacts"
+    if "csv" in prov:
+        return "csv_import"
+    if "scan" in prov or "community" in prov:
+        return "community_scan"
+    if stored_norm:
+        return stored_norm
+    return "openfoodfacts"
+
+
+def stored_report_is_stale(record: RealProductRecord, report: ProductHealthReport) -> bool:
+    """True when a persisted report predates added-sugar or ungraded scoring."""
+    nutr = record.nutriments_per_100
+    has_total = "total_sugars" in nutr
+    added = nutr.get("added_sugars")
+    has_added = added is not None and added.value > 0
+    if not has_total and has_added and report.teaspoons_sugar_per_100 is None:
+        return True
+    has_core = any(key in nutr for key in _CORE_NUTRIENTS)
+    return not has_core and report.grade != "U"
+
+
+def hydrate_catalog_item(
+    record: RealProductRecord,
+    report: ProductHealthReport,
+    stored_source: str | None,
+) -> CatalogItem:
+    """Rebuild a catalog item so source stamps and sugar checks match the rules."""
+    if stored_report_is_stale(record, report):
+        report = score_product(record)
+    return CatalogItem(
+        record=record,
+        report=report,
+        source_kind=resolve_source_kind(record, stored_source),
+    )
+
+
+def picker_option(doc: dict[str, Any]) -> dict[str, Any]:
+    """Compact compare-picker row shared by SQLite and Mongo reads."""
+    brands = str(doc.get("brands_text") or "")
+    first_brand = brands.split(",")[0].strip()
+    return {
+        "barcode": str(doc.get("barcode") or ""),
+        "product_name": str(doc.get("product_name") or ""),
+        "brands": first_brand,
+        "score": int(doc.get("score") or 0),
+        "grade": str(doc.get("grade") or ""),
+    }
+
+
 def build_catalog_doc(record: RealProductRecord, source_kind: str) -> dict[str, Any]:
     """Score a RealProductRecord deterministically and build a unified catalog document."""
     report = score_product(record)
-    sugar = record.nutriments_per_100.get("total_sugars")
+    sugar = effective_sugar(record.nutriments_per_100)
     sodium = record.nutriments_per_100.get("sodium")
     red_cnt = sum(1 for a in report.decoded_additives if a.risk_tier.value == "red")
     return {
@@ -66,25 +151,29 @@ def build_catalog_doc(record: RealProductRecord, source_kind: str) -> dict[str, 
     }
 
 
-def load_seed_records(
+def load_seed_items(
     jsonl_paths: tuple[Path, ...] = DEFAULT_REAL_SOURCES,
     sqlite_seed_path: Path | None = None,
-) -> list[RealProductRecord]:
-    """Load unique Indian product records from SQLite seed DB or JSONL backups."""
+) -> list[tuple[RealProductRecord, str]]:
+    """Load unique records paired with the source stamp both backends should keep."""
     seen: set[str] = set()
-    loaded: list[RealProductRecord] = []
+    loaded: list[tuple[RealProductRecord, str]] = []
 
     if sqlite_seed_path is not None and sqlite_seed_path.exists():
         try:
             conn = sqlite3.connect(sqlite_seed_path)
             conn.row_factory = sqlite3.Row
-            rows = conn.execute("SELECT barcode, record_json FROM catalog_products").fetchall()
+            rows = conn.execute(
+                "SELECT barcode, record_json, source_kind FROM catalog_products"
+            ).fetchall()
             conn.close()
             for r in rows:
                 bc = str(r["barcode"])
-                if bc not in seen:
-                    seen.add(bc)
-                    loaded.append(RealProductRecord.model_validate_json(r["record_json"]))
+                if bc in seen:
+                    continue
+                seen.add(bc)
+                rec = RealProductRecord.model_validate_json(r["record_json"])
+                loaded.append((rec, resolve_source_kind(rec, str(r["source_kind"] or ""))))
             if loaded:
                 return loaded
         except sqlite3.Error:
@@ -101,8 +190,16 @@ def load_seed_records(
             if rec.barcode in seen:
                 continue
             seen.add(rec.barcode)
-            loaded.append(rec)
+            loaded.append((rec, resolve_source_kind(rec, "openfoodfacts")))
     return loaded
+
+
+def load_seed_records(
+    jsonl_paths: tuple[Path, ...] = DEFAULT_REAL_SOURCES,
+    sqlite_seed_path: Path | None = None,
+) -> list[RealProductRecord]:
+    """Load unique Indian product records from SQLite seed DB or JSONL backups."""
+    return [rec for rec, _kind in load_seed_items(jsonl_paths, sqlite_seed_path)]
 
 
 def parse_csv_records(csv_text: str, source_label: str = "csv_import") -> list[RealProductRecord]:

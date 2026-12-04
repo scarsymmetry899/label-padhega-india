@@ -7,12 +7,14 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from xml.sax.saxutils import escape
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from starlette.types import ASGIApp, Receive, Scope, Send
 
 from lpi.catalog.store import (
     DEFAULT_DB_PATH,
@@ -42,6 +44,86 @@ SCANS_DIR = (
 )
 
 TEMPLATES = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+
+_STATIC_CACHE = "public, max-age=86400"
+_FONT_FACES: tuple[tuple[str, str, str], ...] = (
+    ("Baloo 2", "Baloo2.ttf", "400 800"),
+    ("Inter", "Inter.ttf", "400 700"),
+    ("Noto Sans Devanagari", "NotoSansDevanagari.ttf", "400 700"),
+    ("Noto Sans Telugu", "NotoSansTelugu.ttf", "400 700"),
+    ("JetBrains Mono", "JetBrainsMono.ttf", "400 700"),
+    ("Kalam", "Kalam-Regular.ttf", "400 700"),
+)
+
+
+def local_font_faces() -> str:
+    """Emit @font-face rules only for font files that exist on disk.
+
+    The binaries are gitignored and fetched by ``scripts/fetch_fonts.py`` in CI.
+    A fresh clone must not request missing ``/static/fonts/*.ttf`` files.
+    """
+    font_dir = BASE_DIR / "static" / "fonts"
+    rules: list[str] = []
+    for family, filename, weight in _FONT_FACES:
+        if (font_dir / filename).is_file():
+            rules.append(
+                "@font-face {"
+                f' font-family: "{family}";'
+                f' src: url("/static/fonts/{filename}") format("truetype");'
+                f" font-weight: {weight}; font-display: swap; }}"
+            )
+    return "\n".join(rules)
+
+
+TEMPLATES.env.globals["local_font_faces"] = local_font_faces
+TEMPLATES.env.globals["storage_backend_status"] = storage_backend_status
+
+
+class CachedStaticFiles(StaticFiles):
+    """Day-long cache for CSS, fonts, and other static files.
+
+    Warm ``/`` responses of several seconds come from Atlas round-trips
+    (search, category counts, and catalog stats), not from these assets.
+    HTML stays uncached so catalog pages are not served stale.
+    """
+
+    def file_response(
+        self, full_path: Any, stat_result: Any, scope: Scope, status_code: int = 200
+    ) -> Response:
+        response = super().file_response(full_path, stat_result, scope, status_code=status_code)
+        if response.status_code == 200:
+            response.headers.setdefault("Cache-Control", _STATIC_CACHE)
+        return response
+
+
+class HeadMiddleware:
+    """Answer HEAD with the GET status and headers and an empty body.
+
+    FastAPI's APIRoute registers GET without the automatic HEAD method Starlette
+    routes add, so ``HEAD /`` was 405.
+    """
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope.get("type") != "http" or scope.get("method") != "HEAD":
+            await self.app(scope, receive, send)
+            return
+        head_scope = dict(scope)
+        head_scope["method"] = "GET"
+        sent_body = False
+
+        async def send_head(message: dict[str, Any]) -> None:
+            nonlocal sent_body
+            if message["type"] == "http.response.body":
+                if not sent_body:
+                    sent_body = True
+                    await send({"type": "http.response.body", "body": b"", "more_body": False})
+                return
+            await send(message)
+
+        await self.app(head_scope, receive, send_head)
 
 
 @dataclass
@@ -73,7 +155,7 @@ def _get_store() -> CatalogBackend:
 def create_app() -> FastAPI:
     """Create and configure the Consumer FastAPI application."""
     app = FastAPI(title="Label Padhega India · Food Scanner & Product DB")
-    app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
+    app.mount("/static", CachedStaticFiles(directory=str(BASE_DIR / "static")), name="static")
     if RAW_IMG_DIR.exists():
         app.mount("/raw-images", StaticFiles(directory=str(RAW_IMG_DIR)), name="raw-images")
 
@@ -89,7 +171,47 @@ def create_app() -> FastAPI:
             'font-size="11" font-weight="800" fill="#14213D">LPI</text>'
             "</svg>"
         )
-        return Response(content=svg, media_type="image/svg+xml")
+        return Response(
+            content=svg,
+            media_type="image/svg+xml",
+            headers={"Cache-Control": _STATIC_CACHE},
+        )
+
+    @app.get("/robots.txt")
+    def robots_txt(request: Request) -> Response:
+        sitemap = f"{str(request.base_url).rstrip('/')}/sitemap.xml"
+        body = (
+            "User-agent: *\n"
+            "Allow: /\n"
+            "Disallow: /contribute/manual\n"
+            "Disallow: /contribute/csv\n"
+            "\n"
+            f"Sitemap: {sitemap}\n"
+        )
+        return Response(
+            content=body,
+            media_type="text/plain",
+            headers={"Cache-Control": "public, max-age=3600"},
+        )
+
+    @app.get("/sitemap.xml")
+    def sitemap_xml(request: Request) -> Response:
+        base = str(request.base_url).rstrip("/")
+        paths = ["/", "/scan", "/compare", "/additives", "/contribute"]
+        store = _get_store()
+        paths.extend(f"/product/{opt['barcode']}" for opt in store.list_picker_options())
+        urls = "\n".join(f"  <url><loc>{escape(base + path)}</loc></url>" for path in paths)
+        xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{urls}\n"
+            "</urlset>\n"
+        )
+        return Response(
+            content=xml,
+            media_type="application/xml",
+            headers={"Cache-Control": "public, max-age=3600"},
+        )
 
     @app.get("/thumb-placeholder")
     def thumb_placeholder(
@@ -138,7 +260,11 @@ def create_app() -> FastAPI:
             f"Health Score: {score}/100</text>"
             f"</svg>"
         )
-        return Response(content=svg, media_type="image/svg+xml")
+        return Response(
+            content=svg,
+            media_type="image/svg+xml",
+            headers={"Cache-Control": _STATIC_CACHE},
+        )
 
     @app.get("/", response_class=HTMLResponse)
     def discover(
@@ -323,23 +449,18 @@ def create_app() -> FastAPI:
         right: str = "",
     ) -> HTMLResponse:
         store = _get_store()
-        all_items, _ = store.search_products(sort_by="name_asc", limit=500)
-        options = [
-            {
-                "barcode": it.record.barcode,
-                "product_name": it.record.product_name[:48],
-                "brands": ", ".join(it.record.brands[:1]),
-                "score": it.report.score,
-                "grade": it.report.grade,
-            }
-            for it in all_items
-        ]
-        left_item = store.get_product(left) if left else (all_items[0] if all_items else None)
-        right_item = (
-            store.get_product(right)
-            if right
-            else (all_items[min(1, len(all_items) - 1)] if len(all_items) > 1 else left_item)
+        options = store.list_picker_options()
+        left_item = (
+            store.get_product(left)
+            if left
+            else (store.get_product(options[0]["barcode"]) if options else None)
         )
+        if right:
+            right_item = store.get_product(right)
+        elif len(options) > 1:
+            right_item = store.get_product(options[1]["barcode"])
+        else:
+            right_item = left_item
         return TEMPLATES.TemplateResponse(
             request,
             "compare.html.j2",
@@ -461,6 +582,7 @@ def create_app() -> FastAPI:
             },
         )
 
+    app.add_middleware(HeadMiddleware)
     return app
 
 
