@@ -237,7 +237,7 @@ def active_vision_status() -> dict[str, Any]:
     has_gemini = bool(os.getenv("GEMINI_API_KEY", "").strip()) and has_gemini_sdk
     has_rapid = is_rapidocr_available()
     if has_gemini:
-        mode = "Gemini 2.5 Flash Vision + Deterministic Rules"
+        mode = "Gemini 3.5 Flash-Lite Vision + Deterministic Rules"
     elif has_rapid:
         mode = "Offline RapidOCR + Deterministic Rules"
     else:
@@ -249,7 +249,7 @@ def active_vision_status() -> dict[str, Any]:
     }
 
 
-def _try_gemini_ocr(image_bytes: bytes) -> dict[str, Any] | None:
+def _try_gemini_ocr(image_bytes: bytes) -> tuple[str, dict[str, Any]] | None:
     """Optional Gemini Flash Vision text extractor (only if GEMINI_API_KEY is configured)."""
     load_dotenv(override=False)
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -269,16 +269,22 @@ def _try_gemini_ocr(image_bytes: bytes) -> dict[str, Any] | None:
             "sat_fat_100g, trans_fat_100g, fiber_100g, sodium_mg_100g. "
             "Do NOT compute scores or health judgments; only transcribe visible text/numbers."
         )
-        resp = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=[
-                types.Part.from_bytes(data=image_bytes, mime_type="image/png"),
-                prompt,
-            ],
-            config=types.GenerateContentConfig(response_mime_type="application/json"),
-        )
-        data = json.loads(resp.text or "{}")
-        return data if isinstance(data, dict) else None
+        for model_name in ("gemini-3.5-flash-lite", "gemini-2.5-flash"):
+            try:
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=[
+                        types.Part.from_bytes(data=image_bytes, mime_type="image/png"),
+                        prompt,
+                    ],
+                    config=types.GenerateContentConfig(response_mime_type="application/json"),
+                )
+                data = json.loads(resp.text or "{}")
+                if isinstance(data, dict):
+                    return model_name, data
+            except Exception:
+                continue
+        return None
     except Exception:
         return None
 
@@ -303,11 +309,12 @@ def scan_image_bytes(
     img_path.write_bytes(png_bytes)
 
     raw_ocr = extract_text_from_image(img_path)
-    gemini_data = _try_gemini_ocr(png_bytes)
+    gemini_res = _try_gemini_ocr(png_bytes)
     extractor = "rapidocr-local" if raw_ocr else "deterministic-text-parser"
 
-    if gemini_data:
-        extractor = "gemini-2.5-flash-ocr + deterministic-rules"
+    if gemini_res is not None:
+        gemini_model, gemini_data = gemini_res
+        extractor = f"{gemini_model}-ocr + deterministic-rules"
         name = (
             product_name_hint.strip()
             or str(gemini_data.get("product_name") or "").strip()
