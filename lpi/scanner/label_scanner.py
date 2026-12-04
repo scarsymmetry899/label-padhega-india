@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import io
 import os
 import re
@@ -232,7 +233,8 @@ def scan_manual_or_text(
 def active_vision_status() -> dict[str, Any]:
     """Report which vision/OCR extractors are currently active without leaking keys."""
     load_dotenv(override=False)
-    has_gemini = bool(os.getenv("GEMINI_API_KEY", "").strip())
+    has_gemini_sdk = importlib.util.find_spec("google.genai") is not None
+    has_gemini = bool(os.getenv("GEMINI_API_KEY", "").strip()) and has_gemini_sdk
     has_rapid = is_rapidocr_available()
     if has_gemini:
         mode = "Gemini 2.5 Flash Vision + Deterministic Rules"
