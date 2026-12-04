@@ -51,6 +51,57 @@ INGREDIENTS_BLOCK_RE = re.compile(
 )
 
 
+_NAME_SKIP_RE = re.compile(
+    r"^(?:nutrition|ingredients?|per\s+100|serving|energy|protein|carbohydrate|total\s+|"
+    r"added\s+|saturated|sodium|salt|dietary|trans\s+fat|allergen|contains|mfg|mfd|"
+    r"best\s+before|net\s+(?:qty|wt|weight)|mrp|fssai|batch|expir|storage|marketed|manufactur)",
+    re.I,
+)
+_MEASURE_RE = re.compile(r"\d+(?:[.,]\d+)?\s*(?:kcal|kj|mg|g|ml|%)\b", re.I)
+
+
+def normalise_product_name(name: str) -> str:
+    """Collapse whitespace and title-case names that arrived in a single case.
+
+    Vision models sometimes return ``MASALA POTATO CHIPS`` and sometimes
+    ``Masala Potato Chips`` for the same pack. Uniform case is folded to title
+    case; mixed-case names are left as typed.
+    """
+    cleaned = " ".join(name.split())
+    letters = [ch for ch in cleaned if ch.isalpha()]
+    if letters and (all(ch.isupper() for ch in letters) or all(ch.islower() for ch in letters)):
+        return cleaned.title()
+    return cleaned
+
+
+def extract_product_name_from_label_text(text: str) -> str:
+    """Pick the product name line from OCR text, before the ingredients or nutrition block."""
+    if not text or not text.strip():
+        return ""
+    head = re.split(
+        r"\b(?:ingredients?|nutrition(?:al)?(?:\s+(?:facts|information|panel))?|"
+        r"per\s+100\s*(?:g|ml)?)\b",
+        text,
+        maxsplit=1,
+        flags=re.I,
+    )[0]
+    lines = [" ".join(line.split()) for line in head.splitlines() if line.strip()]
+    if not lines and head.strip():
+        lines = [" ".join(head.split())]
+    for line in lines:
+        if _looks_like_product_name(line):
+            return line[:80]
+    return ""
+
+
+def _looks_like_product_name(line: str) -> bool:
+    if len(line) < 3 or len(line) > 80 or _NAME_SKIP_RE.search(line):
+        return False
+    if sum(1 for ch in line if ch.isalpha()) < 3:
+        return False
+    return _MEASURE_RE.search(line) is None
+
+
 def _dec(raw: str | None) -> Decimal | None:
     if not raw or not str(raw).strip():
         return None
@@ -200,7 +251,7 @@ def scan_manual_or_text(
         srv = None
 
     final_ing = ingredients_text.strip() or _extract_ingredients_from_text(combined_text)
-    final_name = product_name.strip() or "Scanned Packaged Food"
+    final_name = normalise_product_name(product_name.strip() or "Scanned Packaged Food")
     brands = [b.strip() for b in brands_text.split(",") if b.strip()]
     bc = barcode.strip() or (
         "SCAN-" + hashlib.sha1(f"{final_name}|{final_ing or ''}".encode()).hexdigest()[:10].upper()
@@ -318,6 +369,7 @@ def scan_image_bytes(
         name = (
             product_name_hint.strip()
             or str(gemini_data.get("product_name") or "").strip()
+            or extract_product_name_from_label_text(raw_ocr)
             or "Scanned Label"
         )
         brands = brands_hint.strip() or str(gemini_data.get("brands") or "").strip()
@@ -341,7 +393,11 @@ def scan_image_bytes(
         ).model_copy(update={"extractor_used": extractor, "ocr_raw_text": raw_ocr})
 
     result = scan_manual_or_text(
-        product_name=product_name_hint.strip() or "Scanned Product Label",
+        product_name=(
+            product_name_hint.strip()
+            or extract_product_name_from_label_text(raw_ocr)
+            or "Scanned Product Label"
+        ),
         brands_text=brands_hint,
         ingredients_text=ingredients_override,
         raw_label_text=raw_ocr,

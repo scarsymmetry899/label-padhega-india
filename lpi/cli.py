@@ -9,7 +9,8 @@ from pathlib import Path
 import typer
 
 from lpi import __version__
-from lpi.catalog.common import load_seed_records
+from lpi.catalog.common import load_seed_pairs
+from lpi.catalog.mongo_store import MongoCatalogStore
 from lpi.catalog.store import CatalogStore, create_catalog_store, storage_backend_status
 from lpi.diversity.metrics import deduplicate_tasks, write_diversity_report
 from lpi.evalh.runner import run_evaluation
@@ -38,6 +39,7 @@ from lpi.questions.generator import (
 from lpi.render.font_torture import render_font_torture_png
 from lpi.render.gallery import build_p2_gallery
 from lpi.scanner.label_scanner import scan_image_bytes
+from lpi.schemas.real import RealProductRecord
 
 app = typer.Typer(
     name="lpi",
@@ -296,9 +298,17 @@ def mongo_sync(
     if info["kind"] != "mongodb":
         typer.echo("MONGODB_URI is not set in .env or environment; cannot sync to MongoDB.")
         raise typer.Exit(code=1)
-    records = load_seed_records(sqlite_seed_path=db_path)
+    pairs = load_seed_pairs(sqlite_seed_path=db_path)
     mongo_store = create_catalog_store(db_path=db_path)
-    n = mongo_store.upsert_many(records, source_kind="openfoodfacts")
+    if not isinstance(mongo_store, MongoCatalogStore):
+        typer.echo("MongoDB Atlas is unreachable; refusing to sync into the SQLite fallback.")
+        raise typer.Exit(code=1)
+    buckets: dict[str, list[RealProductRecord]] = {}
+    for rec, kind in pairs:
+        buckets.setdefault(kind, []).append(rec)
+    n = 0
+    for kind, recs in buckets.items():
+        n += mongo_store.upsert_many(recs, source_kind=kind)
     typer.echo(f"Synced {n} records to {info['label']} -> total documents: {mongo_store.count()}")
 
 

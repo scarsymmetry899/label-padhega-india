@@ -7,6 +7,20 @@ from decimal import Decimal
 from lpi.schemas.health import AlternativeSuggestion, ProductHealthReport
 from lpi.schemas.real import RealProductRecord
 
+
+def _sugar_grams(record: RealProductRecord) -> Decimal | None:
+    """Total sugars per 100 g, or added sugars when total is not declared."""
+    nutriments = record.nutriments_per_100
+    total = nutriments.get("total_sugars")
+    if total is not None:
+        return total.value
+    added = nutriments.get("added_sugars")
+    return added.value if added is not None else None
+
+
+# How many catalog rows each store feeds into the ranker. Same cap on every backend.
+ALTERNATIVE_POOL = 120
+
 HOMEMADE_SWAPS: dict[str, list[tuple[str, str]]] = {
     "Chips & Namkeen": [
         (
@@ -76,8 +90,7 @@ def find_healthier_alternatives(
     limit: int = 4,
 ) -> list[AlternativeSuggestion]:
     """Recommend higher-scoring, lower-sugar catalog items + practical kitchen swaps."""
-    target_sugar = target_record.nutriments_per_100.get("total_sugars")
-    target_sug_val = target_sugar.value if target_sugar is not None else None
+    target_sug_val = _sugar_grams(target_record)
 
     # Prefer same consumer category first, then adjacent clean snacks
     ranked: list[tuple[int, AlternativeSuggestion]] = []
@@ -87,10 +100,14 @@ def find_healthier_alternatives(
         if rep.score <= max(target_report.score + 5, 62):
             continue
         same_cat = rep.consumer_category == target_report.consumer_category
-        cand_sug = rec.nutriments_per_100.get("total_sugars")
+        cand_sug_val = _sugar_grams(rec)
         sugar_saved: Decimal | None = None
-        if target_sug_val is not None and cand_sug is not None and target_sug_val > cand_sug.value:
-            sugar_saved = target_sug_val - cand_sug.value
+        if (
+            target_sug_val is not None
+            and cand_sug_val is not None
+            and target_sug_val > cand_sug_val
+        ):
+            sugar_saved = target_sug_val - cand_sug_val
 
         reasons: list[str] = [f"Score {rep.score}/100 (Grade {rep.grade})"]
         if sugar_saved is not None and sugar_saved >= Decimal("2"):
@@ -122,7 +139,7 @@ def find_healthier_alternatives(
             )
         )
 
-    ranked.sort(key=lambda item: (-item[0], item[1].product_name))
+    ranked.sort(key=lambda item: (-item[0], item[1].product_name.casefold(), item[1].barcode or ""))
     out = [item[1] for item in ranked[:limit]]
 
     # Always append real-food kitchen swap(s) if category matches

@@ -8,7 +8,9 @@ from lpi.health.additives import decode_additives
 from lpi.health.ingredients_parser import parse_ingredients_insights
 from lpi.schemas.common import NutrientValue
 from lpi.schemas.health import (
+    DecodedAdditive,
     HealthVerdict,
+    IngredientInsights,
     KidVerdict,
     NutrientTrafficItem,
     ProductHealthReport,
@@ -21,6 +23,22 @@ ADULT_SUGAR_LIMIT_G = Decimal("25")
 KID_SUGAR_LIMIT_G = Decimal("20")
 DAILY_SODIUM_LIMIT_MG = Decimal("2000")
 GRAMS_PER_TEASPOON = Decimal("4")
+_NUTRITION_KEYS = frozenset(
+    {
+        "energy_kcal",
+        "energy_kj",
+        "protein",
+        "carbs",
+        "total_sugars",
+        "added_sugars",
+        "total_fat",
+        "sat_fat",
+        "trans_fat",
+        "fiber",
+        "sodium",
+        "salt",
+    }
+)
 
 CATEGORY_RULES: list[tuple[str, tuple[str, ...]]] = [
     (
@@ -210,6 +228,26 @@ def _get_val(nutriments: dict[str, NutrientValue], key: str) -> Decimal | None:
     return nv.value if nv is not None else None
 
 
+def has_nutrition_data(nutriments: dict[str, NutrientValue]) -> bool:
+    """Return True when the panel has at least one scored nutrient."""
+    return any(key in nutriments for key in _NUTRITION_KEYS)
+
+
+def effective_sugar_per_100g(record: RealProductRecord) -> Decimal | None:
+    """Sugars per 100 g, using added sugars when total sugars are absent."""
+    total = _get_val(record.nutriments_per_100, "total_sugars")
+    if total is not None:
+        return total
+    return _get_val(record.nutriments_per_100, "added_sugars")
+
+
+def sugar_sort_sentinel(value: float | None, *, descending: bool) -> float:
+    """Sort key that places unknown sugar after every declared value."""
+    if value is not None:
+        return value
+    return -1.0 if descending else 9999.0
+
+
 def score_product(record: RealProductRecord) -> ProductHealthReport:
     """Compute a transparent, deterministic consumer health verdict from nutrition + ingredients."""
     category, is_beverage = infer_consumer_category(record)
@@ -230,8 +268,17 @@ def score_product(record: RealProductRecord) -> ProductHealthReport:
         record.ingredients_text, decoded_additives=decoded_adds, product_name=record.product_name
     )
 
-    sugar_100 = _get_val(p100, "total_sugars")
+    total_sugar_100 = _get_val(p100, "total_sugars")
     added_sugar_100 = _get_val(p100, "added_sugars")
+    if total_sugar_100 is not None:
+        sugar_100: Decimal | None = total_sugar_100
+        sugar_basis: str | None = "total_sugars"
+    elif added_sugar_100 is not None:
+        sugar_100 = added_sugar_100
+        sugar_basis = "added_sugars"
+    else:
+        sugar_100 = None
+        sugar_basis = None
     sat_fat_100 = _get_val(p100, "sat_fat")
     trans_fat_100 = _get_val(p100, "trans_fat")
     sodium_100 = _get_val(p100, "sodium")
@@ -239,7 +286,12 @@ def score_product(record: RealProductRecord) -> ProductHealthReport:
     fiber_100 = _get_val(p100, "fiber")
     kcal_100 = _get_val(p100, "energy_kcal")
 
-    sugar_serve = per_serve("total_sugars")
+    if sugar_100 is None or sugar_basis is None:
+        sugar_serve = None
+    elif sugar_basis in ps:
+        sugar_serve = ps[sugar_basis].value
+    else:
+        sugar_serve = _q2(sugar_100 * serving_g / Decimal("100"))
     tsp_100 = _q1(sugar_100 / GRAMS_PER_TEASPOON) if sugar_100 is not None else None
     tsp_serve = _q1(sugar_serve / GRAMS_PER_TEASPOON) if sugar_serve is not None else None
     pct_adult = (
@@ -305,10 +357,12 @@ def score_product(record: RealProductRecord) -> ProductHealthReport:
             if tsp_serve is not None and pct_adult is not None
             else f"Threshold: ≤ {sug_low} g green, > {sug_high} g high"
         )
+        if sugar_basis == "added_sugars":
+            s_note += " Total sugars were not declared; added sugars are used for this check."
         traffic.append(
             NutrientTrafficItem(
-                key="total_sugars",
-                label="Total Sugars",
+                key=sugar_basis or "total_sugars",
+                label="Added Sugars" if sugar_basis == "added_sugars" else "Total Sugars",
                 per_100_value=sugar_100,
                 per_serve_value=sugar_serve,
                 unit="g",
@@ -318,7 +372,11 @@ def score_product(record: RealProductRecord) -> ProductHealthReport:
             )
         )
 
-    if added_sugar_100 is not None and added_sugar_100 > Decimal("0"):
+    if (
+        total_sugar_100 is not None
+        and added_sugar_100 is not None
+        and added_sugar_100 > Decimal("0")
+    ):
         add_s_serve = per_serve("added_sugars")
         add_light = TrafficLight.RED if added_sugar_100 > Decimal("10") else TrafficLight.AMBER
         if added_sugar_100 > Decimal("10"):
@@ -564,6 +622,80 @@ def score_product(record: RealProductRecord) -> ProductHealthReport:
     else:
         kid_verdict = KidVerdict.OCCASIONAL_TREAT
 
+    insufficient = not has_nutrition_data(p100)
+    if insufficient:
+        grade = "U"
+        clamped = 0
+        verdict = HealthVerdict.INSUFFICIENT_DATA
+        kid_verdict = KidVerdict.INSUFFICIENT_DATA
+        green_positives = []
+        tsp_100 = None
+        tsp_serve = None
+        pct_adult = None
+        pct_kid = None
+        sugar_basis = None
+        traffic = []
+        plain_summary = (
+            "Insufficient nutrition data — this product is not graded. "
+            "Sugars, sodium, fat, or energy per 100 g are missing."
+        )
+        is_clean = False
+    else:
+        plain_summary = _plain_summary(
+            sugar_100=sugar_100,
+            sug_high=sug_high,
+            sug_low=sug_low,
+            tsp_serve=tsp_serve,
+            serving_g=serving_g,
+            insights=insights,
+            red_adds=red_adds,
+            decoded_adds=decoded_adds,
+            verdict=verdict,
+        )
+        is_clean = (
+            clamped >= 70
+            and not insights.palm_oil
+            and not insights.hydrogenated_fat
+            and not red_adds
+        )
+
+    return ProductHealthReport(
+        score=clamped,
+        grade=grade,
+        verdict=verdict,
+        kid_verdict=kid_verdict,
+        consumer_category=category,
+        is_beverage=is_beverage,
+        serving_g_used=serving_g,
+        teaspoons_sugar_per_100=tsp_100,
+        teaspoons_sugar_per_serve=tsp_serve,
+        daily_sugar_pct_adult=pct_adult,
+        daily_sugar_pct_kid=pct_kid,
+        sugar_basis=sugar_basis,
+        insufficient_data=insufficient,
+        traffic_lights=traffic,
+        decoded_additives=decoded_adds,
+        ingredients_insights=insights,
+        red_flags=red_flags,
+        green_positives=green_positives,
+        kid_warnings=kid_warnings,
+        plain_english_summary=plain_summary,
+        is_organic_or_clean=is_clean,
+    )
+
+
+def _plain_summary(
+    *,
+    sugar_100: Decimal | None,
+    sug_high: Decimal,
+    sug_low: Decimal,
+    tsp_serve: Decimal | None,
+    serving_g: Decimal,
+    insights: IngredientInsights,
+    red_adds: list[DecodedAdditive],
+    decoded_adds: list[DecodedAdditive],
+    verdict: HealthVerdict,
+) -> str:
     # Concise straight-talk summary
     summary_parts: list[str] = []
     if tsp_serve is not None and sugar_100 is not None:
@@ -591,29 +723,36 @@ def score_product(record: RealProductRecord) -> ProductHealthReport:
             if verdict == HealthVerdict.HEALTHY_CHOICE
             else "Moderately processed packaged food — check portion size."
         )
+    return " ".join(summary_parts)
 
-    is_clean = (
-        clamped >= 70 and not insights.palm_oil and not insights.hydrogenated_fat and not red_adds
+
+def overlay_missing_sugar(
+    record: RealProductRecord, report: ProductHealthReport
+) -> ProductHealthReport:
+    """Fill teaspoon and WHO fields on a stored report that only declared added sugars."""
+    if report.insufficient_data:
+        return report
+    if report.teaspoons_sugar_per_100 is not None or report.teaspoons_sugar_per_serve is not None:
+        return report
+    grams = effective_sugar_per_100g(record)
+    if grams is None:
+        return report
+    basis = (
+        "total_sugars"
+        if _get_val(record.nutriments_per_100, "total_sugars") is not None
+        else "added_sugars"
     )
-
-    return ProductHealthReport(
-        score=clamped,
-        grade=grade,
-        verdict=verdict,
-        kid_verdict=kid_verdict,
-        consumer_category=category,
-        is_beverage=is_beverage,
-        serving_g_used=serving_g,
-        teaspoons_sugar_per_100=tsp_100,
-        teaspoons_sugar_per_serve=tsp_serve,
-        daily_sugar_pct_adult=pct_adult,
-        daily_sugar_pct_kid=pct_kid,
-        traffic_lights=traffic,
-        decoded_additives=decoded_adds,
-        ingredients_insights=insights,
-        red_flags=red_flags,
-        green_positives=green_positives,
-        kid_warnings=kid_warnings,
-        plain_english_summary=" ".join(summary_parts),
-        is_organic_or_clean=is_clean,
+    serving = report.serving_g_used
+    if basis in record.nutriments_per_serve:
+        serve = record.nutriments_per_serve[basis].value
+    else:
+        serve = _q2(grams * serving / Decimal("100"))
+    return report.model_copy(
+        update={
+            "teaspoons_sugar_per_100": _q1(grams / GRAMS_PER_TEASPOON),
+            "teaspoons_sugar_per_serve": _q1(serve / GRAMS_PER_TEASPOON),
+            "daily_sugar_pct_adult": _q1(serve * Decimal("100") / ADULT_SUGAR_LIMIT_G),
+            "daily_sugar_pct_kid": _q1(serve * Decimal("100") / KID_SUGAR_LIMIT_G),
+            "sugar_basis": basis,
+        }
     )

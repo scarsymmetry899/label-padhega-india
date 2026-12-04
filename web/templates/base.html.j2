@@ -9,12 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    @font-face { font-family: "Baloo 2"; src: url("/static/fonts/Baloo2.ttf") format("truetype"); font-weight: 400 800; }
-    @font-face { font-family: "Inter"; src: url("/static/fonts/Inter.ttf") format("truetype"); font-weight: 400 700; }
-    @font-face { font-family: "Noto Sans Devanagari"; src: url("/static/fonts/NotoSansDevanagari.ttf") format("truetype"); font-weight: 400 700; }
-    @font-face { font-family: "Noto Sans Telugu"; src: url("/static/fonts/NotoSansTelugu.ttf") format("truetype"); font-weight: 400 700; }
-    @font-face { font-family: "JetBrains Mono"; src: url("/static/fonts/JetBrainsMono.ttf") format("truetype"); font-weight: 400 700; }
-    @font-face { font-family: "Kalam"; src: url("/static/fonts/Kalam-Regular.ttf") format("truetype"); }
+    {% for face in local_font_faces %}
+    @font-face { font-family: "{{ face.family }}"; src: url("/static/fonts/{{ face.file }}") format("truetype"); font-weight: {{ face.weight }}; font-display: swap; }
+    {% endfor %}
   </style>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
@@ -44,10 +41,15 @@
   </header>
 
   <main class="shell">
+    {% if storage_status and storage_status.warning %}
+    <div class="flag-box-red" style="margin-bottom:14px;">
+      <strong>▲ {{ storage_status.warning }}</strong>
+    </div>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
 
-  <footer style="max-width:1280px; margin:0 auto 28px; padding:0 24px 0 68px; font-size:12.5px; color:var(--slate);">
+  <footer class="site-footer">
     Educational food-label transparency powered by deterministic FSSAI / WHO / ICMR-NIN thresholds ·
     Real Indian data from <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (ODbL / DbCL; images CC BY-SA).
   </footer>

@@ -9,11 +9,66 @@ from pathlib import Path
 from typing import Any
 
 from lpi.catalog.mongo_store import MongoCatalogStore
-from lpi.catalog.store import CatalogStore, create_catalog_store, storage_backend_status
+from lpi.catalog.store import (
+    CatalogStore,
+    clear_runtime_caches,
+    create_catalog_store,
+    storage_backend_status,
+)
 from lpi.schemas.common import NutrientValue, NutritionUnit, Provenance, VerifierType
 from lpi.schemas.real import RealProductRecord
 
 IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def _eval_expr(doc: dict[str, Any], expr: Any) -> Any:
+    if isinstance(expr, str) and expr.startswith("$"):
+        return doc.get(expr[1:])
+    if isinstance(expr, dict):
+        if "$cond" in expr:
+            cond, yes, no = expr["$cond"]
+            return _eval_expr(doc, yes) if _eval_expr(doc, cond) else _eval_expr(doc, no)
+        if "$eq" in expr:
+            left, right = expr["$eq"]
+            return _eval_expr(doc, left) == _eval_expr(doc, right)
+    return expr
+
+
+def _aggregate_docs(
+    docs: list[dict[str, Any]], pipeline: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    rows = [dict(doc) for doc in docs]
+    for stage in pipeline:
+        if "$match" in stage:
+            rows = [doc for doc in rows if _FakeMongoCollection._matches(doc, stage["$match"])]
+        elif "$addFields" in stage:
+            for doc in rows:
+                for field, expr in stage["$addFields"].items():
+                    doc[field] = _eval_expr(doc, expr)
+        elif "$sort" in stage:
+            spec = list(stage["$sort"].items())
+
+            def sort_key(
+                doc: dict[str, Any], fields: list[tuple[str, int]] = spec
+            ) -> tuple[Any, ...]:
+                parts: list[tuple[int, float, str]] = []
+                for field, direction in fields:
+                    val = doc.get(field)
+                    missing = 1 if val is None else 0
+                    if isinstance(val, (int, float)) and direction < 0:
+                        parts.append((missing, -float(val), ""))
+                    elif isinstance(val, (int, float)):
+                        parts.append((missing, float(val), ""))
+                    else:
+                        parts.append((missing, 0.0, "" if val is None else str(val)))
+                return tuple(parts)
+
+            rows.sort(key=sort_key)
+        elif "$skip" in stage:
+            rows = rows[int(stage["$skip"]) :]
+        elif "$limit" in stage:
+            rows = rows[: int(stage["$limit"])]
+    return rows
 
 
 class _FakeCursor:
@@ -68,6 +123,8 @@ class _FakeMongoCollection:
                         return False
                 if "$ne" in v and val == v["$ne"]:
                     return False
+                if "$in" in v and val not in v["$in"]:
+                    return False
                 if "$lte" in v and (val is None or val > v["$lte"]):
                     return False
                 if "$gt" in v and (val is None or val <= v["$gt"]):
@@ -86,9 +143,14 @@ class _FakeMongoCollection:
         return None
 
     def find(
-        self, filt: dict[str, Any] | None = None, _proj: dict[str, Any] | None = None
+        self, filt: dict[str, Any] | None = None, proj: dict[str, Any] | None = None
     ) -> _FakeCursor:
         matched = [dict(d) for d in self.docs.values() if self._matches(d, filt or {})]
+        if proj:
+            fields = [key for key, flag in proj.items() if flag]
+            if "barcode" not in fields:
+                fields.append("barcode")
+            matched = [{key: doc.get(key) for key in fields} for doc in matched]
         return _FakeCursor(matched)
 
     def update_one(
@@ -105,6 +167,8 @@ class _FakeMongoCollection:
             self.update_one(op._filter, op._doc, upsert=op._upsert)
 
     def aggregate(self, pipeline: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        if not any("$group" in stage for stage in pipeline):
+            return _aggregate_docs(list(self.docs.values()), pipeline)
         stage = pipeline[0]["$group"]
         grp_key = stage["_id"]
         if grp_key is None:
@@ -210,6 +274,7 @@ def test_mongo_catalog_store_parity_and_sqlite_seed(tmp_path: Path, monkeypatch)
     assert mg.count() == 3
 
     # Test factory routing & status helper
+    clear_runtime_caches()
     monkeypatch.setenv("MONGODB_URI", "")
     assert storage_backend_status()["kind"] in ("sqlite_local", "sqlite_tmp")
     local_store = create_catalog_store(db_path=sqlite_db)

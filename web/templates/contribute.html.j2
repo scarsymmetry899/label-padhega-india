@@ -11,8 +11,8 @@
       </p>
     </div>
     {% if storage_status %}
-      <span class="chip {{ 'chip-pass' if storage_status.persistent else 'chip-abstain' }}">
-        {{ '●' if storage_status.persistent else '◆' }} DB: {{ storage_status.label }}
+      <span class="chip {{ 'chip-halluc' if storage_status.warning else ('chip-pass' if storage_status.persistent else 'chip-abstain') }}">
+        {{ '▲' if storage_status.warning else ('●' if storage_status.persistent else '◆') }} DB: {{ storage_status.label }}
       </span>
     {% endif %}
   </div>
@@ -35,11 +35,11 @@
   <section class="card">
     <h2 style="margin:0 0 12px 0; font-family:'Baloo 2', sans-serif; font-size:21px;">Add Verified Product Manually</h2>
     <form method="post" action="/contribute/manual" style="display:flex; flex-direction:column; gap:10px;">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div class="split-2">
         <div class="field-group"><label for="m-bc">Barcode (optional)</label><input id="m-bc" type="text" name="barcode" placeholder="8901234567890" /></div>
         <div class="field-group"><label for="m-name">Product Name *</label><input id="m-name" type="text" name="product_name" required placeholder="e.g. Organic Ragi Cookies" /></div>
       </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div class="split-2">
         <div class="field-group"><label for="m-brand">Brand</label><input id="m-brand" type="text" name="brands_text" placeholder="e.g. Slurrp Farm" /></div>
         <div class="field-group"><label for="m-srv">Serving Size (g/ml)</label><input id="m-srv" type="text" name="serving_size_g" placeholder="30" /></div>
       </div>
@@ -47,7 +47,7 @@
         <label for="m-ing">Full Ingredients List</label>
         <textarea id="m-ing" name="ingredients_text" class="label-textarea" placeholder="Paste full ingredients list..."></textarea>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px;">
+      <div class="nutri-grid">
         <div class="field-group"><label for="m-sug">Total Sugars (g/100g)</label><input id="m-sug" type="text" name="total_sugars_g" placeholder="12.0" /></div>
         <div class="field-group"><label for="m-na">Sodium (mg/100g)</label><input id="m-na" type="text" name="sodium_mg" placeholder="180" /></div>
         <div class="field-group"><label for="m-sf">Sat Fat (g/100g)</label><input id="m-sf" type="text" name="sat_fat_g" placeholder="2.5" /></div>
@@ -62,7 +62,7 @@
     <div class="card">
       <h2 style="margin:0 0 8px 0; font-family:'Baloo 2', sans-serif; font-size:21px;">Import CSV Batch</h2>
       <p style="font-size:13px; color:var(--slate); margin:0 0 10px 0;">
-        Columns supported: <code class="mono">barcode, product_name, brands, category, serving_size_g, ingredients_text, total_sugars_g, sat_fat_g, sodium_mg, protein_g, fiber_g, ins_codes</code>
+        Columns supported: <code class="mono wrap-any">barcode, product_name, brands, category, serving_size_g, ingredients_text, total_sugars_g, sat_fat_g, sodium_mg, protein_g, fiber_g, ins_codes</code>
       </p>
       <form method="post" action="/contribute/csv" enctype="multipart/form-data" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
         <input type="file" name="csv_file" accept=".csv,text/csv" required />
@@ -72,6 +72,7 @@
 
     <div class="card">
       <h2 style="margin:0 0 8px 0; font-family:'Baloo 2', sans-serif; font-size:21px;">Data Provenance &amp; Retail Compliance</h2>
+      <div class="table-scroll">
       <table class="data">
         <thead><tr><th>Source</th><th>Access Mode</th><th>Policy Note</th></tr></thead>
         <tbody>
@@ -81,6 +82,7 @@
           <tr><td><strong>Quick-Commerce (Blinkit, BigBasket, Zepto)</strong></td><td><span class="light-amber">◆ User-Assisted Only</span></td><td>Automated scraping disabled by ToS; paste ingredients or snap pack photo via Scan Label</td></tr>
         </tbody>
       </table>
+      </div>
     </div>
   </section>
 </div>

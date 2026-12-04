@@ -2,17 +2,21 @@
 
 from __future__ import annotations
 
+import json
 import os
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from xml.sax.saxutils import escape
 
+import structlog
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from starlette.types import Receive, Scope, Send
 
 from lpi.catalog.store import (
     DEFAULT_DB_PATH,
@@ -31,6 +35,7 @@ from lpi.scanner.label_scanner import (
 from lpi.schemas.health import ScannedLabelResult, TrafficLight
 
 load_dotenv(override=False)
+log = structlog.get_logger()
 
 BASE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = BASE_DIR.parent
@@ -41,13 +46,95 @@ SCANS_DIR = (
     else ROOT_DIR / "data" / "raw" / "scans"
 )
 
-TEMPLATES = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+_FONT_FACE_SPEC: tuple[tuple[str, str, str], ...] = (
+    ("Baloo 2", "Baloo2.ttf", "400 800"),
+    ("Inter", "Inter.ttf", "400 700"),
+    ("Noto Sans Devanagari", "NotoSansDevanagari.ttf", "400 700"),
+    ("Noto Sans Telugu", "NotoSansTelugu.ttf", "400 700"),
+    ("JetBrains Mono", "JetBrainsMono.ttf", "400 700"),
+    ("Kalam", "Kalam-Regular.ttf", "400"),
+)
+
+
+def _local_font_faces() -> list[dict[str, str]]:
+    """Only advertise font files that exist, so a fresh clone does not 404 them."""
+    root = BASE_DIR / "static" / "fonts"
+    faces: list[dict[str, str]] = []
+    for family, filename, weight in _FONT_FACE_SPEC:
+        if (root / filename).is_file():
+            faces.append({"family": family, "file": filename, "weight": weight})
+    return faces
+
+
+LOCAL_FONT_FACES = _local_font_faces()
+
+
+def _template_context(request: Request) -> dict[str, Any]:
+    del request
+    return {
+        "local_font_faces": LOCAL_FONT_FACES,
+        "storage_status": storage_backend_status(),
+    }
+
+
+TEMPLATES = Jinja2Templates(
+    directory=str(BASE_DIR / "templates"),
+    context_processors=[_template_context],
+)
+
+
+class CachedStaticFiles(StaticFiles):
+    """Serve fonts and CSS with a day-long cache. The files are content-addressed by deploy."""
+
+    async def get_response(self, path: str, scope: Scope) -> Response:
+        response = await super().get_response(path, scope)
+        if response.status_code == 200:
+            response.headers["Cache-Control"] = "public, max-age=86400"
+        return response
+
+
+class HeadMiddleware:
+    """Answer HEAD with the GET status and headers and an empty body.
+
+    This FastAPI release does not add HEAD for GET routes, so curl saw 405.
+    """
+
+    def __init__(self, app: Any) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope.get("method") == "HEAD":
+            scope = dict(scope)
+            scope["method"] = "GET"
+            sent_body = False
+
+            async def send_head(message: Any) -> None:
+                nonlocal sent_body
+                if message["type"] == "http.response.body":
+                    if sent_body:
+                        return
+                    sent_body = True
+                    await send({"type": "http.response.body", "body": b"", "more_body": False})
+                    return
+                await send(message)
+
+            await self.app(scope, receive, send_head)
+            return
+        await self.app(scope, receive, send)
 
 
 @dataclass
 class _CardVM:
     item: CatalogItem
     thumb_url: str
+
+
+def _picker_label(item: CatalogItem | None) -> str:
+    if item is None:
+        return ""
+    brand = ", ".join(item.record.brands[:1])
+    label = f"[{item.report.grade} · {item.report.score}] {item.record.product_name}"
+    return f"{label} ({brand})" if brand else label
 
 
 def _resolve_thumb_url(item: CatalogItem) -> str:
@@ -70,10 +157,16 @@ def _get_store() -> CatalogBackend:
     return create_catalog_store(db_path=DEFAULT_DB_PATH)
 
 
+def _with_cache(response: Response, seconds: int) -> Response:
+    response.headers["Cache-Control"] = f"public, max-age={seconds}"
+    return response
+
+
 def create_app() -> FastAPI:
     """Create and configure the Consumer FastAPI application."""
     app = FastAPI(title="Label Padhega India · Food Scanner & Product DB")
-    app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
+    app.add_middleware(HeadMiddleware)
+    app.mount("/static", CachedStaticFiles(directory=str(BASE_DIR / "static")), name="static")
     if RAW_IMG_DIR.exists():
         app.mount("/raw-images", StaticFiles(directory=str(RAW_IMG_DIR)), name="raw-images")
 
@@ -89,7 +182,30 @@ def create_app() -> FastAPI:
             'font-size="11" font-weight="800" fill="#14213D">LPI</text>'
             "</svg>"
         )
-        return Response(content=svg, media_type="image/svg+xml")
+        return _with_cache(Response(content=svg, media_type="image/svg+xml"), 86400)
+
+    @app.get("/robots.txt")
+    def robots(request: Request) -> Response:
+        base = str(request.base_url).rstrip("/")
+        body = f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n"
+        return _with_cache(Response(content=body, media_type="text/plain"), 3600)
+
+    @app.get("/sitemap.xml")
+    def sitemap(request: Request) -> Response:
+        base = str(request.base_url).rstrip("/")
+        paths = ["/", "/scan", "/compare", "/additives", "/contribute"]
+        try:
+            for opt in _get_store().list_picker_options():
+                paths.append(f"/product/{opt['barcode']}")
+        except Exception:
+            log.warning("sitemap_catalog_unavailable", error_type="catalog")
+        urls = "\n".join(f"  <url><loc>{escape(base + path)}</loc></url>" for path in paths)
+        xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{urls}\n</urlset>\n"
+        )
+        return _with_cache(Response(content=xml, media_type="application/xml"), 300)
 
     @app.get("/thumb-placeholder")
     def thumb_placeholder(
@@ -138,7 +254,7 @@ def create_app() -> FastAPI:
             f"Health Score: {score}/100</text>"
             f"</svg>"
         )
-        return Response(content=svg, media_type="image/svg+xml")
+        return _with_cache(Response(content=svg, media_type="image/svg+xml"), 86400)
 
     @app.get("/", response_class=HTMLResponse)
     def discover(
@@ -323,31 +439,28 @@ def create_app() -> FastAPI:
         right: str = "",
     ) -> HTMLResponse:
         store = _get_store()
-        all_items, _ = store.search_products(sort_by="name_asc", limit=500)
-        options = [
-            {
-                "barcode": it.record.barcode,
-                "product_name": it.record.product_name[:48],
-                "brands": ", ".join(it.record.brands[:1]),
-                "score": it.report.score,
-                "grade": it.report.grade,
-            }
-            for it in all_items
-        ]
-        left_item = store.get_product(left) if left else (all_items[0] if all_items else None)
-        right_item = (
-            store.get_product(right)
-            if right
-            else (all_items[min(1, len(all_items) - 1)] if len(all_items) > 1 else left_item)
-        )
+        options = store.list_picker_options()
+        if not left and options:
+            left = str(options[0]["barcode"])
+        if not right and options:
+            right = next(
+                (str(opt["barcode"]) for opt in options if str(opt["barcode"]) != left),
+                str(options[0]["barcode"]),
+            )
+        left_item = store.get_product(left) if left else None
+        right_item = store.get_product(right) if right else None
+        options_json = json.dumps(options, ensure_ascii=False).replace("<", "\\u003c")
         return TEMPLATES.TemplateResponse(
             request,
             "compare.html.j2",
             {
                 "active_tab": "compare",
-                "options": options,
+                "options_json": options_json,
+                "option_count": len(options),
                 "left_item": left_item,
                 "right_item": right_item,
+                "left_label": _picker_label(left_item),
+                "right_label": _picker_label(right_item),
             },
         )
 

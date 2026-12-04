@@ -11,7 +11,7 @@
 
   <form method="get" action="/additives" class="search-bar-row">
     <input type="text" name="q" class="search-input" value="{{ query }}" placeholder="Search e.g. INS 319, Tartrazine, sweetener, preservative, MSG..." />
-    <select name="tier" style="min-height:46px; border:2px solid var(--ink); border-radius:10px; padding:6px 12px; background:var(--card-bg); color:var(--ink);">
+    <select name="tier" class="tier-select">
       <option value="">All Risk Tiers ({{ all_count }})</option>
       <option value="red" {{ 'selected' if tier == 'red' else '' }}>▲ Red — Limit / Avoid for Kids</option>
       <option value="amber" {{ 'selected' if tier == 'amber' else '' }}>◆ Amber — Ultra-Processed Signal</option>
@@ -26,6 +26,7 @@
   <div class="mono" style="font-size:13px; color:var(--slate); margin-bottom:10px;">
     Showing {{ additives | length }} INS/E additives · Catalog usage counts from {{ stats.total }} Indian products
   </div>
+  <div class="table-scroll">
   <table class="data">
     <thead>
       <tr>
@@ -68,5 +69,6 @@
       {% endfor %}
     </tbody>
   </table>
+  </div>
 </div>
 {% endblock %}
