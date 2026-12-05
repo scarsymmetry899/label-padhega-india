@@ -127,7 +127,7 @@
         {% set p = row.item.record %}
         {% set r = row.item.report %}
         <div class="task-card">
-          <div style="height:5px; background:{{ '#1E8E3E' if r.grade in ['A','B'] else ('#FF8C42' if r.grade == 'C' else '#D7263D') }};"></div>
+          <div style="height:5px; background:{{ '#2F5DA8' if r.grade == 'U' else ('#1E8E3E' if r.grade in ['A','B'] else ('#FF8C42' if r.grade == 'C' else '#D7263D')) }};"></div>
           <a href="/product/{{ p.barcode }}" style="text-decoration:none; color:inherit;">
             <div class="thumb-wrap">
               <img src="{{ row.thumb_url }}" alt="{{ p.product_name }} pack" loading="lazy" />
@@ -139,11 +139,16 @@
           <div class="card-body">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <span class="grade-badge grade-{{ r.grade }}">
-                {% if r.grade in ['A','B'] %}●{% elif r.grade == 'C' %}◆{% else %}▲{% endif %}
-                Grade {{ r.grade }} · {{ r.score }}
+                {% if r.grade == 'U' %}◆ Insufficient data
+                {% elif r.grade in ['A','B'] %}● Grade {{ r.grade }} · {{ r.score }}
+                {% elif r.grade == 'C' %}◆ Grade {{ r.grade }} · {{ r.score }}
+                {% else %}▲ Grade {{ r.grade }} · {{ r.score }}{% endif %}
               </span>
               <span class="chip">
-                {% if r.kid_verdict.value == 'kid_friendly' %}Kid-Safe{% elif r.kid_verdict.value == 'occasional_treat' %}Kid: Occasional{% else %}Avoid for Kids{% endif %}
+                {% if r.kid_verdict.value == 'kid_friendly' %}Kid-Safe
+                {% elif r.kid_verdict.value == 'occasional_treat' %}Kid: Occasional
+                {% elif r.kid_verdict.value == 'insufficient_data' %}Kid: Ungraded
+                {% else %}Avoid for Kids{% endif %}
               </span>
             </div>
 

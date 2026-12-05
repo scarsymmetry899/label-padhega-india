@@ -45,5 +45,3 @@ reports/p3_gallery/
 .DS_Store
 Thumbs.db
 
-.vercel
-.env*

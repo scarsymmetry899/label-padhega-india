@@ -34,7 +34,7 @@
         <input id="sc-img" type="file" name="image" accept="image/*" />
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div class="split-2">
         <div class="field-group">
           <label for="sc-name">Product Name</label>
           <input id="sc-name" type="text" name="product_name" value="{{ form.product_name }}" placeholder="e.g. Choco Crunch Biscuits" />
@@ -50,7 +50,7 @@
         <textarea id="sc-ing" name="ingredients_text" class="label-textarea" placeholder="Refined Wheat Flour (Maida), Sugar, Edible Vegetable Oil (Palmolein), Liquid Glucose, Raising Agent (INS 500(ii)), Emulsifier (INS 322), Antioxidant (INS 319)...">{{ form.ingredients_text }}</textarea>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(145px, 1fr)); gap:10px;">
+      <div class="nutri-grid">
         <div class="field-group"><label for="sc-srv">Serving (g/ml)</label><input id="sc-srv" type="text" name="serving_size_g" value="{{ form.serving_size_g }}" placeholder="30" /></div>
         <div class="field-group"><label for="sc-kcal">Energy (kcal/100g)</label><input id="sc-kcal" type="text" name="energy_kcal" value="{{ form.energy_kcal }}" placeholder="450" /></div>
         <div class="field-group"><label for="sc-sug">Total Sugars (g/100g)</label><input id="sc-sug" type="text" name="total_sugars_g" value="{{ form.total_sugars_g }}" placeholder="28" /></div>
@@ -77,10 +77,26 @@
           <h2 style="margin:0; font-family:'Baloo 2', sans-serif; font-size:24px;">{{ result.product_name }}</h2>
           <div style="font-size:12.5px; color:var(--slate);">Extractor: {{ result.extractor_used }} · {{ r.consumer_category }}</div>
         </div>
-        <span class="grade-badge grade-{{ r.grade }}" style="font-size:17px;">
-          {% if r.grade in ['A','B'] %}●{% elif r.grade == 'C' %}◆{% else %}▲{% endif %}
-          Grade {{ r.grade }} · {{ r.score }}/100
-        </span>
+        <div style="text-align:right;">
+          <span class="grade-badge grade-{{ r.grade }}" style="font-size:17px;">
+            {% if r.grade == 'U' %}◆ Insufficient data
+            {% elif r.grade in ['A','B'] %}● Grade {{ r.grade }} · {{ r.score }}/100
+            {% elif r.grade == 'C' %}◆ Grade {{ r.grade }} · {{ r.score }}/100
+            {% else %}▲ Grade {{ r.grade }} · {{ r.score }}/100{% endif %}
+          </span>
+          <div style="font-size:12.5px; font-weight:700; margin-top:6px;">
+            Verdict:
+            {% if r.verdict.value == 'healthy_choice' %}<span class="light-green">Healthy Choice</span>
+            {% elif r.verdict.value == 'eat_occasionally' %}<span class="light-amber">Eat Occasionally</span>
+            {% elif r.verdict.value == 'insufficient_data' %}<span class="light-unknown">Insufficient data</span>
+            {% else %}<span class="light-red">Limit / Watch Out</span>{% endif %}
+            · Kids:
+            {% if r.kid_verdict.value == 'kid_friendly' %}<span class="light-green">Kid-Friendly</span>
+            {% elif r.kid_verdict.value == 'occasional_treat' %}<span class="light-amber">Occasional Treat</span>
+            {% elif r.kid_verdict.value == 'insufficient_data' %}<span class="light-unknown">Ungraded</span>
+            {% else %}<span class="light-red">Avoid for Kids</span>{% endif %}
+          </div>
+        </div>
       </div>
 
       <div class="sugar-meter" style="margin-top:12px;">

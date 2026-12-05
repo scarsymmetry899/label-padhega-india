@@ -7,13 +7,15 @@ import hashlib
 import io
 import json
 import sqlite3
+import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from lpi.health.scorer import score_product
+from lpi.health.scorer import effective_sugar_per_100g, overlay_missing_sugar, score_product
 from lpi.ingest.normalise import extract_ins_codes
 from lpi.schemas.common import NutrientValue, NutritionUnit, Provenance, VerifierType
 from lpi.schemas.health import ProductHealthReport
@@ -25,6 +27,25 @@ DEFAULT_REAL_SOURCES = (
     Path("data/real/verified.jsonl"),
     Path("data/real/needs_review.jsonl"),
 )
+
+
+class TtlMemo:
+    """Tiny in-process cache so repeated catalog pages do not re-aggregate."""
+
+    def __init__(self) -> None:
+        self._slots: dict[str, tuple[float, Any]] = {}
+
+    def get(self, key: str, ttl: float, builder: Callable[[], Any]) -> Any:
+        now = time.monotonic()
+        hit = self._slots.get(key)
+        if hit is not None and now - hit[0] < ttl:
+            return hit[1]
+        value = builder()
+        self._slots[key] = (now, value)
+        return value
+
+    def clear(self) -> None:
+        self._slots.clear()
 
 
 @dataclass(frozen=True)
@@ -39,7 +60,7 @@ class CatalogItem:
 def build_catalog_doc(record: RealProductRecord, source_kind: str) -> dict[str, Any]:
     """Score a RealProductRecord deterministically and build a unified catalog document."""
     report = score_product(record)
-    sugar = record.nutriments_per_100.get("total_sugars")
+    sugar = effective_sugar_per_100g(record)
     sodium = record.nutriments_per_100.get("sodium")
     red_cnt = sum(1 for a in report.decoded_additives if a.risk_tier.value == "red")
     return {
@@ -51,7 +72,7 @@ def build_catalog_doc(record: RealProductRecord, source_kind: str) -> dict[str, 
         "grade": report.grade,
         "verdict": report.verdict.value,
         "kid_verdict": report.kid_verdict.value,
-        "sugar_100g": float(sugar.value) if sugar is not None else None,
+        "sugar_100g": float(sugar) if sugar is not None else None,
         "sodium_100g": float(sodium.value) if sodium is not None else None,
         "palm_oil": bool(report.ingredients_insights.palm_oil),
         "maida": bool(report.ingredients_insights.refined_flour_maida),
@@ -64,6 +85,58 @@ def build_catalog_doc(record: RealProductRecord, source_kind: str) -> dict[str, 
         "record_json": record.model_dump_json(),
         "report_json": report.model_dump_json(),
     }
+
+
+def resolve_source_kind(record: RealProductRecord, stored: str | None = None) -> str:
+    """Choose the Discover stamp from the record, not a missing or defaulted column.
+
+    Atlas documents synced in bulk were stored as ``openfoodfacts`` even when the
+    embedded provenance is ICMR-NIN IFCT. SQLite kept the original column. Reading
+    the record makes both backends show the same stamp without rewriting data.
+    """
+    prov = record.provenance.source.strip().lower()
+    barcode = record.barcode.strip().upper()
+    if barcode.startswith("IFCT-") or "ifct" in prov or "icmr" in prov:
+        return "icmr_nin_ifct"
+    if "community" in prov:
+        return "community_scan"
+    if prov.startswith("csv"):
+        return "csv_import"
+    stored_clean = (stored or "").strip()
+    if stored_clean and stored_clean != "openfoodfacts":
+        return stored_clean
+    return "openfoodfacts"
+
+
+def hydrate_catalog_item(
+    record_json: str, report_json: str, stored_source: str | None
+) -> CatalogItem:
+    """Build a catalog item, correcting source stamps and legacy sugar fields."""
+    record = RealProductRecord.model_validate_json(record_json)
+    report = ProductHealthReport.model_validate_json(report_json)
+    return CatalogItem(
+        record=record,
+        report=overlay_missing_sugar(record, report),
+        source_kind=resolve_source_kind(record, stored_source),
+    )
+
+
+def added_sugar_grams_from_record_json(raw: str | None) -> float | None:
+    """Read added sugars per 100 g from a stored record JSON blob."""
+    if not raw:
+        return None
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        return None
+    node = (data.get("nutriments_per_100") or {}).get("added_sugars") or {}
+    value = node.get("value")
+    if value is None:
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
 
 
 def load_seed_records(
@@ -103,6 +176,36 @@ def load_seed_records(
             seen.add(rec.barcode)
             loaded.append(rec)
     return loaded
+
+
+def load_seed_pairs(
+    jsonl_paths: tuple[Path, ...] = DEFAULT_REAL_SOURCES,
+    sqlite_seed_path: Path | None = None,
+) -> list[tuple[RealProductRecord, str]]:
+    """Load records paired with the source kind that should be stored for each one."""
+    if sqlite_seed_path is not None and sqlite_seed_path.exists():
+        try:
+            conn = sqlite3.connect(sqlite_seed_path)
+            conn.row_factory = sqlite3.Row
+            rows = conn.execute("SELECT record_json, source_kind FROM catalog_products").fetchall()
+            conn.close()
+            pairs: list[tuple[RealProductRecord, str]] = []
+            seen: set[str] = set()
+            for row in rows:
+                rec = RealProductRecord.model_validate_json(row["record_json"])
+                if rec.barcode in seen:
+                    continue
+                seen.add(rec.barcode)
+                stored = str(row["source_kind"] or "")
+                pairs.append((rec, resolve_source_kind(rec, stored or None)))
+            if pairs:
+                return pairs
+        except sqlite3.Error:
+            pass
+    return [
+        (rec, resolve_source_kind(rec, None))
+        for rec in load_seed_records(jsonl_paths=jsonl_paths, sqlite_seed_path=None)
+    ]
 
 
 def parse_csv_records(csv_text: str, source_label: str = "csv_import") -> list[RealProductRecord]:

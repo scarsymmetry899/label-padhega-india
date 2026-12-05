@@ -21,12 +21,14 @@ class HealthVerdict(StrEnum):
     HEALTHY_CHOICE = "healthy_choice"
     EAT_OCCASIONALLY = "eat_occasionally"
     LIMIT_UNHEALTHY = "limit_unhealthy"
+    INSUFFICIENT_DATA = "insufficient_data"
 
 
 class KidVerdict(StrEnum):
     KID_FRIENDLY = "kid_friendly"
     OCCASIONAL_TREAT = "occasional_treat"
     AVOID_FOR_KIDS = "avoid_for_kids"
+    INSUFFICIENT_DATA = "insufficient_data"
 
 
 class DecodedAdditive(StrictModel):
@@ -74,7 +76,7 @@ class ProductHealthReport(StrictModel):
     """Complete deterministic consumer health verdict for an Indian packaged food."""
 
     score: int = Field(ge=0, le=100)
-    grade: str = Field(pattern="^[A-E]$")
+    grade: str = Field(pattern="^[A-EU]$")
     verdict: HealthVerdict
     kid_verdict: KidVerdict
     consumer_category: str
@@ -84,6 +86,9 @@ class ProductHealthReport(StrictModel):
     teaspoons_sugar_per_serve: Decimal | None = None
     daily_sugar_pct_adult: Decimal | None = None
     daily_sugar_pct_kid: Decimal | None = None
+    # "total_sugars" or "added_sugars" when teaspoons were filled from that panel.
+    sugar_basis: str | None = None
+    insufficient_data: bool = False
     traffic_lights: list[NutrientTrafficItem] = Field(default_factory=list)
     decoded_additives: list[DecodedAdditive] = Field(default_factory=list)
     ingredients_insights: IngredientInsights

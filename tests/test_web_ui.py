@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import json
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from lpi.catalog.store import CatalogStore
+from lpi.catalog.store import CatalogStore, clear_runtime_caches
 from lpi.schemas.common import NutrientValue, NutritionUnit, Provenance, VerifierType
 from lpi.schemas.real import RealProductRecord
 from web import app as web_app_module
@@ -145,3 +146,110 @@ def test_vercel_serverless_entrypoint(tmp_path: Path, monkeypatch) -> None:
     assert client.get("/").status_code == 200
     assert client.get("/scan").status_code == 200
     assert client.get("/additives").status_code == 200
+
+
+def test_web_routes_cover_qa_ui_bugs(tmp_path: Path, monkeypatch) -> None:
+    from tests.test_qa_fixes import _added_only, _ifct, _prov
+
+    db_path = tmp_path / "web.db"
+    store = CatalogStore(db_path=db_path)
+    unhealthy = RealProductRecord(
+        barcode="8900000000002",
+        product_name="Sugar Bomb Cream Biscuits",
+        brands=["SweetPack"],
+        categories=["en:biscuits"],
+        serving_size_g=Decimal("30"),
+        ingredients_text="Refined Wheat Flour (Maida), Sugar, Palmolein Oil, Colour (INS 102)",
+        ins_codes=["INS 102"],
+        nutriments_per_100={
+            "total_sugars": NutrientValue(value=Decimal("30"), unit=NutritionUnit.G),
+            "sat_fat": NutrientValue(value=Decimal("10"), unit=NutritionUnit.G),
+            "sodium": NutrientValue(value=Decimal("390"), unit=NutritionUnit.MG),
+        },
+        provenance=_prov("openfoodfacts", "8900000000002"),
+    )
+    healthy = _ifct().model_copy(
+        update={"barcode": "IFCT-A100", "product_name": "Test Bajra Grain"}
+    )
+    added = _added_only()
+    extra = [
+        healthy.model_copy(update={"barcode": f"IFCT-X{i:03d}", "product_name": f"Millet {i}"})
+        for i in range(4)
+    ]
+    store.upsert_many([unhealthy, healthy, added, *extra])
+    with store._connect() as conn:
+        raw = conn.execute(
+            "SELECT report_json FROM catalog_products WHERE barcode = ?", (added.barcode,)
+        ).fetchone()
+        report = json.loads(raw["report_json"])
+        for key in (
+            "teaspoons_sugar_per_100",
+            "teaspoons_sugar_per_serve",
+            "daily_sugar_pct_adult",
+            "daily_sugar_pct_kid",
+            "sugar_basis",
+        ):
+            report[key] = None
+        conn.execute(
+            "UPDATE catalog_products SET report_json = ?, sugar_100g = NULL WHERE barcode = ?",
+            (json.dumps(report), added.barcode),
+        )
+    monkeypatch.setattr(web_app_module, "DEFAULT_DB_PATH", db_path)
+    monkeypatch.setenv("MONGODB_URI", "")
+    monkeypatch.delenv("VERCEL", raising=False)
+    clear_runtime_caches()
+    client = TestClient(web_app_module.create_app())
+
+    home = client.get("/?q=Test+Bajra")
+    assert home.status_code == 200
+    assert "ICMR-NIN IFCT" in home.text
+    assert "OFF VERIFIED" not in home.text
+
+    detail = client.get(f"/product/{unhealthy.barcode}")
+    item = store.get_product(unhealthy.barcode)
+    assert item is not None
+    watch_n = len(item.report.red_flags) + len(item.report.kid_warnings)
+    assert watch_n > len(item.report.red_flags)
+    assert f"What to Watch Out For ({watch_n})" in detail.text
+
+    apple = client.get(f"/product/{added.barcode}")
+    assert "5.8" in apple.text
+    assert "using added sugars" in apple.text
+    compared = client.get(f"/compare?left={healthy.barcode}&right={added.barcode}")
+    assert compared.status_code == 200
+    assert "5.8" in compared.text
+    assert "— tsp" not in compared.text
+    for barcode in (unhealthy.barcode, healthy.barcode, added.barcode, "IFCT-X000"):
+        assert barcode in compared.text
+    assert "<select" not in compared.text
+
+    scan = client.post(
+        "/scan",
+        data={
+            "product_name": "Pasted Ragi Oats Mix",
+            "brands_text": "HomeClean",
+            "ingredients_text": "Whole Finger Millet (Ragi), Rolled Oats, Rock Salt",
+            "serving_size_g": "40",
+            "total_sugars_g": "2.0",
+            "sodium_mg": "90",
+            "protein_g": "11.0",
+        },
+    )
+    assert "Healthy Choice" in scan.text
+    assert "Kid-Friendly" in scan.text
+
+    assert client.head("/").status_code == 200
+    robots = client.get("/robots.txt")
+    assert robots.status_code == 200
+    assert "Sitemap:" in robots.text
+    sitemap = client.get("/sitemap.xml")
+    assert sitemap.status_code == 200
+    assert "/scan" in sitemap.text
+    assert unhealthy.barcode in sitemap.text
+    css = client.get("/static/styles.css")
+    assert "max-age=86400" in css.headers.get("cache-control", "")
+    page = client.get("/scan")
+    fonts = Path("web/static/fonts")
+    for name in ("Inter.ttf", "JetBrainsMono.ttf", "Kalam-Regular.ttf"):
+        linked = f"/static/fonts/{name}" in page.text
+        assert linked is (fonts / name).is_file()
