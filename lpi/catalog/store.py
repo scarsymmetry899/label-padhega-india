@@ -81,6 +81,7 @@ class CatalogBackend(Protocol):
     def catalog_stats(self) -> dict[str, Any]: ...
     def import_csv_text(self, csv_text: str, source_label: str = "csv_import") -> int: ...
     def list_picker_options(self) -> list[dict[str, Any]]: ...
+    def suggest_products(self, query: str, limit: int = 8) -> list[dict[str, Any]]: ...
 
 
 class CatalogStore:
@@ -400,6 +401,9 @@ class CatalogStore:
 
     def catalog_stats(self) -> dict[str, Any]:
         """Summary statistics for the catalog & transparency dashboard."""
+        return self._memo.get("stats", 45.0, self._catalog_stats)
+
+    def _catalog_stats(self) -> dict[str, Any]:
         with self._connect() as conn:
             total = self.count()
             grade_rows = conn.execute(
@@ -439,6 +443,35 @@ class CatalogStore:
         records = parse_csv_records(csv_text, source_label=source_label)
         return self.upsert_many(records, source_kind=source_label)
 
+    def suggest_products(self, query: str, limit: int = 8) -> list[dict[str, Any]]:
+        """Fast type-ahead rows. Matches name, brand, or barcode. No full records."""
+        cleaned = " ".join(query.lower().split()).replace("%", "").replace("_", "")
+        if len(cleaned) < 1:
+            return []
+        capped = max(1, min(int(limit), 12))
+
+        def build() -> list[dict[str, Any]]:
+            like = f"%{cleaned}%"
+            prefix = f"{cleaned}%"
+            with self._connect() as conn:
+                rows = conn.execute(
+                    """
+                    SELECT barcode, product_name, brands_text, score, grade,
+                           kid_verdict, consumer_category, sugar_100g
+                    FROM catalog_products
+                    WHERE LOWER(product_name) LIKE ? OR LOWER(brands_text) LIKE ?
+                       OR LOWER(barcode) LIKE ?
+                    ORDER BY CASE WHEN LOWER(product_name) LIKE ? THEN 0 ELSE 1 END,
+                             score DESC, product_name ASC
+                    LIMIT ?
+                    """,
+                    (like, like, like, prefix, capped),
+                ).fetchall()
+            return [_suggest_public(row) for row in rows]
+
+        found: list[dict[str, Any]] = self._memo.get(f"suggest:{cleaned}:{capped}", 30.0, build)
+        return found
+
     def list_picker_options(self) -> list[dict[str, Any]]:
         """Lightweight rows for the compare picker (every product, no full hydrate)."""
 
@@ -461,6 +494,22 @@ class CatalogStore:
 
         options: list[dict[str, Any]] = self._memo.get("picker", 45.0, build)
         return options
+
+
+def _suggest_public(row: Any) -> dict[str, Any]:
+    brands = str(row["brands_text"] or "")
+    sugar = row["sugar_100g"]
+    sugar_tsp = None if sugar is None else round(float(sugar) / 4.0, 1)
+    return {
+        "barcode": str(row["barcode"]),
+        "product_name": str(row["product_name"]),
+        "brands": brands.split(",")[0].strip(),
+        "score": int(row["score"]),
+        "grade": str(row["grade"]),
+        "kid_verdict": str(row["kid_verdict"] or ""),
+        "category": str(row["consumer_category"] or ""),
+        "sugar_tsp": sugar_tsp,
+    }
 
 
 def _mongo_fallback_active(uri: str) -> bool:

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import os
 import tempfile
 from dataclasses import dataclass
@@ -25,14 +24,16 @@ from lpi.catalog.store import (
     create_catalog_store,
     storage_backend_status,
 )
-from lpi.health.additives import ADDITIVE_REGISTRY, search_additives
+from lpi.health.compare_board import build_board, column_from_record
+from lpi.health.education import card_count, search_cards, source_note
+from lpi.health.red_flags import highlight_ingredients
 from lpi.scanner.label_scanner import (
-    active_vision_status,
     scan_image_bytes,
     scan_manual_or_text,
     scanned_to_record,
 )
-from lpi.schemas.health import ScannedLabelResult, TrafficLight
+from lpi.schemas.health import ScannedLabelResult
+from web.client_api import _public_scan, register_client_api
 
 load_dotenv(override=False)
 log = structlog.get_logger()
@@ -81,6 +82,7 @@ TEMPLATES = Jinja2Templates(
     directory=str(BASE_DIR / "templates"),
     context_processors=[_template_context],
 )
+TEMPLATES.env.filters["flag_text"] = highlight_ingredients
 
 
 class CachedStaticFiles(StaticFiles):
@@ -127,14 +129,6 @@ class HeadMiddleware:
 class _CardVM:
     item: CatalogItem
     thumb_url: str
-
-
-def _picker_label(item: CatalogItem | None) -> str:
-    if item is None:
-        return ""
-    brand = ", ".join(item.record.brands[:1])
-    label = f"[{item.report.grade} · {item.report.score}] {item.record.product_name}"
-    return f"{label} ({brand})" if brand else label
 
 
 def _resolve_thumb_url(item: CatalogItem) -> str:
@@ -193,7 +187,7 @@ def create_app() -> FastAPI:
     @app.get("/sitemap.xml")
     def sitemap(request: Request) -> Response:
         base = str(request.base_url).rstrip("/")
-        paths = ["/", "/scan", "/compare", "/additives", "/contribute"]
+        paths = ["/", "/discover", "/scan", "/compare", "/my-scans", "/additives", "/contribute"]
         try:
             for opt in _get_store().list_picker_options():
                 paths.append(f"/product/{opt['barcode']}")
@@ -256,18 +250,58 @@ def create_app() -> FastAPI:
         )
         return _with_cache(Response(content=svg, media_type="image/svg+xml"), 86400)
 
-    @app.get("/", response_class=HTMLResponse)
-    def discover(
+    def _empty_form() -> dict[str, str]:
+        return {
+            "product_name": "",
+            "brands_text": "",
+            "ingredients_text": "",
+            "serving_size_g": "",
+            "energy_kcal": "",
+            "total_sugars_g": "",
+            "sodium_mg": "",
+            "sat_fat_g": "",
+            "protein_g": "",
+            "fiber_g": "",
+        }
+
+    def _is_browse(
+        q: str,
+        category: str,
+        verdict: str,
+        kid_safe: str,
+        no_palm_oil: str,
+        low_sugar: str,
+        no_red_additives: str,
+        grade: str,
+        sort: str,
+    ) -> bool:
+        return any(
+            (
+                q.strip(),
+                category,
+                verdict,
+                kid_safe,
+                no_palm_oil,
+                low_sugar,
+                no_red_additives,
+                grade,
+                sort not in ("", "score_desc"),
+            )
+        )
+
+    def _discover_response(
         request: Request,
-        q: str = "",
-        category: str = "",
-        verdict: str = "",
-        kid_safe: str = "",
-        no_palm_oil: str = "",
-        low_sugar: str = "",
-        no_red_additives: str = "",
-        grade: str = "",
-        sort: str = "score_desc",
+        *,
+        browse_path: str,
+        q: str,
+        category: str,
+        verdict: str,
+        kid_safe: str,
+        no_palm_oil: str,
+        low_sugar: str,
+        no_red_additives: str,
+        grade: str,
+        sort: str,
     ) -> HTMLResponse:
         store = _get_store()
         found, total_count = store.search_products(
@@ -280,7 +314,7 @@ def create_app() -> FastAPI:
             no_red_additives=(no_red_additives == "1"),
             grade=grade,
             sort_by=sort,
-            limit=60,
+            limit=48,
         )
         vms = [_CardVM(item=it, thumb_url=_resolve_thumb_url(it)) for it in found]
         return TEMPLATES.TemplateResponse(
@@ -292,6 +326,7 @@ def create_app() -> FastAPI:
                 "total_count": total_count,
                 "categories": store.list_categories(),
                 "stats": store.catalog_stats(),
+                "browse_path": browse_path,
                 "filters": {
                     "q": q,
                     "category": category,
@@ -304,6 +339,77 @@ def create_app() -> FastAPI:
                     "sort": sort,
                 },
             },
+        )
+
+    @app.get("/", response_class=HTMLResponse)
+    def home(
+        request: Request,
+        q: str = "",
+        category: str = "",
+        verdict: str = "",
+        kid_safe: str = "",
+        no_palm_oil: str = "",
+        low_sugar: str = "",
+        no_red_additives: str = "",
+        grade: str = "",
+        sort: str = "score_desc",
+    ) -> HTMLResponse:
+        if _is_browse(
+            q, category, verdict, kid_safe, no_palm_oil, low_sugar, no_red_additives, grade, sort
+        ):
+            return _discover_response(
+                request,
+                browse_path="/",
+                q=q,
+                category=category,
+                verdict=verdict,
+                kid_safe=kid_safe,
+                no_palm_oil=no_palm_oil,
+                low_sugar=low_sugar,
+                no_red_additives=no_red_additives,
+                grade=grade,
+                sort=sort,
+            )
+        response = TEMPLATES.TemplateResponse(
+            request,
+            "home.html.j2",
+            {
+                "active_tab": "scan",
+                "result": None,
+                "saved_barcode": None,
+                "form": _empty_form(),
+                "scan_public": {},
+                "ingredients_html": "",
+            },
+        )
+        response.headers["Cache-Control"] = "public, max-age=60"
+        return response
+
+    @app.get("/discover", response_class=HTMLResponse)
+    def discover(
+        request: Request,
+        q: str = "",
+        category: str = "",
+        verdict: str = "",
+        kid_safe: str = "",
+        no_palm_oil: str = "",
+        low_sugar: str = "",
+        no_red_additives: str = "",
+        grade: str = "",
+        sort: str = "score_desc",
+    ) -> HTMLResponse:
+        return _discover_response(
+            request,
+            browse_path="/discover",
+            q=q,
+            category=category,
+            verdict=verdict,
+            kid_safe=kid_safe,
+            no_palm_oil=no_palm_oil,
+            low_sugar=low_sugar,
+            no_red_additives=no_red_additives,
+            grade=grade,
+            sort=sort,
         )
 
     @app.get("/product/{barcode}", response_class=HTMLResponse)
@@ -322,6 +428,7 @@ def create_app() -> FastAPI:
                 "r": item.report,
                 "thumb_url": _resolve_thumb_url(item),
                 "alternatives": alternatives,
+                "ingredients_html": highlight_ingredients(item.record.ingredients_text),
             },
         )
 
@@ -329,25 +436,14 @@ def create_app() -> FastAPI:
     def scan_page(request: Request) -> HTMLResponse:
         return TEMPLATES.TemplateResponse(
             request,
-            "scan.html.j2",
+            "home.html.j2",
             {
                 "active_tab": "scan",
-                "vision_status": active_vision_status(),
                 "result": None,
-                "alternatives": [],
                 "saved_barcode": None,
-                "form": {
-                    "product_name": "",
-                    "brands_text": "",
-                    "ingredients_text": "",
-                    "serving_size_g": "",
-                    "energy_kcal": "",
-                    "total_sugars_g": "",
-                    "sodium_mg": "",
-                    "sat_fat_g": "",
-                    "protein_g": "",
-                    "fiber_g": "",
-                },
+                "form": _empty_form(),
+                "scan_public": {},
+                "ingredients_html": "",
             },
         )
 
@@ -405,18 +501,15 @@ def create_app() -> FastAPI:
             store.upsert_product(rec, source_kind="community_scan")
             saved_barcode = rec.barcode
 
-        temp_item = CatalogItem(record=rec, report=result.report, source_kind="community_scan")
-        alternatives = store.get_alternatives_for(temp_item, limit=3)
-
         return TEMPLATES.TemplateResponse(
             request,
-            "scan.html.j2",
+            "home.html.j2",
             {
                 "active_tab": "scan",
-                "vision_status": active_vision_status(),
                 "result": result,
-                "alternatives": alternatives,
                 "saved_barcode": saved_barcode,
+                "scan_public": _public_scan(result),
+                "ingredients_html": highlight_ingredients(result.ingredients_text),
                 "form": {
                     "product_name": product_name,
                     "brands_text": brands_text,
@@ -437,31 +530,48 @@ def create_app() -> FastAPI:
         request: Request,
         left: str = "",
         right: str = "",
+        also: str = "",
     ) -> HTMLResponse:
         store = _get_store()
-        options = store.list_picker_options()
-        if not left and options:
-            left = str(options[0]["barcode"])
-        if not right and options:
-            right = next(
-                (str(opt["barcode"]) for opt in options if str(opt["barcode"]) != left),
-                str(options[0]["barcode"]),
+        wanted: list[str] = []
+        for piece in (left, right, *also.split(",")):
+            barcode = piece.strip()
+            if barcode and barcode not in wanted:
+                wanted.append(barcode)
+        columns = []
+        ingredients_html = []
+        for barcode in wanted[:4]:
+            item = store.get_product(barcode)
+            if item is None:
+                continue
+            brand = item.record.brands[0] if item.record.brands else "Catalogue"
+            columns.append(
+                column_from_record(
+                    item.record,
+                    item.report,
+                    source="catalogue",
+                    source_label=f"{brand} · from the catalogue",
+                )
             )
-        left_item = store.get_product(left) if left else None
-        right_item = store.get_product(right) if right else None
-        options_json = json.dumps(options, ensure_ascii=False).replace("<", "\\u003c")
-        return TEMPLATES.TemplateResponse(
+            ingredients_html.append(highlight_ingredients(item.record.ingredients_text))
+        response = TEMPLATES.TemplateResponse(
             request,
             "compare.html.j2",
             {
                 "active_tab": "compare",
-                "options_json": options_json,
-                "option_count": len(options),
-                "left_item": left_item,
-                "right_item": right_item,
-                "left_label": _picker_label(left_item),
-                "right_label": _picker_label(right_item),
+                "board": build_board(columns),
+                "ingredients_html": ingredients_html,
             },
+        )
+        response.headers["Cache-Control"] = "private, max-age=30"
+        return response
+
+    @app.get("/my-scans", response_class=HTMLResponse)
+    def my_scans(request: Request) -> HTMLResponse:
+        return TEMPLATES.TemplateResponse(
+            request,
+            "my_scans.html.j2",
+            {"active_tab": "myscans"},
         )
 
     @app.get("/additives", response_class=HTMLResponse)
@@ -469,25 +579,37 @@ def create_app() -> FastAPI:
         request: Request,
         q: str = "",
         tier: str = "",
+        family: str = "",
     ) -> HTMLResponse:
-        store = _get_store()
-        parsed_tier: TrafficLight | None = None
-        if tier in ("green", "amber", "red"):
-            parsed_tier = TrafficLight(tier)
-        items = search_additives(query=q, tier=parsed_tier)
-        return TEMPLATES.TemplateResponse(
+        if tier not in ("", "green", "amber", "red"):
+            tier = ""
+        matched = search_cards(query=q, tier=tier, family=family)
+        cards = matched[:48]
+        response = TEMPLATES.TemplateResponse(
             request,
             "additives.html.j2",
             {
                 "active_tab": "additives",
-                "additives": items,
-                "all_count": len(ADDITIVE_REGISTRY),
+                "cards": cards,
+                "shown": len(cards),
+                "total": len(matched) if (q or tier or family) else card_count(),
                 "query": q,
                 "tier": tier,
-                "product_counts": store.additive_product_counts(),
-                "stats": store.catalog_stats(),
+                "family": family,
+                "families": (
+                    ("", "All"),
+                    ("preservative", "Preservatives"),
+                    ("sweetener", "Sweeteners & polyols"),
+                    ("colour", "Colours"),
+                    ("flavour-enhancer", "Flavour enhancers"),
+                    ("emulsifier", "Emulsifiers"),
+                    ("hidden", "Hidden sugar, salt & fat"),
+                ),
+                "source_note": source_note(),
             },
         )
+        response.headers["Cache-Control"] = "public, max-age=300"
+        return response
 
     @app.get("/contribute", response_class=HTMLResponse)
     def contribute_page(request: Request, message: str = "") -> HTMLResponse:
@@ -574,6 +696,7 @@ def create_app() -> FastAPI:
             },
         )
 
+    register_client_api(app, templates=TEMPLATES, get_store=_get_store, scans_dir=SCANS_DIR)
     return app
 
 

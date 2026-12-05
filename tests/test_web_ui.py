@@ -108,7 +108,7 @@ def test_consumer_ui_routes_filters_scan_compare_and_contribute(
     )
     assert scan_resp.status_code == 200
     assert "Pasted Ragi Oats Mix" in scan_resp.text
-    assert "Saved to Database" in scan_resp.text
+    assert "Saved to the shared catalogue" in scan_resp.text
 
     # 3. Contribute manual product
     manual_resp = client.post(
@@ -219,9 +219,14 @@ def test_web_routes_cover_qa_ui_bugs(tmp_path: Path, monkeypatch) -> None:
     assert compared.status_code == 200
     assert "5.8" in compared.text
     assert "— tsp" not in compared.text
-    for barcode in (unhealthy.barcode, healthy.barcode, added.barcode, "IFCT-X000"):
-        assert barcode in compared.text
+    assert "Sodium" in compared.text
+    assert healthy.barcode in compared.text
+    assert added.barcode in compared.text
+    assert "IFCT-X000" not in compared.text
     assert "<select" not in compared.text
+    suggest = client.get("/api/suggest?q=IFCT-X000")
+    assert suggest.status_code == 200
+    assert any(row["barcode"] == "IFCT-X000" for row in suggest.json()["results"])
 
     scan = client.post(
         "/scan",

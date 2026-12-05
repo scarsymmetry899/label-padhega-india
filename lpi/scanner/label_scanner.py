@@ -300,7 +300,24 @@ def active_vision_status() -> dict[str, Any]:
     }
 
 
-def _try_gemini_ocr(image_bytes: bytes) -> tuple[str, dict[str, Any]] | None:
+def sniff_image_mime(image_bytes: bytes) -> str:
+    """Return the real image media type. Callers must not assume PNG."""
+    if image_bytes.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if image_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if image_bytes.startswith((b"GIF87a", b"GIF89a")):
+        return "image/gif"
+    if len(image_bytes) >= 12 and image_bytes[:4] == b"RIFF" and image_bytes[8:12] == b"WEBP":
+        return "image/webp"
+    if image_bytes.startswith(b"BM"):
+        return "image/bmp"
+    return "application/octet-stream"
+
+
+def _try_gemini_ocr(
+    image_bytes: bytes, mime_type: str = "image/jpeg"
+) -> tuple[str, dict[str, Any]] | None:
     """Optional Gemini Flash Vision text extractor (only if GEMINI_API_KEY is configured)."""
     load_dotenv(override=False)
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -325,7 +342,7 @@ def _try_gemini_ocr(image_bytes: bytes) -> tuple[str, dict[str, Any]] | None:
                 resp = client.models.generate_content(
                     model=model_name,
                     contents=[
-                        types.Part.from_bytes(data=image_bytes, mime_type="image/png"),
+                        types.Part.from_bytes(data=image_bytes, mime_type=mime_type),
                         prompt,
                     ],
                     config=types.GenerateContentConfig(response_mime_type="application/json"),
@@ -351,16 +368,23 @@ def scan_image_bytes(
     load_dotenv(override=False)
     temp_dir.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha256(image_bytes).hexdigest()[:12]
-    img_path = temp_dir / f"scan_{digest}.png"
-
+    mime_type = sniff_image_mime(image_bytes)
+    gemini_bytes = image_bytes
+    gemini_mime = mime_type
     im = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     png_buf = io.BytesIO()
     im.save(png_buf, format="PNG")
     png_bytes = png_buf.getvalue()
+    img_path = temp_dir / f"scan_{digest}.png"
     img_path.write_bytes(png_bytes)
+    if gemini_mime == "application/octet-stream":
+        jpeg_buf = io.BytesIO()
+        im.save(jpeg_buf, format="JPEG", quality=85)
+        gemini_bytes = jpeg_buf.getvalue()
+        gemini_mime = "image/jpeg"
 
     raw_ocr = extract_text_from_image(img_path)
-    gemini_res = _try_gemini_ocr(png_bytes)
+    gemini_res = _try_gemini_ocr(gemini_bytes, gemini_mime)
     extractor = "rapidocr-local" if raw_ocr else "deterministic-text-parser"
 
     if gemini_res is not None:
@@ -403,3 +427,55 @@ def scan_image_bytes(
         raw_label_text=raw_ocr,
     )
     return result.model_copy(update={"extractor_used": extractor})
+
+
+def merge_scanned_results(results: list[ScannedLabelResult]) -> ScannedLabelResult:
+    """Combine a front and a back photo into one deterministic score.
+
+    The longer ingredient list wins. Nutrition fields fill in from whichever
+    photo actually declared them.
+    """
+    if not results:
+        raise ValueError("no scans to merge")
+    if len(results) == 1:
+        return results[0]
+    ingredients = max((item.ingredients_text or "" for item in results), key=len)
+    named = [
+        item.product_name
+        for item in results
+        if item.product_name and not item.product_name.lower().startswith("scanned")
+    ]
+    brands: list[str] = []
+    for item in results:
+        for brand in item.brands:
+            if brand not in brands:
+                brands.append(brand)
+    nuts: dict[str, Any] = {}
+    for item in results:
+        for key, value in item.nutriments_per_100.items():
+            nuts.setdefault(key, value)
+    serving = next((item.serving_size_g for item in results if item.serving_size_g), None)
+    raw = "\n".join(item.ocr_raw_text for item in results if item.ocr_raw_text)
+
+    def _val(key: str) -> str:
+        item = nuts.get(key)
+        return "" if item is None else str(item.value)
+
+    merged = scan_manual_or_text(
+        product_name=named[0] if named else results[0].product_name,
+        brands_text=", ".join(brands),
+        ingredients_text=ingredients,
+        raw_label_text=raw,
+        serving_size_g="" if serving is None else str(serving),
+        energy_kcal=_val("energy_kcal"),
+        protein_g=_val("protein"),
+        total_sugars_g=_val("total_sugars"),
+        added_sugars_g=_val("added_sugars"),
+        sat_fat_g=_val("sat_fat"),
+        trans_fat_g=_val("trans_fat"),
+        fiber_g=_val("fiber"),
+        sodium_mg=_val("sodium"),
+        barcode=next((item.barcode for item in results if item.barcode), ""),
+    )
+    extractors = " + ".join(dict.fromkeys(item.extractor_used for item in results))
+    return merged.model_copy(update={"extractor_used": f"multi-photo ({extractors})"})

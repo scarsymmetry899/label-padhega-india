@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     {% for face in local_font_faces %}
     @font-face { font-family: "{{ face.family }}"; src: url("/static/fonts/{{ face.file }}") format("truetype"); font-weight: {{ face.weight }}; font-display: swap; }
@@ -15,29 +15,34 @@
   </style>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
-<body>
+<body data-tab="{{ active_tab|default('') }}">
   <header class="topbar">
     <a class="brand-lockup" href="/">
       <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-        <rect x="2" y="2" width="32" height="32" rx="6" fill="#F2B705" stroke="#14213D" stroke-width="2.5"/>
-        <circle cx="11" cy="11" r="3.5" fill="#1E8E3E"/>
-        <polygon points="25,7.5 28.5,14.5 21.5,14.5" fill="#D7263D"/>
-        <text x="18" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#14213D">LPI</text>
+        <rect x="2" y="2" width="32" height="32" rx="8" fill="#F2B705" stroke="#14213D" stroke-width="2.2"/>
+        <circle cx="12" cy="12" r="3.4" fill="#1E8E3E"/>
+        <polygon points="25,7.5 29,14.5 21,14.5" fill="#D7263D"/>
+        <text x="18" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#14213D">LPI</text>
       </svg>
       <div>
         <div class="brand-title">Label Padhega India · <span lang="hi">पढ़ेगा</span></div>
-        <div class="brand-sub">Label padhega India, toh healthy khayega India.</div>
+        <div class="brand-sub" data-i18n="prototype">Prototype · not the live site</div>
       </div>
     </a>
-
-    <nav class="nav-tabs" aria-label="Primary">
-      <a class="nav-tab {{ 'active' if active_tab == 'discover' else '' }}" href="/">Discover DB</a>
-      <a class="nav-tab {{ 'active' if active_tab == 'scan' else '' }}" href="/scan">Scan Label</a>
-      <a class="nav-tab {{ 'active' if active_tab == 'compare' else '' }}" href="/compare">Compare</a>
-      <a class="nav-tab {{ 'active' if active_tab == 'additives' else '' }}" href="/additives">Additive Wiki</a>
-      <a class="nav-tab {{ 'active' if active_tab == 'contribute' else '' }}" href="/contribute">Contribute &amp; Sources</a>
-      <button type="button" class="btn btn-ghost" onclick="document.documentElement.classList.toggle('dark')" title="Toggle Blackboard Mode">Blackboard</button>
-    </nav>
+    <div class="top-actions">
+      <span class="proto-badge">PROTOTYPE</span>
+      <nav class="desk-nav" aria-label="Primary">
+        <a class="nav-tab {{ 'active' if active_tab == 'discover' else '' }}" href="/discover" data-i18n="discover">Discover</a>
+        <a class="nav-tab {{ 'active' if active_tab == 'scan' else '' }}" href="/" data-i18n="scan">Scan</a>
+        <a class="nav-tab {{ 'active' if active_tab == 'compare' else '' }}" href="/compare" data-i18n="compare">Compare</a>
+        <a class="nav-tab {{ 'active' if active_tab == 'myscans' else '' }}" href="/my-scans" data-i18n="myscans">My scans</a>
+        <button type="button" class="nav-tab more-desk" id="more-open-desk" data-i18n="more">More</button>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="is-on">EN</button>
+        <button type="button" data-lang="hi">हि</button>
+      </div>
+    </div>
   </header>
 
   <main class="shell">
@@ -50,8 +55,55 @@
   </main>
 
   <footer class="site-footer">
-    Educational food-label transparency powered by deterministic FSSAI / WHO / ICMR-NIN thresholds ·
-    Real Indian data from <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (ODbL / DbCL; images CC BY-SA).
+    Educational label literacy using deterministic FSSAI / WHO / ICMR-NIN rules.
+    Indian products from <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (ODbL / DbCL).
+    My scans stay on this phone until you confirm Add to the shared catalogue.
   </footer>
+
+  <nav class="bottom-nav" aria-label="Primary">
+    <a class="bnav bnav-scan {{ 'is-on' if active_tab == 'scan' else '' }}" href="/">
+      <span class="bnav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 9h2l1.5-2h9L18 9h2a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </span>
+      <span data-i18n="scan">Scan</span>
+    </a>
+    <a class="bnav {{ 'is-on' if active_tab == 'compare' else '' }}" href="/compare">
+      <span class="bnav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M6 4v16M12 4v16M18 4v16"/></svg>
+      </span>
+      <span data-i18n="compare">Compare</span>
+    </a>
+    <a class="bnav {{ 'is-on' if active_tab == 'myscans' else '' }}" href="/my-scans">
+      <span class="bnav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M6 6h12M6 12h12M6 18h8"/></svg>
+      </span>
+      <span data-i18n="myscans">My scans</span>
+    </a>
+    <button type="button" class="bnav" id="more-open">
+      <span class="bnav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="6" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18" cy="12" r="1.4" fill="currentColor"/></svg>
+      </span>
+      <span data-i18n="more">More</span>
+    </button>
+  </nav>
+
+  <div class="sheet-backdrop" id="more-sheet" hidden>
+    <div class="sheet" role="dialog" aria-labelledby="more-title">
+      <div class="sheet-handle"></div>
+      <h2 id="more-title" data-i18n="more">More</h2>
+      <a class="sheet-link" href="/discover" data-i18n="discover">Discover</a>
+      <a class="sheet-link" href="/additives" data-i18n="ingredients">Ingredients</a>
+      <a class="sheet-link" href="/contribute" data-i18n="contribute">Contribute &amp; sources</a>
+      <button type="button" class="sheet-link" id="theme-toggle">Blackboard</button>
+    </div>
+  </div>
+
+  <dialog id="edu-pop">
+    <h3 id="edu-pop-title"></h3>
+    <p id="edu-pop-body"></p>
+    <a id="edu-pop-link" href="/additives">Open the full card</a>
+    <button type="button" class="btn btn-ghost" id="edu-pop-close">Close</button>
+  </dialog>
+  <script src="/static/app.js"></script>
 </body>
 </html>

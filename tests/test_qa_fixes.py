@@ -269,7 +269,9 @@ def test_product_name_normalisation_and_ocr_extraction(tmp_path: Path, monkeypat
         "Energy 536 kcal\nTotal Sugars 4.5 g\n"
     )
     assert extract_product_name_from_label_text(text) == "MASALA POTATO CHIPS"
-    monkeypatch.setattr("lpi.scanner.label_scanner._try_gemini_ocr", lambda _image: None)
+    monkeypatch.setattr(
+        "lpi.scanner.label_scanner._try_gemini_ocr", lambda _image, _mime="image/jpeg": None
+    )
     monkeypatch.setattr("lpi.scanner.label_scanner.extract_text_from_image", lambda _path: text)
     image = Image.new("RGB", (40, 20), "white")
     buf = io.BytesIO()

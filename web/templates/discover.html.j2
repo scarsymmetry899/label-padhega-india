@@ -19,7 +19,7 @@
     </div>
   </div>
 
-  <form method="get" action="/" class="search-bar-row">
+  <form method="get" action="{{ browse_path }}" class="search-bar-row">
     <input
       type="text"
       name="q"
@@ -32,33 +32,33 @@
     <input type="hidden" name="sort" value="{{ filters.sort }}" />
     <button type="submit" class="btn btn-primary">Search DB</button>
     {% if filters.q or filters.category or filters.kid_safe or filters.no_palm_oil or filters.low_sugar or filters.no_red_additives or filters.grade or filters.verdict %}
-      <a href="/" class="btn btn-ghost">Clear Filters</a>
+      <a href="{{ browse_path }}" class="btn btn-ghost">Clear Filters</a>
     {% endif %}
   </form>
 
   <div class="pill-bar">
     <a class="filter-pill {{ 'active' if filters.kid_safe else '' }}"
-       href="/?q={{ filters.q }}&category={{ filters.category }}&kid_safe={{ '' if filters.kid_safe else '1' }}&no_palm_oil={{ filters.no_palm_oil }}&low_sugar={{ filters.low_sugar }}&no_red_additives={{ filters.no_red_additives }}&verdict={{ filters.verdict }}&sort={{ filters.sort }}">
+       href="{{ browse_path }}?q={{ filters.q }}&category={{ filters.category }}&kid_safe={{ '' if filters.kid_safe else '1' }}&no_palm_oil={{ filters.no_palm_oil }}&low_sugar={{ filters.low_sugar }}&no_red_additives={{ filters.no_red_additives }}&verdict={{ filters.verdict }}&sort={{ filters.sort }}">
       ● Kid-Safe Only ({{ stats.kid_safe_count }})
     </a>
     <a class="filter-pill {{ 'active' if filters.no_palm_oil else '' }}"
-       href="/?q={{ filters.q }}&category={{ filters.category }}&kid_safe={{ filters.kid_safe }}&no_palm_oil={{ '' if filters.no_palm_oil else '1' }}&low_sugar={{ filters.low_sugar }}&no_red_additives={{ filters.no_red_additives }}&verdict={{ filters.verdict }}&sort={{ filters.sort }}">
+       href="{{ browse_path }}?q={{ filters.q }}&category={{ filters.category }}&kid_safe={{ filters.kid_safe }}&no_palm_oil={{ '' if filters.no_palm_oil else '1' }}&low_sugar={{ filters.low_sugar }}&no_red_additives={{ filters.no_red_additives }}&verdict={{ filters.verdict }}&sort={{ filters.sort }}">
       No Palm Oil
     </a>
     <a class="filter-pill {{ 'active' if filters.low_sugar else '' }}"
-       href="/?q={{ filters.q }}&category={{ filters.category }}&kid_safe={{ filters.kid_safe }}&no_palm_oil={{ filters.no_palm_oil }}&low_sugar={{ '' if filters.low_sugar else '1' }}&no_red_additives={{ filters.no_red_additives }}&verdict={{ filters.verdict }}&sort={{ filters.sort }}">
+       href="{{ browse_path }}?q={{ filters.q }}&category={{ filters.category }}&kid_safe={{ filters.kid_safe }}&no_palm_oil={{ filters.no_palm_oil }}&low_sugar={{ '' if filters.low_sugar else '1' }}&no_red_additives={{ filters.no_red_additives }}&verdict={{ filters.verdict }}&sort={{ filters.sort }}">
       Low Sugar (≤ 5 g/100g)
     </a>
     <a class="filter-pill {{ 'active' if filters.no_red_additives else '' }}"
-       href="/?q={{ filters.q }}&category={{ filters.category }}&kid_safe={{ filters.kid_safe }}&no_palm_oil={{ filters.no_palm_oil }}&low_sugar={{ filters.low_sugar }}&no_red_additives={{ '' if filters.no_red_additives else '1' }}&verdict={{ filters.verdict }}&sort={{ filters.sort }}">
+       href="{{ browse_path }}?q={{ filters.q }}&category={{ filters.category }}&kid_safe={{ filters.kid_safe }}&no_palm_oil={{ filters.no_palm_oil }}&low_sugar={{ filters.low_sugar }}&no_red_additives={{ '' if filters.no_red_additives else '1' }}&verdict={{ filters.verdict }}&sort={{ filters.sort }}">
       Zero Red Additives
     </a>
     <a class="filter-pill {{ 'active' if filters.verdict == 'healthy_choice' else '' }}"
-       href="/?q={{ filters.q }}&category={{ filters.category }}&kid_safe={{ filters.kid_safe }}&no_palm_oil={{ filters.no_palm_oil }}&low_sugar={{ filters.low_sugar }}&no_red_additives={{ filters.no_red_additives }}&verdict={{ '' if filters.verdict == 'healthy_choice' else 'healthy_choice' }}&sort={{ filters.sort }}">
+       href="{{ browse_path }}?q={{ filters.q }}&category={{ filters.category }}&kid_safe={{ filters.kid_safe }}&no_palm_oil={{ filters.no_palm_oil }}&low_sugar={{ filters.low_sugar }}&no_red_additives={{ filters.no_red_additives }}&verdict={{ '' if filters.verdict == 'healthy_choice' else 'healthy_choice' }}&sort={{ filters.sort }}">
       ● Healthy Choices
     </a>
     <a class="filter-pill {{ 'active' if filters.verdict == 'limit_unhealthy' else '' }}"
-       href="/?q={{ filters.q }}&category={{ filters.category }}&kid_safe={{ filters.kid_safe }}&no_palm_oil={{ filters.no_palm_oil }}&low_sugar={{ filters.low_sugar }}&no_red_additives={{ filters.no_red_additives }}&verdict={{ '' if filters.verdict == 'limit_unhealthy' else 'limit_unhealthy' }}&sort={{ filters.sort }}">
+       href="{{ browse_path }}?q={{ filters.q }}&category={{ filters.category }}&kid_safe={{ filters.kid_safe }}&no_palm_oil={{ filters.no_palm_oil }}&low_sugar={{ filters.low_sugar }}&no_red_additives={{ filters.no_red_additives }}&verdict={{ '' if filters.verdict == 'limit_unhealthy' else 'limit_unhealthy' }}&sort={{ filters.sort }}">
       ▲ Watch-Out / Limit ({{ stats.verdicts.get('limit_unhealthy', 0) }})
     </a>
   </div>
@@ -67,7 +67,7 @@
 <div class="three-pane">
   <aside class="rail">
     <h2 style="margin:0 0 10px 0; font-family:'Baloo 2', sans-serif; font-size:20px;">Filter Shelf</h2>
-    <form method="get" action="/">
+    <form method="get" action="{{ browse_path }}">
       <input type="hidden" name="q" value="{{ filters.q }}" />
       <div class="field-group">
         <label for="f-cat">Category</label>

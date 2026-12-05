@@ -1,0 +1,74 @@
+<article class="verdict-card">
+  <p class="eyebrow">{% if saved_barcode %}Saved to the shared catalogue{% else %}Just scanned · not saved to the catalogue{% endif %}</p>
+  <h1 class="product-name">{{ result.product_name }}</h1>
+  <p class="meta">
+    {{ result.brands | join(', ') if result.brands else 'Unbranded' }}
+    · {{ result.report.consumer_category }}
+    · NOVA {{ result.report.ingredients_insights.nova_group_est }}
+  </p>
+  <div class="grade-pill grade-{{ result.report.grade }}">
+    <strong>{{ result.report.grade }}</strong>
+    <span class="mono">· {{ result.report.score }}</span>
+    <small>out of 100</small>
+  </div>
+  <p class="verdict-line">
+    <span>Verdict:</span>
+    {% if result.report.verdict.value == 'healthy_choice' %}<strong class="light-green">Healthy Choice</strong>
+    {% elif result.report.verdict.value == 'eat_occasionally' %}<strong class="light-amber">Eat Occasionally</strong>
+    {% elif result.report.verdict.value == 'insufficient_data' %}<strong class="light-unknown">Insufficient data</strong>
+    {% else %}<strong class="light-red">Limit / Watch Out</strong>{% endif %}
+    <span>· Kids:</span>
+    {% if result.report.kid_verdict.value == 'kid_friendly' %}<strong class="light-green">Kid-Friendly</strong>
+    {% elif result.report.kid_verdict.value == 'occasional_treat' %}<strong class="light-amber">Occasional Treat</strong>
+    {% elif result.report.kid_verdict.value == 'insufficient_data' %}<strong class="light-unknown">Ungraded</strong>
+    {% else %}<strong class="light-red">Avoid for Kids</strong>{% endif %}
+  </p>
+
+  {% if result.report.teaspoons_sugar_per_100 is not none %}
+  <section class="sugar-card">
+    <strong>{{ result.report.teaspoons_sugar_per_100 }} tsp sugar per 100 {{ 'ml' if result.report.is_beverage else 'g' }}{% if result.report.sugar_basis == 'added_sugars' %} (added){% endif %}</strong>
+    <p>
+      {% if result.report.sugar_basis == 'added_sugars' %}Added sugars{% else %}Sugars{% endif %}
+      {% if result.report.teaspoons_sugar_per_serve is not none %}
+        · {{ result.report.teaspoons_sugar_per_serve }} tsp per {{ result.report.serving_g_used }} {{ 'ml' if result.report.is_beverage else 'g' }} serve
+      {% endif %}
+      {% if result.report.daily_sugar_pct_adult is not none %}
+        · {{ result.report.daily_sugar_pct_adult }}% of the adult WHO daily cap (25 g)
+      {% endif %}
+      {% if result.report.daily_sugar_pct_kid is not none %}
+        · {{ result.report.daily_sugar_pct_kid }}% of the child cap (20 g)
+      {% endif %}
+      {% if result.report.sugar_basis == 'added_sugars' %}
+        . Total sugars were not declared; this uses added sugars.
+      {% endif %}
+    </p>
+  </section>
+  {% endif %}
+
+  {% set watch = result.report.red_flags + result.report.kid_warnings %}
+  {% if watch %}
+  <section class="watch-card">
+    <strong>What to watch out for ({{ watch | length }})</strong>
+    <ul>
+      {% for flag in result.report.red_flags %}<li>{{ flag }}</li>{% endfor %}
+      {% for note in result.report.kid_warnings %}<li><span class="light-red">Kid alert:</span> {{ note }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if ingredients_html %}
+  <div class="ingredient-block">{{ ingredients_html | safe }}</div>
+  {% endif %}
+
+  {% if saved_barcode %}
+  <p class="saved-note">Saved to the shared catalogue. <a href="/product/{{ saved_barcode }}">Open the product page</a>.</p>
+  {% endif %}
+
+  <div class="pair-actions">
+    <button type="button" class="btn btn-accent" id="add-compare" data-barcode="{{ result.barcode }}">+ Compare</button>
+    <button type="button" class="btn btn-ghost" id="save-myscan">Save to My scans</button>
+  </div>
+  <p class="fine-print">Add to the shared catalogue is a separate, confirmed step.</p>
+  <button type="button" class="text-button" id="save-catalogue">Add to the shared catalogue</button>
+</article>
+<script type="application/json" id="scan-payload">{{ scan_public | tojson }}</script>

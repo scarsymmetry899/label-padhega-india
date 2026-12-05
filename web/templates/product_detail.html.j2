@@ -135,10 +135,8 @@
         </div>
       {% endif %}
 
-      {% if p.ingredients_text %}
-        <p style="background:rgba(47,93,168,0.05); border:1px solid var(--steel); border-radius:8px; padding:10px; font-size:13px;">
-          {{ p.ingredients_text }}
-        </p>
+      {% if ingredients_html %}
+        <p class="ingredient-block">{{ ingredients_html | safe }}</p>
       {% else %}
         <p style="font-size:13px; color:var(--slate);">Ingredient list not yet recorded for this product — upload a pack back-panel photo on <a href="/scan">Scan Label</a> to enrich it.</p>
       {% endif %}

@@ -1,0 +1,33 @@
+{% if board.count == 0 %}
+<p class="empty-compare">Add 2 to 4 products. Pick them from My scans, the catalogue, or a typed name.</p>
+{% else %}
+<div class="cmp-scroll">
+  <div class="cmp-table" style="--cols: {{ board.count }}">
+    <div class="cmp-corner">Per 100 g / ml</div>
+    {% for col in board.columns %}
+    <div class="cmp-head">
+      <strong><a href="/product/{{ col.barcode }}">{{ col.name }}</a></strong>
+      <span>{{ col.source_label or col.brand }}</span>
+      {% if col.grade %}
+      <em class="grade-pill sm grade-{{ col.grade }}">{{ col.grade }} · {{ col.score }}</em>
+      {% endif %}
+      {% if ingredients_html and ingredients_html[loop.index0] %}
+      <p class="cmp-ingredients">{{ ingredients_html[loop.index0] | safe }}</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% for row in board.rows %}
+      <div class="cmp-label">{{ row.label }}</div>
+      {% for cell in row.cells %}
+      <div class="cmp-cell {{ cell.mark }}">{{ cell.text }}</div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</div>
+{% if board.better_name %}
+<section class="better-pick">
+  <strong>Better pick: {{ board.better_name }}</strong>
+  <p>{{ board.better_text }}</p>
+</section>
+{% endif %}
+{% endif %}
