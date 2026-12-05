@@ -111,6 +111,10 @@ class MongoCatalogStore:
             self._col.create_index([("consumer_category", ASCENDING)])
             self._col.create_index([("grade", ASCENDING)])
             self._col.create_index([("kid_verdict", ASCENDING)])
+            self._col.create_index([("product_name", ASCENDING)])
+            self._col.create_index([("palm_oil", ASCENDING)])
+            self._col.create_index([("sugar_100g", ASCENDING)])
+            self._col.create_index([("red_additive_count", ASCENDING)])
             _INDEXED_COLLECTIONS.add(key)
         except Exception:
             # Index creation is best-effort if restricted permissions are used.

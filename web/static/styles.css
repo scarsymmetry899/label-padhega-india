@@ -593,6 +593,7 @@ table.data th, table.data td { overflow-wrap: anywhere; }
 #edu-pop { border: 2px solid var(--ink); border-radius: 16px; max-width: min(420px, 92vw); }
 .live-video { width: min(100%, 360px); border-radius: 16px; background: #000; }
 .paste-box { margin-top: 18px; }
+.pager { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
 .check-line { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
 @media (min-width: 900px) {
   .bottom-nav { display: none; }

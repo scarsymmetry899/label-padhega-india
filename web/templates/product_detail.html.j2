@@ -178,8 +178,13 @@
         <img src="{{ thumb_url }}" alt="{{ p.product_name }}" style="max-width:100%; border-radius:8px;" />
       </div>
       <div style="font-size:12px; color:var(--slate); margin-top:8px;">
-        Source: <strong>{{ p.provenance.source }}</strong> ({{ p.provenance.licence }}) ·
-        <a href="{{ p.provenance.source_url }}" target="_blank" rel="noopener">Open Source Record</a>
+        <span class="chip">{{ source_badge(source_kind, p.provenance.source) }}</span>
+        <div>Source: <strong>{{ p.provenance.source }}</strong> ({{ p.provenance.licence }})</div>
+        {% if p.image_attribution %}<div>{{ p.image_attribution }}</div>{% endif %}
+        {% if 'openfoodfacts' in p.provenance.source %}
+        <div>Open Food Facts contributors, ODbL 1.0 / DbCL 1.0.</div>
+        {% endif %}
+        <a href="{{ p.provenance.source_url }}" target="_blank" rel="noopener">Source record</a>
       </div>
     </div>
 

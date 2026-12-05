@@ -17,6 +17,8 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.types import Receive, Scope, Send
 
+from lpi.catalog.common import source_badge_label
+from lpi.catalog.csv_import import parse_csv_import
 from lpi.catalog.store import (
     DEFAULT_DB_PATH,
     CatalogBackend,
@@ -83,6 +85,8 @@ TEMPLATES = Jinja2Templates(
     context_processors=[_template_context],
 )
 TEMPLATES.env.filters["flag_text"] = highlight_ingredients
+TEMPLATES.env.globals["source_badge"] = source_badge_label
+_PAGE_SIZE = 48
 
 
 class CachedStaticFiles(StaticFiles):
@@ -302,8 +306,10 @@ def create_app() -> FastAPI:
         no_red_additives: str,
         grade: str,
         sort: str,
+        page: int = 1,
     ) -> HTMLResponse:
         store = _get_store()
+        page_num = page if page > 0 else 1
         found, total_count = store.search_products(
             query=q,
             category=category,
@@ -314,7 +320,8 @@ def create_app() -> FastAPI:
             no_red_additives=(no_red_additives == "1"),
             grade=grade,
             sort_by=sort,
-            limit=48,
+            limit=_PAGE_SIZE,
+            offset=(page_num - 1) * _PAGE_SIZE,
         )
         vms = [_CardVM(item=it, thumb_url=_resolve_thumb_url(it)) for it in found]
         return TEMPLATES.TemplateResponse(
@@ -327,6 +334,9 @@ def create_app() -> FastAPI:
                 "categories": store.list_categories(),
                 "stats": store.catalog_stats(),
                 "browse_path": browse_path,
+                "page": page_num,
+                "page_size": _PAGE_SIZE,
+                "page_count": max(1, (total_count + _PAGE_SIZE - 1) // _PAGE_SIZE),
                 "filters": {
                     "q": q,
                     "category": category,
@@ -353,9 +363,21 @@ def create_app() -> FastAPI:
         no_red_additives: str = "",
         grade: str = "",
         sort: str = "score_desc",
+        page: int = 1,
     ) -> HTMLResponse:
-        if _is_browse(
-            q, category, verdict, kid_safe, no_palm_oil, low_sugar, no_red_additives, grade, sort
+        if (
+            _is_browse(
+                q,
+                category,
+                verdict,
+                kid_safe,
+                no_palm_oil,
+                low_sugar,
+                no_red_additives,
+                grade,
+                sort,
+            )
+            or page > 1
         ):
             return _discover_response(
                 request,
@@ -369,6 +391,7 @@ def create_app() -> FastAPI:
                 no_red_additives=no_red_additives,
                 grade=grade,
                 sort=sort,
+                page=page,
             )
         response = TEMPLATES.TemplateResponse(
             request,
@@ -397,6 +420,7 @@ def create_app() -> FastAPI:
         no_red_additives: str = "",
         grade: str = "",
         sort: str = "score_desc",
+        page: int = 1,
     ) -> HTMLResponse:
         return _discover_response(
             request,
@@ -410,6 +434,7 @@ def create_app() -> FastAPI:
             no_red_additives=no_red_additives,
             grade=grade,
             sort=sort,
+            page=page,
         )
 
     @app.get("/product/{barcode}", response_class=HTMLResponse)
@@ -426,6 +451,7 @@ def create_app() -> FastAPI:
                 "active_tab": "discover",
                 "p": item.record,
                 "r": item.report,
+                "source_kind": item.source_kind,
                 "thumb_url": _resolve_thumb_url(item),
                 "alternatives": alternatives,
                 "ingredients_html": highlight_ingredients(item.record.ingredients_text),
@@ -684,7 +710,13 @@ def create_app() -> FastAPI:
         store = _get_store()
         raw_bytes = await csv_file.read()
         csv_text = raw_bytes.decode("utf-8", errors="replace")
-        added = store.import_csv_text(csv_text, source_label="csv_import")
+        parsed = parse_csv_import(csv_text, source_label="csv_import")
+        added = store.upsert_many(parsed.records, source_kind="csv_import") if parsed.records else 0
+        detail = f"Imported {added} products."
+        if parsed.skipped:
+            detail += f" Skipped {parsed.skipped} blank rows."
+        if parsed.errors:
+            detail += f" {len(parsed.errors)} row(s) failed: " + "; ".join(parsed.errors[:5])
         return TEMPLATES.TemplateResponse(
             request,
             "contribute.html.j2",
@@ -692,7 +724,7 @@ def create_app() -> FastAPI:
                 "active_tab": "contribute",
                 "stats": store.catalog_stats(),
                 "storage_status": storage_backend_status(),
-                "message": f"Imported {added} products cleanly from CSV.",
+                "message": detail,
             },
         )
 

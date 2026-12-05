@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from decimal import ROUND_HALF_UP, Decimal
 
 from lpi.health.additives import decode_additives
@@ -206,18 +207,47 @@ def _q1(val: Decimal) -> Decimal:
     return val.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
 
 
+def _keyword_pattern(keyword: str) -> re.Pattern[str]:
+    """Match a grocery word, not a letter sequence inside a longer word.
+
+    ``cola`` must not match ``chocolate``. A trailing ``s`` still counts as the
+    same word (``chocolate`` / ``chocolates``). The stem ``blueberr`` stays a prefix.
+    """
+    if keyword.endswith("berr"):
+        body = re.escape(keyword)
+        return re.compile(rf"(?<![a-z0-9]){body}", re.IGNORECASE)
+    plural = "" if keyword.endswith("s") else "s?"
+    return re.compile(rf"(?<![a-z0-9]){re.escape(keyword)}{plural}(?![a-z0-9])", re.IGNORECASE)
+
+
+_COMPILED_CATEGORIES: list[tuple[str, tuple[re.Pattern[str], ...]]] = [
+    (cat, tuple(_keyword_pattern(word) for word in words)) for cat, words in CATEGORY_RULES
+]
+_DAIRY_DRINK = tuple(
+    _keyword_pattern(word) for word in ("milk", "lassi", "shake", "buttermilk", "chaas")
+)
+
+
+def _hits(hay: str, patterns: tuple[re.Pattern[str], ...]) -> bool:
+    return any(pattern.search(hay) for pattern in patterns)
+
+
 def infer_consumer_category(record: RealProductRecord) -> tuple[str, bool]:
-    """Map OFF categories and product name into an Indian grocery category & beverage flag."""
+    """Map OFF categories and product name into an Indian grocery category & beverage flag.
+
+    Keywords match whole words, so ``cola`` does not match inside ``chocolate``.
+    The first matching category still wins, which keeps ``Masala Potato Chips``
+    in chips rather than letting a later ``masala`` rule take it.
+    """
     raw_cat = " ".join(record.categories).lower()
     name = record.product_name.lower()
 
-    # Check explicit product name first so e.g. 'Makhana' isn't misclassified by noisy OFF tags.
+    # Name first, so a noisy OFF tag cannot override "Makhana" or "Chocolate".
     for hay in (name, f"{name} {raw_cat}"):
-        for cat, keywords in CATEGORY_RULES:
-            if any(kw in hay for kw in keywords):
+        for cat, patterns in _COMPILED_CATEGORIES:
+            if _hits(hay, patterns):
                 is_bev = cat == "Juices & Beverages" or (
-                    cat == "Dairy & Curd"
-                    and any(k in name for k in ("milk", "lassi", "shake", "buttermilk", "chaas"))
+                    cat == "Dairy & Curd" and _hits(name, _DAIRY_DRINK)
                 )
                 return cat, is_bev
     return "Packaged Foods", False

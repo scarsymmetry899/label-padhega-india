@@ -131,9 +131,7 @@
           <a href="/product/{{ p.barcode }}" style="text-decoration:none; color:inherit;">
             <div class="thumb-wrap">
               <img src="{{ row.thumb_url }}" alt="{{ p.product_name }} pack" loading="lazy" />
-              <span class="asli-stamp">
-                {% if row.item.source_kind == 'openfoodfacts' %}OFF VERIFIED{% elif row.item.source_kind == 'icmr_nin_ifct' %}ICMR-NIN IFCT{% else %}COMMUNITY SCAN{% endif %}
-              </span>
+              <span class="asli-stamp">{{ source_badge(row.item.source_kind, p.provenance.source) }}</span>
             </div>
           </a>
           <div class="card-body">
@@ -199,6 +197,17 @@
         <p style="color:var(--slate); margin:0 0 14px 0;">Try clearing filters or scan the product label yourself in 5 seconds.</p>
         <a href="/scan" class="btn btn-accent">Scan This Product Now</a>
       </div>
+    {% endif %}
+    {% if page_count > 1 %}
+    <nav class="pager" aria-label="Pages">
+      {% if page > 1 %}
+      <a class="btn btn-ghost" href="{{ browse_path }}?q={{ filters.q }}&category={{ filters.category }}&verdict={{ filters.verdict }}&kid_safe={{ filters.kid_safe }}&no_palm_oil={{ filters.no_palm_oil }}&low_sugar={{ filters.low_sugar }}&no_red_additives={{ filters.no_red_additives }}&grade={{ filters.grade }}&sort={{ filters.sort }}&page={{ page - 1 }}">Previous</a>
+      {% endif %}
+      <span class="mono">Page {{ page }} of {{ page_count }}</span>
+      {% if page < page_count %}
+      <a class="btn btn-ghost" href="{{ browse_path }}?q={{ filters.q }}&category={{ filters.category }}&verdict={{ filters.verdict }}&kid_safe={{ filters.kid_safe }}&no_palm_oil={{ filters.no_palm_oil }}&low_sugar={{ filters.low_sugar }}&no_red_additives={{ filters.no_red_additives }}&grade={{ filters.grade }}&sort={{ filters.sort }}&page={{ page + 1 }}">Next</a>
+      {% endif %}
+    </nav>
     {% endif %}
   </section>
 </div>

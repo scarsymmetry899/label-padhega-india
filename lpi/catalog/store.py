@@ -131,6 +131,12 @@ class CatalogStore:
                 "CREATE INDEX IF NOT EXISTS idx_cat_category ON catalog_products(consumer_category)"
             )
             conn.execute("CREATE INDEX IF NOT EXISTS idx_cat_grade ON catalog_products(grade)")
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_cat_name ON catalog_products(product_name)"
+            )
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_cat_kid ON catalog_products(kid_verdict)")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_cat_palm ON catalog_products(palm_oil)")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_cat_sugar ON catalog_products(sugar_100g)")
 
     def count(self) -> int:
         with self._connect() as conn:
