@@ -2,34 +2,43 @@
 {% block title %}Compare · Label Padhega India{% endblock %}
 {% block content %}
 <section class="compare-page">
-  <header class="compare-head">
+  <div class="cmp-head phone-only">
     <h1 data-i18n="comparetitle">Compare</h1>
-    <p class="meta" id="compare-count">{{ board.count }} of {{ board.capacity }} products</p>
-  </header>
-  <p class="desk-only lead">Green is the better value in that row, red is the worse. The better pick uses the same deterministic scores as the rest of the app.</p>
-  <div class="add-row">
-    <button type="button" class="btn btn-ghost" data-add="scans">+ My scans</button>
-    <button type="button" class="btn btn-ghost" data-add="catalogue">+ Catalogue</button>
-    <button type="button" class="btn btn-ghost" data-add="online">+ Type a name</button>
+    <span class="hint" id="compare-count">{{ board.count }} of {{ board.capacity }} products</span>
+  </div>
+  <div class="desk-only">
+    <h1>Side-by-side compare</h1>
+    <p class="lede">{{ board.count }} products · green is the better value in that row, red is the worse. Better pick uses the same deterministic scores as the rest of the app.</p>
+  </div>
+  <div class="add-row add-row-desk">
+    <button type="button" class="btn" data-add="scans">+ From My scans</button>
+    <button type="button" class="btn" data-add="catalogue">+ Search catalogue</button>
+    <button type="button" class="btn" data-add="online">+ Type a name (online)</button>
   </div>
   <div id="compare-root">
     {% include "partials/compare_board.html.j2" %}
   </div>
+  <div class="add-row add-row-phone">
+    <button type="button" class="btn" data-add="scans">+ My scans</button>
+    <button type="button" class="btn" data-add="catalogue">+ Catalogue</button>
+    <button type="button" class="btn" data-add="online">+ Type a name</button>
+  </div>
 </section>
 
-<div class="sheet-backdrop" id="add-sheet" hidden>
-  <div class="sheet sheet-tall" role="dialog" aria-labelledby="add-title">
-    <div class="sheet-handle"></div>
-    <h2 id="add-title">Add to compare</h2>
-    <div class="sheet-tabs" role="tablist">
-      <button type="button" class="sheet-tab" data-tab="scans">My scans</button>
-      <button type="button" class="sheet-tab is-on" data-tab="catalogue">Catalogue</button>
-      <button type="button" class="sheet-tab" data-tab="online">Search online</button>
-    </div>
-    <label class="sr-only" for="add-q">Search</label>
-    <input id="add-q" class="search-input" type="search" placeholder="Search" autocomplete="off" />
-    <div id="add-results" class="add-results"></div>
-    <button type="button" class="btn btn-ghost" id="add-close">Close</button>
+<div class="dim" id="add-dim" hidden></div>
+<div class="sheet" id="add-sheet" hidden role="dialog" aria-label="Add a product to compare">
+  <div class="handle"></div>
+  <h2 id="add-title">Add to compare</h2>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab" data-tab="scans">My scans</button>
+    <button type="button" class="tab on" data-tab="catalogue">Catalogue</button>
+    <button type="button" class="tab" data-tab="online">Search online</button>
   </div>
+  <div class="search">
+    <svg class="ico" viewBox="0 0 22 22" fill="none" stroke="#14213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M14.2 14.2L19 19"/></svg>
+    <label class="sr-only" for="add-q">Search</label>
+    <input id="add-q" type="search" placeholder="Search" autocomplete="off" />
+  </div>
+  <div id="add-results"></div>
 </div>
 {% endblock %}
