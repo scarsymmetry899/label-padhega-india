@@ -15,9 +15,7 @@ from lpi.schemas.common import NutrientValue, NutritionUnit, Provenance, Verifie
 from lpi.schemas.real import RealProductRecord
 from tests.test_web_ui import IST, _seed_tmp_store
 
-_STAGING = Path(
-    "/home/ubuntu/.cursor/projects/agent-repos-label-padhega-india/uploads/staging_merged_dbee.csv"
-)
+_STAGING = Path(__file__).resolve().parent / "fixtures" / "staging_slice.csv"
 
 
 def _prov() -> Provenance:
