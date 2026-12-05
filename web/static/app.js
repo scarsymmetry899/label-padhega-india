@@ -38,7 +38,9 @@
       node.textContent = pack && pack[key] ? pack[key] : node.getAttribute("data-en");
     });
     document.querySelectorAll("[data-lang]").forEach((button) => {
-      button.classList.toggle("is-on", button.getAttribute("data-lang") === lang);
+      const on = button.getAttribute("data-lang") === lang;
+      button.classList.toggle("on", on);
+      button.classList.toggle("off", !on);
     });
     localStorage.setItem("lpi.lang", lang);
   }
@@ -109,12 +111,13 @@
     host.innerHTML = "";
     rows.forEach((row) => {
       const card = document.createElement("a");
-      card.className = "recent-card";
+      const grade = row.grade || "U";
+      card.className = "scan-card";
       card.href = "/my-scans";
       card.innerHTML =
-        `<strong>${escapeHtml(row.product_name)}</strong>` +
-        `<span class="meta">${escapeHtml(row.brands || "")}</span>` +
-        `<em class="grade-pill sm grade-${escapeHtml(row.grade || "U")}">${escapeHtml(row.grade || "U")} · ${row.score}</em>`;
+        `<div class="name">${escapeHtml(row.product_name)}</div>` +
+        `<div class="brand">${escapeHtml(row.brands || "")}${row.when ? " · " + escapeHtml(row.when) : ""}</div>` +
+        `<span class="grade-badge grade-${escapeHtml(grade)}">${escapeHtml(grade)} · ${row.score}</span>`;
       host.appendChild(card);
     });
   }
@@ -153,10 +156,30 @@
     if (!screen) return;
     screen.hidden = false;
     $("photo-count").textContent = String(photos.length);
-    $("slot-front-state").textContent = photos[0] ? "Saved" : "Waiting";
-    $("slot-back-state").textContent = photos[1] ? "Saved" : photos[0] ? "Reading now" : "Add the back";
-    $("slot-front").classList.toggle("is-on", photos.length === 1);
-    $("slot-back").classList.toggle("is-on", photos.length > 1);
+    const frontState = $("slot-front-state");
+    const backState = $("slot-back-state");
+    frontState.className = photos[0] ? "ok" : "s";
+    frontState.textContent = photos[0] ? "● Saved" : "Waiting";
+    backState.className = photos[1] ? "ok" : "s";
+    backState.textContent = photos[1] ? "● Saved" : photos[0] ? "Reading now" : "Add the back";
+    $("slot-front").classList.toggle("active", Boolean(photos[0]) && photos.length < 2);
+    $("slot-back").classList.toggle("active", photos.length > 1);
+    setArt("art-front", photos[0]);
+    setArt("art-back", photos[1]);
+    const shot = $("finder-shot");
+    if (shot && photos.length) {
+      shot.innerHTML = `<img alt="" src="${fileUrl(photos[photos.length - 1])}" />`;
+    }
+  }
+
+  function fileUrl(file) {
+    return URL.createObjectURL(file);
+  }
+
+  function setArt(id, file) {
+    const node = $(id);
+    if (!node || !file) return;
+    node.innerHTML = `<img alt="" src="${fileUrl(file)}" />`;
   }
 
   let scanBusy = false;
@@ -174,9 +197,11 @@
       const response = await fetch("/api/scan", { method: "POST", body });
       const payload = await response.json();
       $("reading").hidden = true;
+      document.querySelector(".scan-home")?.classList.add("is-again");
       const host = $("live-verdict");
       if (host) {
         host.innerHTML = payload.html || "";
+        paintMiniThumbs(host);
         window.__lpiLastScan = payload.scan;
         bindVerdict(host);
       }
@@ -386,20 +411,25 @@
       button.addEventListener("click", () => {
         tab = button.getAttribute("data-add") === "online" ? "online" : button.getAttribute("data-add");
         sheet.hidden = false;
-        document.querySelectorAll(".sheet-tab").forEach((node) => {
-          node.classList.toggle("is-on", node.getAttribute("data-tab") === tab);
+        const dim = $("add-dim");
+        if (dim) dim.hidden = false;
+        document.querySelectorAll("#add-sheet .tab").forEach((node) => {
+          node.classList.toggle("on", node.getAttribute("data-tab") === tab);
         });
         fillAdd("");
       });
     });
-    document.querySelectorAll(".sheet-tab").forEach((node) => {
+    document.querySelectorAll("#add-sheet .tab").forEach((node) => {
       node.addEventListener("click", () => {
         tab = node.getAttribute("data-tab");
-        document.querySelectorAll(".sheet-tab").forEach((other) => other.classList.toggle("is-on", other === node));
+        document.querySelectorAll("#add-sheet .tab").forEach((other) => other.classList.toggle("on", other === node));
         fillAdd($("add-q").value.trim());
       });
     });
-    $("add-close")?.addEventListener("click", () => { sheet.hidden = true; });
+    $("add-dim")?.addEventListener("click", () => {
+      sheet.hidden = true;
+      $("add-dim").hidden = true;
+    });
     let timer = 0;
     let ticket = 0;
     $("add-q")?.addEventListener("input", () => {
@@ -457,8 +487,12 @@
 
   function resultCard(title, meta, badge, source, onAdd) {
     const card = document.createElement("article");
-    card.className = "lookup-card";
-    card.innerHTML = `<strong>${escapeHtml(title)}</strong><span class="meta">${escapeHtml(meta || "")}</span><span>${escapeHtml(badge || "")} ${escapeHtml(source || "")}</span>`;
+    const letter = String(badge || "U").trim().charAt(0).toUpperCase() || "U";
+    card.className = "result-row";
+    card.innerHTML =
+      `<div class="hit-top"><div><div class="hit-name">${escapeHtml(title)}</div>` +
+      `<div class="hint">${escapeHtml(meta || "")}${source ? " · " + escapeHtml(source) : ""}</div></div>` +
+      `<span class="grade-badge grade-${escapeHtml(letter)}">${escapeHtml(badge || "")}</span></div>`;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "btn btn-accent";
@@ -470,14 +504,26 @@
 
   function lookupCard(hit) {
     const card = document.createElement("article");
-    card.className = "lookup-card";
-    const grade = hit.scored ? `Provisional ${hit.grade} · ${hit.score}` : "Not scored";
+    const missing = Boolean(hit.ingredients_missing);
+    card.className = missing && !hit.scored ? "result-row ghost" : "result-row";
+    const grade = hit.scored ? `Provisional ${hit.grade} · ${hit.score}` : "";
+    const stamp = hit.source === "gemini" ? "Unverified · Gemini" : "Unverified · Open Food Facts";
+    const chips = [];
+    if (hit.palm) chips.push('<span class="chip chip-fail">Palm oil</span>');
+    if (hit.sugar_line) chips.push(`<span class="chip chip-fail">${escapeHtml(hit.sugar_line)}</span>`);
+    if (hit.kid_label) {
+      const kidClass = /avoid/i.test(hit.kid_label) ? "chip-fail" : "chip-warn";
+      chips.push(`<span class="chip ${kidClass}">${escapeHtml(hit.kid_label)}</span>`);
+    }
     card.innerHTML =
-      `<div><strong>${escapeHtml(hit.product_name)}</strong> <span class="unverified">${escapeHtml(hit.source_label || "UNVERIFIED")}</span></div>` +
-      `<span class="meta">${escapeHtml(hit.brands || "")} · ${escapeHtml(hit.barcode)}</span>` +
-      `<span class="grade-pill sm grade-${escapeHtml(hit.grade || "U")}">${escapeHtml(grade)}</span>` +
-      `<p>${escapeHtml(hit.summary || hit.nutrition_line || "")}</p>` +
-      (hit.ingredients_missing ? `<span class="unverified">INGREDIENTS MISSING</span>` : "");
+      `<div class="hit-top"><div>` +
+      `<div class="hit-name">${escapeHtml(hit.product_name)}</div>` +
+      `<div class="hint">${escapeHtml(hit.brands || "")}${hit.barcode ? " · barcode " + escapeHtml(hit.barcode) : ""}</div>` +
+      `</div><span class="unverified">${missing && !hit.scored ? "Ingredients missing" : stamp}</span></div>` +
+      (hit.scored
+        ? `<div class="chip-row"><span class="grade-badge grade-${escapeHtml(hit.grade || "U")}">${escapeHtml(grade)}</span>${chips.join("")}</div>`
+        : "") +
+      `<p class="hit-summary">${escapeHtml(hit.summary || hit.nutrition_line || "")}</p>`;
     if (hit.scored && hit.column) {
       const button = document.createElement("button");
       button.type = "button";
@@ -504,7 +550,7 @@
       body: JSON.stringify({ barcodes, columns: extra }),
     });
     root.innerHTML = await response.text();
-    const count = root.querySelectorAll(".cmp-head").length;
+    const count = Math.max(0, root.querySelectorAll(".ctable thead th").length - 1);
     const label = $("compare-count");
     if (label && count) label.textContent = `${count} of 4 products`;
   }
@@ -516,13 +562,14 @@
     $("myscan-empty").hidden = rows.length > 0;
     rows.forEach((row) => {
       const line = document.createElement("article");
-      line.className = "myscan-row";
+      const grade = row.grade || "U";
+      line.className = "list-item";
       line.innerHTML =
-        `<em class="grade-pill sm grade-${escapeHtml(row.grade || "U")}">${escapeHtml(row.grade || "U")} · ${row.score}</em>` +
-        `<div><strong>${escapeHtml(row.product_name)}</strong><div class="meta">${escapeHtml(row.brands || "")} · ${escapeHtml(row.when || "")}</div></div>`;
+        `<span class="grade-badge grade-${escapeHtml(grade)}">${escapeHtml(grade)} · ${row.score}</span>` +
+        `<div><h3>${escapeHtml(row.product_name)}</h3><div class="meta">${escapeHtml(row.brands || "")}${row.when ? " · " + escapeHtml(row.when) : ""}</div></div>`;
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "btn btn-accent";
+      button.className = "plus";
       button.textContent = "+ Compare";
       button.addEventListener("click", () => {
         pushExtra(row.column);
@@ -547,12 +594,22 @@
 
   function openMore() {
     $("more-sheet").hidden = false;
+    if ($("more-dim")) $("more-dim").hidden = false;
+  }
+  function closeMore() {
+    $("more-sheet").hidden = true;
+    if ($("more-dim")) $("more-dim").hidden = true;
   }
   $("more-open")?.addEventListener("click", openMore);
   $("more-open-desk")?.addEventListener("click", openMore);
-  $("more-sheet")?.addEventListener("click", (event) => {
-    if (event.target === $("more-sheet")) $("more-sheet").hidden = true;
-  });
+  $("more-dim")?.addEventListener("click", closeMore);
+
+  function paintMiniThumbs(root) {
+    const front = root.querySelector("#mini-front");
+    const back = root.querySelector("#mini-back");
+    if (photos[0] && front) front.insertAdjacentHTML("afterbegin", `<img alt="Front" src="${fileUrl(photos[0])}" />`);
+    if (photos[1] && back) back.insertAdjacentHTML("afterbegin", `<img alt="Back" src="${fileUrl(photos[1])}" />`);
+  }
   $("theme-toggle")?.addEventListener("click", () => document.documentElement.classList.toggle("dark"));
 
   document.querySelectorAll("[data-lang]").forEach((button) => {

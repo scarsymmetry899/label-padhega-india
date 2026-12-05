@@ -1,41 +1,83 @@
 {% extends "base.html.j2" %}
 {% block title %}Scan a label · Label Padhega India{% endblock %}
 {% block content %}
+<div id="live-verdict">
 {% if result %}
   {% include "partials/verdict.html.j2" %}
 {% endif %}
+</div>
 
 <section class="scan-home {% if result %}is-again{% endif %}">
-  <form class="home-search" action="/discover" method="get" role="search">
-    <label class="sr-only" for="home-q">Search name or barcode</label>
-    <span aria-hidden="true" class="search-glyph">⌕</span>
-    <input id="home-q" class="search-input suggest-input" type="search" name="q" placeholder="Search name or barcode" autocomplete="off" enterkeyhint="search" data-suggest="home-suggest" />
+  <div class="search-slot">
+    <form class="search" action="/discover" method="get" role="search">
+      <svg class="ico" viewBox="0 0 22 22" fill="none" stroke="#14213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M14.2 14.2L19 19"/></svg>
+      <label class="sr-only" for="home-q">Search name or barcode</label>
+      <input id="home-q" class="suggest-input" type="search" name="q" placeholder="Search name or barcode" autocomplete="off" enterkeyhint="search" data-suggest="home-suggest" />
+    </form>
     <ul class="suggest-menu" id="home-suggest" hidden></ul>
-  </form>
-
-  <div class="capture-actions">
-    <button type="button" class="cam-button" id="open-camera">
-      <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="none" stroke="#14213D" stroke-width="1.8" stroke-linecap="round" d="M4 8h2.2L8 5.5h8L17.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.3" fill="none" stroke="#14213D" stroke-width="1.8"/></svg>
-      <span data-i18n="scanlabel">Scan label</span>
-      <small data-i18n="openscamera">opens the camera</small>
-    </button>
-    <div class="side-actions">
-      <button type="button" class="btn btn-ghost side-btn" id="upload-photo"><span aria-hidden="true">↑</span> <span data-i18n="upload">Upload photo</span></button>
-      <button type="button" class="btn btn-ghost side-btn" id="scan-barcode"><span aria-hidden="true">|||</span> <span data-i18n="barcode">Scan barcode</span></button>
-    </div>
   </div>
-  <p class="tip" data-i18n="tip">Tip: add the front and the back of the pack.</p>
+
+  <div class="cam-wrap">
+    <button type="button" class="cam-btn" id="open-camera">
+      <svg width="54" height="54" viewBox="0 0 54 54" fill="none" aria-hidden="true"><rect x="6" y="16" width="42" height="30" rx="6" stroke="#14213D" stroke-width="3"/><path d="M16 16l3.2-6h15.6L38 16" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="31" r="9" stroke="#14213D" stroke-width="3"/><circle cx="27" cy="31" r="4" fill="#14213D"/></svg>
+      <div class="label" data-i18n="scanlabel">Scan label</div>
+      <div class="sub" data-i18n="openscamera">opens the camera</div>
+    </button>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn" id="upload-photo"><svg class="ico" viewBox="0 0 22 22" fill="none" stroke="#14213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 16V6"/><path d="M7 10l4-4 4 4"/><path d="M4 18h14"/></svg> <span data-i18n="upload">Upload photo</span></button>
+    <button type="button" class="btn" id="scan-barcode"><svg class="ico" viewBox="0 0 22 22" fill="none" stroke="#14213D" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5v12M6 5v12M8 5v12M11 5v12M12.5 5v12M16 5v12M19 5v12"/></svg> <span data-i18n="barcode">Scan barcode</span></button>
+  </div>
+  <p class="hint" style="text-align:center;margin-top:10px;" data-i18n="tip">Tip: add the front and the back of the pack.</p>
 
   <input id="cam-file" type="file" accept="image/*" capture="environment" hidden />
   <input id="upload-file" type="file" accept="image/*" multiple hidden />
 
-  <section class="recent-block">
-    <h2 data-i18n="recent">My recent scans</h2>
-    <div class="recent-row" id="recent-row">
-      <p class="fine-print" id="recent-empty" data-i18n="recentempty">Scans you save stay on this phone.</p>
-    </div>
-  </section>
+  <div class="section-label" data-i18n="recent">My recent scans</div>
+  <div class="scan-strip" id="recent-row">
+    <p class="hint" id="recent-empty" data-i18n="recentempty">Scans you save stay on this phone.</p>
+  </div>
 
+</section>
+
+<div class="finder" id="reading" hidden>
+  <div class="finder-stage" id="reading-preview">
+    <div class="finder-frame">
+      <div id="finder-shot">
+        <svg width="250" height="340" viewBox="0 0 120 160" aria-hidden="true">
+          <rect width="120" height="160" rx="8" fill="#FFFDF6" stroke="#14213D" stroke-width="3"/>
+          <text x="60" y="16" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="700" fill="#14213D">NUTRITION</text>
+          <line x1="10" y1="22" x2="110" y2="22" stroke="#14213D" stroke-width="1.5"/>
+          <text x="12" y="40" font-family="Inter, sans-serif" font-size="6.5" fill="#5B6573">Reading this pack</text>
+          <line x1="10" y1="56" x2="110" y2="56" stroke="#C9CED6"/>
+          <text x="12" y="72" font-family="Inter, sans-serif" font-size="7" font-weight="700" fill="#14213D">INGREDIENTS</text>
+          <text x="12" y="90" font-family="Inter, sans-serif" font-size="6.2" fill="#14213D">The photo you took</text>
+          <text x="12" y="102" font-family="Inter, sans-serif" font-size="6.2" fill="#14213D">appears here</text>
+        </svg>
+      </div>
+      <div class="finder-overlay">
+        <div class="spinner" aria-hidden="true"></div>
+        <div class="finder-status" data-i18n="reading">Reading the label...</div>
+        <div class="finder-sub" data-i18n="frontback">Front and back · no extra tap needed</div>
+      </div>
+    </div>
+  </div>
+  <div class="thumbs-bar">
+    <div class="lab">This scan · <span id="photo-count">0</span> photos</div>
+    <div class="thumbs">
+      <div class="thumb" id="slot-front">
+        <div class="thumb-art" id="art-front"><svg viewBox="0 0 44 52" aria-hidden="true"><rect width="44" height="52" rx="3" fill="#F4E4A8" stroke="#14213D"/><rect width="44" height="10" fill="#D7263D"/><circle cx="22" cy="24" r="7" fill="#E85D4C"/></svg></div>
+        <div class="meta"><div class="t">Front of pack</div><div class="s" id="slot-front-state">Waiting</div></div>
+      </div>
+      <div class="thumb" id="slot-back">
+        <div class="thumb-art" id="art-back"><svg viewBox="0 0 44 52" aria-hidden="true"><rect width="44" height="52" rx="3" fill="#FFFDF6" stroke="#14213D"/><text x="4" y="12" font-size="5" fill="#14213D">NUTRITION</text><text x="4" y="24" font-size="4" fill="#14213D">INGREDIENTS</text></svg></div>
+        <div class="meta"><div class="t">Nutrition / back</div><div class="s" id="slot-back-state">Add the back</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block more_extra %}
   <details class="paste-box">
     <summary data-i18n="typeinstead">Type ingredients instead</summary>
     <form method="post" action="/scan" enctype="multipart/form-data" class="paste-form" id="paste-form">
@@ -63,21 +105,4 @@
       <button type="submit" class="btn btn-accent">Score this label</button>
     </form>
   </details>
-</section>
-
-<div class="reading-screen" id="reading" hidden>
-  <div class="reading-card" id="reading-preview">
-    <p class="reading-kicker">NUTRITION</p>
-    <p class="reading-status" data-i18n="reading">Reading the label...</p>
-    <p class="reading-sub" data-i18n="frontback">Front and back · no extra tap needed</p>
-  </div>
-  <div class="photo-tray">
-    <p>This scan · <span id="photo-count">0</span> photos</p>
-    <div class="photo-slots">
-      <div class="photo-slot" id="slot-front"><span>Front of pack</span><small id="slot-front-state">Waiting</small></div>
-      <div class="photo-slot" id="slot-back"><span>Nutrition / back</span><small id="slot-back-state">Add the back</small></div>
-    </div>
-  </div>
-</div>
-<div id="live-verdict"></div>
 {% endblock %}

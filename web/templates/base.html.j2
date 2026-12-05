@@ -14,42 +14,44 @@
     {% endfor %}
   </style>
   <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/proto.css" />
 </head>
 <body data-tab="{{ active_tab|default('') }}">
-  <header class="topbar">
+  <div class="app">
+  <header class="topbar phone-top">
     <a class="brand-lockup" href="/">
-      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-        <rect x="2" y="2" width="32" height="32" rx="8" fill="#F2B705" stroke="#14213D" stroke-width="2.2"/>
-        <circle cx="12" cy="12" r="3.4" fill="#1E8E3E"/>
-        <polygon points="25,7.5 29,14.5 21,14.5" fill="#D7263D"/>
-        <text x="18" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#14213D">LPI</text>
-      </svg>
+      <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="6" fill="#F2B705" stroke="#14213D" stroke-width="2.5"/><circle cx="11" cy="11" r="3.5" fill="#1E8E3E"/><polygon points="25,7.5 28.5,14.5 21.5,14.5" fill="#D7263D"/><text x="18" y="28" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="800" fill="#14213D">LPI</text></svg>
       <div>
         <div class="brand-title">Label Padhega India · <span lang="hi">पढ़ेगा</span></div>
         <div class="brand-sub" data-i18n="prototype">Prototype · not the live site</div>
       </div>
     </a>
-    <div class="top-actions">
-      <span class="proto-badge">PROTOTYPE</span>
-      <nav class="desk-nav" aria-label="Primary">
-        <a class="nav-tab {{ 'active' if active_tab == 'discover' else '' }}" href="/discover" data-i18n="discover">Discover</a>
-        <a class="nav-tab {{ 'active' if active_tab == 'scan' else '' }}" href="/" data-i18n="scan">Scan</a>
-        <a class="nav-tab {{ 'active' if active_tab == 'compare' else '' }}" href="/compare" data-i18n="compare">Compare</a>
-        <a class="nav-tab {{ 'active' if active_tab == 'myscans' else '' }}" href="/my-scans" data-i18n="myscans">My scans</a>
-        <button type="button" class="nav-tab more-desk" id="more-open-desk" data-i18n="more">More</button>
-      </nav>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" data-lang="en" class="is-on">EN</button>
-        <button type="button" data-lang="hi">हि</button>
-      </div>
+    <div style="display:flex;align-items:center;">
+      <span class="proto">Prototype</span>
+      <div class="lang-toggle" role="group" aria-label="Language"><span class="on" data-lang="en">EN</span><span class="off" data-lang="hi">हि</span></div>
     </div>
   </header>
+  <header class="desk-top">
+    <a class="brand-lockup" href="/">
+      <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="6" fill="#F2B705" stroke="#14213D" stroke-width="2.5"/><circle cx="11" cy="11" r="3.5" fill="#1E8E3E"/><polygon points="25,7.5 28.5,14.5 21.5,14.5" fill="#D7263D"/><text x="18" y="28" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="800" fill="#14213D">LPI</text></svg>
+      <div>
+        <div class="brand-title">Label Padhega India · <span lang="hi">पढ़ेगा</span></div>
+        <div class="brand-sub" data-i18n="prototype">Prototype · not the live site</div>
+      </div>
+    </a>
+    <nav class="desk-nav" aria-label="Primary">
+      <span class="proto">Prototype</span>
+      <a class="desk-tab {{ 'on' if active_tab == 'discover' else '' }}" href="/discover" data-i18n="discover">Discover</a>
+      <a class="desk-tab {{ 'on' if active_tab == 'scan' else '' }}" href="/" data-i18n="scan">Scan</a>
+      <a class="desk-tab {{ 'on' if active_tab == 'compare' else '' }}" href="/compare" data-i18n="compare">Compare</a>
+      <a class="desk-tab {{ 'on' if active_tab == 'myscans' else '' }}" href="/my-scans" data-i18n="myscans">My scans</a>
+      <button type="button" class="desk-tab" id="more-open-desk" data-i18n="more">More</button>
+    </nav>
+  </header>
 
-  <main class="shell">
+  <main class="main">
     {% if storage_status and storage_status.warning %}
-    <div class="flag-box-red" style="margin-bottom:14px;">
-      <strong>▲ {{ storage_status.warning }}</strong>
-    </div>
+    <div class="flag-box-red" style="margin-bottom:14px;"><strong>▲ {{ storage_status.warning }}</strong></div>
     {% endif %}
     {% block content %}{% endblock %}
   </main>
@@ -61,41 +63,34 @@
   </footer>
 
   <nav class="bottom-nav" aria-label="Primary">
-    <a class="bnav bnav-scan {{ 'is-on' if active_tab == 'scan' else '' }}" href="/">
-      <span class="bnav-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 9h2l1.5-2h9L18 9h2a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-      </span>
+    <a class="nav-item scan-fab {{ 'active' if active_tab == 'scan' else '' }}" href="/">
+      <span class="fab" aria-hidden="true"><svg class="ico" viewBox="0 0 22 22" fill="none" stroke="#14213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5h3l1.6-2.2h6.8L16 8.5h3v10.2H3z"/><circle cx="11" cy="13.2" r="3.4"/></svg></span>
       <span data-i18n="scan">Scan</span>
     </a>
-    <a class="bnav {{ 'is-on' if active_tab == 'compare' else '' }}" href="/compare">
-      <span class="bnav-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M6 4v16M12 4v16M18 4v16"/></svg>
-      </span>
+    <a class="nav-item {{ 'active' if active_tab == 'compare' else '' }}" href="/compare">
+      <svg class="ico" viewBox="0 0 22 22" fill="none" stroke="#14213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="14" rx="1"/><rect x="12" y="4" width="7" height="14" rx="1"/></svg>
       <span data-i18n="compare">Compare</span>
     </a>
-    <a class="bnav {{ 'is-on' if active_tab == 'myscans' else '' }}" href="/my-scans">
-      <span class="bnav-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M6 6h12M6 12h12M6 18h8"/></svg>
-      </span>
+    <a class="nav-item {{ 'active' if active_tab == 'myscans' else '' }}" href="/my-scans">
+      <svg class="ico" viewBox="0 0 22 22" fill="none" stroke="#14213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="16" height="13" rx="2"/><path d="M7 5V4h8v1M7 10h8M7 13h5"/></svg>
       <span data-i18n="myscans">My scans</span>
     </a>
-    <button type="button" class="bnav" id="more-open">
-      <span class="bnav-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="6" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18" cy="12" r="1.4" fill="currentColor"/></svg>
-      </span>
+    <button type="button" class="nav-item" id="more-open">
+      <svg class="ico" viewBox="0 0 22 22" fill="none" stroke="#14213D" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="11" r="1.6"/><circle cx="11" cy="11" r="1.6"/><circle cx="17" cy="11" r="1.6"/></svg>
       <span data-i18n="more">More</span>
     </button>
   </nav>
+  </div>
 
-  <div class="sheet-backdrop" id="more-sheet" hidden>
-    <div class="sheet" role="dialog" aria-labelledby="more-title">
-      <div class="sheet-handle"></div>
-      <h2 id="more-title" data-i18n="more">More</h2>
-      <a class="sheet-link" href="/discover" data-i18n="discover">Discover</a>
-      <a class="sheet-link" href="/additives" data-i18n="ingredients">Ingredients</a>
-      <a class="sheet-link" href="/contribute" data-i18n="contribute">Contribute &amp; sources</a>
-      <button type="button" class="sheet-link" id="theme-toggle">Blackboard</button>
-    </div>
+  <div class="dim" id="more-dim" hidden></div>
+  <div class="sheet" id="more-sheet" hidden role="dialog" aria-labelledby="more-title">
+    <div class="handle"></div>
+    <h2 id="more-title" data-i18n="more">More</h2>
+    <a class="btn" href="/discover" data-i18n="discover">Discover</a>
+    <a class="btn" href="/additives" data-i18n="ingredients">Ingredients</a>
+    <a class="btn" href="/contribute" data-i18n="contribute">Contribute &amp; sources</a>
+    <button type="button" class="btn" id="theme-toggle">Blackboard</button>
+    {% block more_extra %}{% endblock %}
   </div>
 
   <dialog id="edu-pop">
