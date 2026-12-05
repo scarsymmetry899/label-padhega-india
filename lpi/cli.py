@@ -361,5 +361,62 @@ def scan_label(
     )
 
 
+@app.command("import-catalog")
+def import_catalog(
+    csv_path: Path = typer.Argument(..., help="Catalogue CSV, including the staging file."),
+    target: str = typer.Option("sqlite", "--target", help="sqlite or mongo."),
+    batch: int = typer.Option(500, "--batch", help="Upsert batch size."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Parse and count without writing."),
+    db: Path = typer.Option(Path("data/catalog/products.db"), "--db", help="SQLite catalog path."),
+    backup_dir: Path = typer.Option(
+        Path("data/catalog/backups"), "--backup-dir", help="Where to write the pre-import JSONL."
+    ),
+) -> None:
+    """Upsert a catalogue CSV by barcode. Empty incoming fields keep the stored value.
+
+    Mongo is used only when ``--target mongo`` and ``MONGODB_URI`` is set. A failed
+    Atlas connection stops the command. It does not fall back to SQLite.
+    """
+    import os
+
+    from dotenv import load_dotenv
+
+    from lpi.catalog.bulk_import import run_import
+    from lpi.catalog.mongo_store import MongoCatalogStore
+    from lpi.catalog.store import CatalogStore
+
+    load_dotenv(override=False)
+    text = csv_path.read_text(encoding="utf-8")
+    chosen = target.strip().lower()
+    if chosen == "sqlite":
+        store: CatalogStore | MongoCatalogStore = CatalogStore(db_path=db)
+    elif chosen == "mongo":
+        uri = os.getenv("MONGODB_URI", "").strip()
+        if not uri.startswith(("mongodb://", "mongodb+srv://")):
+            typer.echo("MONGODB_URI is not set. Refusing to import.")
+            raise typer.Exit(code=1)
+        db_name = os.getenv("MONGODB_DB_NAME", "label_padhega_india").strip()
+        db_name = db_name or "label_padhega_india"
+        col_name = os.getenv("MONGODB_COLLECTION", "catalog_products").strip() or "catalog_products"
+        try:
+            store = MongoCatalogStore(uri=uri, db_name=db_name, collection_name=col_name)
+            store.count()
+        except Exception as exc:
+            typer.echo(f"MongoDB is unreachable ({type(exc).__name__}). Nothing was written.")
+            raise typer.Exit(code=1) from exc
+    else:
+        typer.echo("target must be sqlite or mongo")
+        raise typer.Exit(code=1)
+    summary = run_import(
+        text,
+        store,
+        batch=max(1, batch),
+        dry_run=dry_run,
+        backup_dir=None if dry_run else backup_dir,
+        target=chosen,
+    )
+    typer.echo(summary.render())
+
+
 if __name__ == "__main__":
     app()

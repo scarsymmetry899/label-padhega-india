@@ -2,22 +2,21 @@
 
 from __future__ import annotations
 
-import csv
-import hashlib
-import io
 import json
 import sqlite3
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from lpi.health.scorer import effective_sugar_per_100g, overlay_missing_sugar, score_product
-from lpi.ingest.normalise import extract_ins_codes
-from lpi.schemas.common import NutrientValue, NutritionUnit, Provenance, VerifierType
+from lpi.health.scorer import (
+    effective_sugar_per_100g,
+    infer_consumer_category,
+    overlay_missing_sugar,
+    score_product,
+)
 from lpi.schemas.health import ProductHealthReport
 from lpi.schemas.real import RealProductRecord
 
@@ -80,7 +79,7 @@ def build_catalog_doc(record: RealProductRecord, source_kind: str) -> dict[str, 
         "ins_codes_text": " ".join(record.ins_codes),
         "ingredients_text": record.ingredients_text or "",
         "is_organic": bool(report.is_organic_or_clean),
-        "source_kind": source_kind,
+        "source_kind": resolve_source_kind(record, source_kind),
         "updated_at": datetime.now(tz=IST).isoformat(),
         "record_json": record.model_dump_json(),
         "report_json": report.model_dump_json(),
@@ -88,16 +87,23 @@ def build_catalog_doc(record: RealProductRecord, source_kind: str) -> dict[str, 
 
 
 def resolve_source_kind(record: RealProductRecord, stored: str | None = None) -> str:
-    """Choose the Discover stamp from the record, not a missing or defaulted column.
+    """Choose the catalogue stamp from provenance, then the stored column.
 
-    Atlas documents synced in bulk were stored as ``openfoodfacts`` even when the
-    embedded provenance is ICMR-NIN IFCT. SQLite kept the original column. Reading
-    the record makes both backends show the same stamp without rewriting data.
+    ``brand_site`` and ``openfoodfacts`` stay distinct so Discover can badge them.
+    A combined ``openfoodfacts+brand_site:...`` source keeps both names.
     """
     prov = record.provenance.source.strip().lower()
     barcode = record.barcode.strip().upper()
     if barcode.startswith("IFCT-") or "ifct" in prov or "icmr" in prov:
         return "icmr_nin_ifct"
+    has_brand = "brand_site" in prov
+    has_off = "openfoodfacts" in prov
+    if has_brand and has_off:
+        return "openfoodfacts+brand_site"
+    if has_brand:
+        return "brand_site"
+    if has_off:
+        return "openfoodfacts"
     if "community" in prov:
         return "community_scan"
     if prov.startswith("csv"):
@@ -108,15 +114,63 @@ def resolve_source_kind(record: RealProductRecord, stored: str | None = None) ->
     return "openfoodfacts"
 
 
+def source_badge_label(source_kind: str, provenance_source: str = "") -> str:
+    """Short badge for a product card or page. Reads the record's own source."""
+    kind = resolve_source_kind_text(source_kind, provenance_source)
+    if kind == "icmr_nin_ifct":
+        return "ICMR-NIN IFCT"
+    if kind == "openfoodfacts+brand_site":
+        return "Open Food Facts + brand site"
+    if kind == "brand_site":
+        return "Brand site"
+    if kind == "openfoodfacts":
+        return "Open Food Facts"
+    if kind == "community_scan":
+        return "Community scan"
+    if kind == "csv_import":
+        return "Community contribution"
+    return "Catalogue"
+
+
+def resolve_source_kind_text(source_kind: str, provenance_source: str) -> str:
+    """Badge key from a stored kind plus the provenance source string."""
+    prov = (provenance_source or "").strip().lower()
+    kind = (source_kind or "").strip().lower()
+    if "ifct" in prov or "icmr" in prov or kind == "icmr_nin_ifct":
+        return "icmr_nin_ifct"
+    has_brand = "brand_site" in prov or kind == "brand_site"
+    has_off = "openfoodfacts" in prov or kind in ("openfoodfacts", "openfoodfacts+brand_site")
+    if "brand_site" in kind and "openfoodfacts" in kind:
+        has_brand = True
+        has_off = True
+    if has_brand and has_off:
+        return "openfoodfacts+brand_site"
+    if has_brand:
+        return "brand_site"
+    if has_off:
+        return "openfoodfacts"
+    if "community" in prov or kind == "community_scan":
+        return "community_scan"
+    if kind == "csv_import" or prov.startswith("csv"):
+        return "csv_import"
+    return kind or "catalogue"
+
+
 def hydrate_catalog_item(
     record_json: str, report_json: str, stored_source: str | None
 ) -> CatalogItem:
     """Build a catalog item, correcting source stamps and legacy sugar fields."""
     record = RealProductRecord.model_validate_json(record_json)
     report = ProductHealthReport.model_validate_json(report_json)
+    report = overlay_missing_sugar(record, report)
+    fresh_category, fresh_beverage = infer_consumer_category(record)
+    if report.consumer_category != fresh_category or report.is_beverage != fresh_beverage:
+        # Stored scores used the old substring matcher ("cola" inside "chocolate").
+        # Recompute in memory so cards are right without writing the catalogue.
+        report = score_product(record)
     return CatalogItem(
         record=record,
-        report=overlay_missing_sugar(record, report),
+        report=report,
         source_kind=resolve_source_kind(record, stored_source),
     )
 
@@ -209,70 +263,7 @@ def load_seed_pairs(
 
 
 def parse_csv_records(csv_text: str, source_label: str = "csv_import") -> list[RealProductRecord]:
-    """Parse uploaded CSV text into validated RealProductRecord objects."""
-    reader = csv.DictReader(io.StringIO(csv_text))
-    records: list[RealProductRecord] = []
-    now = datetime.now(tz=IST)
-    field_map = [
-        ("energy_kcal", "energy_kcal", NutritionUnit.KCAL),
-        ("protein_g", "protein", NutritionUnit.G),
-        ("carbs_g", "carbs", NutritionUnit.G),
-        ("total_sugars_g", "total_sugars", NutritionUnit.G),
-        ("added_sugars_g", "added_sugars", NutritionUnit.G),
-        ("sat_fat_g", "sat_fat", NutritionUnit.G),
-        ("trans_fat_g", "trans_fat", NutritionUnit.G),
-        ("fiber_g", "fiber", NutritionUnit.G),
-        ("sodium_mg", "sodium", NutritionUnit.MG),
-    ]
-    for idx, row in enumerate(reader):
-        name = str(row.get("product_name") or "").strip()
-        if not name:
-            continue
-        barcode = str(row.get("barcode") or "").strip() or (
-            "CSV-" + hashlib.sha1(f"{name}-{idx}".encode()).hexdigest()[:10].upper()
-        )
-        brands_raw = str(row.get("brands") or "").strip()
-        brands = [b.strip() for b in brands_raw.split(",") if b.strip()]
-        ing = str(row.get("ingredients_text") or "").strip() or None
-        serving_g_str = str(row.get("serving_size_g") or "").strip()
-        serving_g = Decimal(serving_g_str) if serving_g_str else None
+    """Parse uploaded CSV text. Bad rows are skipped; see ``parse_csv_import`` for errors."""
+    from lpi.catalog.csv_import import parse_csv_import
 
-        per_100: dict[str, NutrientValue] = {}
-        for col, key, unit in field_map:
-            raw_v = str(row.get(col) or "").strip()
-            if not raw_v:
-                continue
-            try:
-                val = Decimal(raw_v)
-                if val >= Decimal("0"):
-                    per_100[key] = NutrientValue(value=val, unit=unit)
-            except Exception:
-                continue
-
-        ins_raw = str(row.get("ins_codes") or "").strip()
-        ins_codes = extract_ins_codes([c.strip() for c in ins_raw.split(",") if c.strip()], ing)
-        records.append(
-            RealProductRecord(
-                barcode=barcode,
-                product_name=name,
-                brands=brands,
-                categories=[str(row.get("category") or "").strip()] if row.get("category") else [],
-                countries_tags=["en:india"],
-                serving_size_text=f"{serving_g} g" if serving_g else None,
-                serving_size_g=serving_g,
-                ingredients_text=ing,
-                ins_codes=ins_codes,
-                nutriments_per_100=per_100,
-                provenance=Provenance(
-                    source=source_label,
-                    source_url=f"https://world.openfoodfacts.org/product/{barcode}",
-                    licence="User-verified / CSV import",
-                    retrieved_at=now,
-                    sha256=hashlib.sha256(json.dumps(row, sort_keys=True).encode()).hexdigest(),
-                    fields_verified=list(per_100.keys()),
-                    confidence=0.9,
-                    verifier=VerifierType.HUMAN,
-                ),
-            )
-        )
-    return records
+    return parse_csv_import(csv_text, source_label=source_label).records
