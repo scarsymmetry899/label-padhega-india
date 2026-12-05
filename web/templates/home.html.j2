@@ -1,0 +1,83 @@
+{% extends "base.html.j2" %}
+{% block title %}Scan a label · Label Padhega India{% endblock %}
+{% block content %}
+{% if result %}
+  {% include "partials/verdict.html.j2" %}
+{% endif %}
+
+<section class="scan-home {% if result %}is-again{% endif %}">
+  <form class="home-search" action="/discover" method="get" role="search">
+    <label class="sr-only" for="home-q">Search name or barcode</label>
+    <span aria-hidden="true" class="search-glyph">⌕</span>
+    <input id="home-q" class="search-input suggest-input" type="search" name="q" placeholder="Search name or barcode" autocomplete="off" enterkeyhint="search" data-suggest="home-suggest" />
+    <ul class="suggest-menu" id="home-suggest" hidden></ul>
+  </form>
+
+  <div class="capture-actions">
+    <button type="button" class="cam-button" id="open-camera">
+      <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="none" stroke="#14213D" stroke-width="1.8" stroke-linecap="round" d="M4 8h2.2L8 5.5h8L17.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.3" fill="none" stroke="#14213D" stroke-width="1.8"/></svg>
+      <span data-i18n="scanlabel">Scan label</span>
+      <small data-i18n="openscamera">opens the camera</small>
+    </button>
+    <div class="side-actions">
+      <button type="button" class="btn btn-ghost side-btn" id="upload-photo"><span aria-hidden="true">↑</span> <span data-i18n="upload">Upload photo</span></button>
+      <button type="button" class="btn btn-ghost side-btn" id="scan-barcode"><span aria-hidden="true">|||</span> <span data-i18n="barcode">Scan barcode</span></button>
+    </div>
+  </div>
+  <p class="tip" data-i18n="tip">Tip: add the front and the back of the pack.</p>
+
+  <input id="cam-file" type="file" accept="image/*" capture="environment" hidden />
+  <input id="upload-file" type="file" accept="image/*" multiple hidden />
+
+  <section class="recent-block">
+    <h2 data-i18n="recent">My recent scans</h2>
+    <div class="recent-row" id="recent-row">
+      <p class="fine-print" id="recent-empty" data-i18n="recentempty">Scans you save stay on this phone.</p>
+    </div>
+  </section>
+
+  <details class="paste-box">
+    <summary data-i18n="typeinstead">Type ingredients instead</summary>
+    <form method="post" action="/scan" enctype="multipart/form-data" class="paste-form" id="paste-form">
+      <div class="split-2">
+        <div class="field-group"><label for="sc-name">Product name</label><input id="sc-name" name="product_name" value="{{ form.product_name }}" /></div>
+        <div class="field-group"><label for="sc-brand">Brand</label><input id="sc-brand" name="brands_text" value="{{ form.brands_text }}" /></div>
+      </div>
+      <div class="field-group">
+        <label for="sc-ing">Ingredients</label>
+        <textarea id="sc-ing" name="ingredients_text" class="label-textarea">{{ form.ingredients_text }}</textarea>
+      </div>
+      <div class="nutri-grid">
+        <div class="field-group"><label for="sc-srv">Serving (g)</label><input id="sc-srv" name="serving_size_g" value="{{ form.serving_size_g }}" /></div>
+        <div class="field-group"><label for="sc-kcal">Energy kcal</label><input id="sc-kcal" name="energy_kcal" value="{{ form.energy_kcal }}" /></div>
+        <div class="field-group"><label for="sc-sug">Sugars g</label><input id="sc-sug" name="total_sugars_g" value="{{ form.total_sugars_g }}" /></div>
+        <div class="field-group"><label for="sc-na">Sodium mg</label><input id="sc-na" name="sodium_mg" value="{{ form.sodium_mg }}" /></div>
+        <div class="field-group"><label for="sc-sf">Sat. fat g</label><input id="sc-sf" name="sat_fat_g" value="{{ form.sat_fat_g }}" /></div>
+        <div class="field-group"><label for="sc-pr">Protein g</label><input id="sc-pr" name="protein_g" value="{{ form.protein_g }}" /></div>
+        <div class="field-group"><label for="sc-fb">Fibre g</label><input id="sc-fb" name="fiber_g" value="{{ form.fiber_g }}" /></div>
+      </div>
+      <label class="check-line">
+        <input type="checkbox" name="save_to_db" value="1" />
+        Also add this product to the shared catalogue. Everyone using the catalogue can see it. My scans on this phone are saved separately.
+      </label>
+      <button type="submit" class="btn btn-accent">Score this label</button>
+    </form>
+  </details>
+</section>
+
+<div class="reading-screen" id="reading" hidden>
+  <div class="reading-card" id="reading-preview">
+    <p class="reading-kicker">NUTRITION</p>
+    <p class="reading-status" data-i18n="reading">Reading the label...</p>
+    <p class="reading-sub" data-i18n="frontback">Front and back · no extra tap needed</p>
+  </div>
+  <div class="photo-tray">
+    <p>This scan · <span id="photo-count">0</span> photos</p>
+    <div class="photo-slots">
+      <div class="photo-slot" id="slot-front"><span>Front of pack</span><small id="slot-front-state">Waiting</small></div>
+      <div class="photo-slot" id="slot-back"><span>Nutrition / back</span><small id="slot-back-state">Add the back</small></div>
+    </div>
+  </div>
+</div>
+<div id="live-verdict"></div>
+{% endblock %}

@@ -93,19 +93,12 @@ def extract_ins_codes(additives_tags: list[str] | None, ingredients_text: str | 
             seen.add(code)
             found.append(code)
 
-    if ingredients_text:
-        for match in re.finditer(
-            r"\b(?:INS|E)[\s\-]?(\d{3,4})(?:\s*(\([ivx]+\))|([a-z]{1,2})\b)?",
-            ingredients_text,
-            re.I,
-        ):
-            num = match.group(1)
-            suffix_raw = (match.group(2) or match.group(3) or "").lower()
-            suffix_str = ROMAN_SUFFIXES.get(suffix_raw, suffix_raw)
-            code = f"INS {num}{suffix_str}"
-            if code not in seen:
-                seen.add(code)
-                found.append(code)
+    from lpi.health.ins_parse import codes_in_text
+
+    for code in codes_in_text(ingredients_text):
+        if code not in seen:
+            seen.add(code)
+            found.append(code)
 
     return found
 

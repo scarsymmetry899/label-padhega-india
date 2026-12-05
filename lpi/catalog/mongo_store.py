@@ -28,6 +28,22 @@ from lpi.schemas.health import AlternativeSuggestion, ProductHealthReport
 from lpi.schemas.real import RealProductRecord
 
 
+def _mongo_suggest(doc: dict[str, Any]) -> dict[str, Any]:
+    brands = str(doc.get("brands_text") or "")
+    sugar = doc.get("sugar_100g")
+    sugar_tsp = None if sugar is None else round(float(sugar) / 4.0, 1)
+    return {
+        "barcode": str(doc.get("barcode") or ""),
+        "product_name": str(doc.get("product_name") or ""),
+        "brands": brands.split(",")[0].strip(),
+        "score": int(doc.get("score") or 0),
+        "grade": str(doc.get("grade") or ""),
+        "kid_verdict": str(doc.get("kid_verdict") or ""),
+        "category": str(doc.get("consumer_category") or ""),
+        "sugar_tsp": sugar_tsp,
+    }
+
+
 def _picker_row(doc: dict[str, Any]) -> dict[str, Any]:
     brands = str(doc.get("brands_text") or "")
     return {
@@ -391,6 +407,45 @@ class MongoCatalogStore:
     def catalog_stats(self) -> dict[str, Any]:
         stats: dict[str, Any] = self._overview()["stats"]
         return stats
+
+    def suggest_products(self, query: str, limit: int = 8) -> list[dict[str, Any]]:
+        """Fast type-ahead rows. Read-only. Matches name, brand, or barcode."""
+        cleaned = " ".join(query.lower().split()).replace("%", "").replace("_", "")
+        if len(cleaned) < 1:
+            return []
+        capped = max(1, min(int(limit), 12))
+
+        def build() -> list[dict[str, Any]]:
+            pat = re.escape(cleaned)
+            filt = {
+                "$or": [
+                    {"product_name": {"$regex": pat, "$options": "i"}},
+                    {"brands_text": {"$regex": pat, "$options": "i"}},
+                    {"barcode": {"$regex": pat, "$options": "i"}},
+                ]
+            }
+            proj = {
+                "barcode": 1,
+                "product_name": 1,
+                "brands_text": 1,
+                "score": 1,
+                "grade": 1,
+                "kid_verdict": 1,
+                "consumer_category": 1,
+                "sugar_100g": 1,
+            }
+            docs = list(self._col.find(filt, proj).limit(capped * 4))
+            docs.sort(
+                key=lambda doc: (
+                    0 if cleaned in str(doc.get("product_name") or "").lower() else 1,
+                    -int(doc.get("score") or 0),
+                    str(doc.get("product_name") or ""),
+                )
+            )
+            return [_mongo_suggest(doc) for doc in docs[:capped]]
+
+        found: list[dict[str, Any]] = self._memo.get(f"suggest:{cleaned}:{capped}", 30.0, build)
+        return found
 
     def list_picker_options(self) -> list[dict[str, Any]]:
         """Lightweight rows for the compare picker (every product, no full hydrate)."""

@@ -688,6 +688,11 @@ def decode_additive(code: str) -> DecodedAdditive:
     fallback = _BASE_LOOKUP.get(base)
     if fallback is not None:
         return fallback.model_copy(update={"code": canon})
+    from lpi.health.ins_index import decoded_from_index
+
+    indexed = decoded_from_index(canon)
+    if indexed is not None:
+        return indexed
     return DecodedAdditive(
         code=canon,
         name=f"Food Additive ({canon})",
