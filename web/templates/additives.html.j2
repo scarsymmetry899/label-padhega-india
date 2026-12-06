@@ -4,7 +4,7 @@
 <section class="edu-page">
   <header class="compare-head">
     <h1>Ingredients</h1>
-    <p class="meta">{{ shown }} of {{ total }} cards</p>
+    <p class="meta">Showing {{ range_start }}–{{ range_end }} of {{ total }}</p>
   </header>
   <p class="lead">INS and E numbers, preservatives, sweeteners and polyols, colours, flavour enhancers, emulsifiers, and hidden sugar, salt and palm-oil names. Risk colours are a label-literacy reading, not a diagnosis.</p>
   <form method="get" action="/additives" class="home-search" role="search">
@@ -13,7 +13,7 @@
   </form>
   <div class="pill-bar">
     {% for key, label in families %}
-      <a class="filter-pill {{ 'active' if family == key else '' }}" href="/additives?family={{ key }}&q={{ query }}">{{ label }}</a>
+      <a class="filter-pill {{ 'active' if family == key else '' }}" href="/additives?family={{ key }}&q={{ query }}&tier={{ tier }}">{{ label }}</a>
     {% endfor %}
     <a class="filter-pill {{ 'active' if tier == 'red' else '' }}" href="/additives?tier=red&family={{ family }}&q={{ query }}">Red</a>
     <a class="filter-pill {{ 'active' if tier == 'amber' else '' }}" href="/additives?tier=amber&family={{ family }}&q={{ query }}">Amber</a>
@@ -40,6 +40,14 @@
     <p>No card matches that search.</p>
     {% endfor %}
   </div>
+  <nav class="pager" aria-label="Pages">
+    {% if page > 1 %}
+    <a class="btn" href="/additives?q={{ query }}&tier={{ tier }}&family={{ family }}&page={{ page - 1 }}">Previous</a>
+    {% endif %}
+    {% if range_end < total %}
+    <a class="btn btn-accent" href="/additives?q={{ query }}&tier={{ tier }}&family={{ family }}&page={{ page + 1 }}">Load more</a>
+    {% endif %}
+  </nav>
   <p class="fine-print">{{ source_note }}</p>
 </section>
 {% endblock %}

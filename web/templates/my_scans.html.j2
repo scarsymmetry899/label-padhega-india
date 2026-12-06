@@ -1,13 +1,13 @@
 {% extends "base.html.j2" %}
 {% block title %}My scans · Label Padhega India{% endblock %}
 {% block content %}
-<section class="myscans-page">
-  <header class="compare-head">
+<section>
+  <div class="cmp-head">
     <h1>My scans</h1>
-    <p class="meta">On this phone only</p>
-  </header>
-  <p class="lead">Saved on this device. Nothing here is in the shared catalogue unless you confirm Add to catalogue.</p>
-  <div id="myscan-list" class="myscan-list"></div>
-  <p class="fine-print" id="myscan-empty">No scans saved on this phone yet.</p>
+    <span class="hint">On this phone only</span>
+  </div>
+  <p class="hint" style="margin:-4px 0 10px;">Saved on this device. Nothing here is in the shared catalogue unless you confirm Add to catalogue.</p>
+  <div class="list" id="myscan-list"></div>
+  <p class="hint" id="myscan-empty">No scans saved on this phone yet.</p>
 </section>
 {% endblock %}
