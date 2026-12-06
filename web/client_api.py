@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
@@ -51,6 +52,8 @@ def register_client_api(
 
     @app.get("/api/lookup")
     def lookup(q: str = "") -> JSONResponse:
+        # Read at request time so a Vercel env var is visible without a stale import.
+        load_dotenv(override=False)
         email = os.getenv("LPI_CONTACT_EMAIL", "").strip()
         if not email or "@" not in email:
             return _json(
@@ -58,7 +61,10 @@ def register_client_api(
                     "query": q,
                     "results": [],
                     "gemini_used": False,
-                    "error": "Set LPI_CONTACT_EMAIL before searching Open Food Facts.",
+                    "error": (
+                        "Online search is unavailable right now. "
+                        "Try the catalogue, or type the ingredients from the pack."
+                    ),
                 },
                 0,
             )

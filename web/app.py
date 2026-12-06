@@ -7,6 +7,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlencode
 from xml.sax.saxutils import escape
 
 import structlog
@@ -25,7 +26,7 @@ from lpi.catalog.store import (
     storage_backend_status,
 )
 from lpi.health.compare_board import build_board, column_from_record
-from lpi.health.education import card_count, search_cards, source_note
+from lpi.health.education import search_cards, source_note
 from lpi.health.red_flags import highlight_ingredients
 from lpi.scanner.label_scanner import (
     scan_image_bytes,
@@ -37,6 +38,7 @@ from web.client_api import _public_scan, register_client_api
 
 load_dotenv(override=False)
 log = structlog.get_logger()
+_PAGE_SIZE = 48
 
 BASE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = BASE_DIR.parent
@@ -274,8 +276,9 @@ def create_app() -> FastAPI:
         no_red_additives: str,
         grade: str,
         sort: str,
+        page: int = 1,
     ) -> bool:
-        return any(
+        return page > 1 or any(
             (
                 q.strip(),
                 category,
@@ -302,8 +305,10 @@ def create_app() -> FastAPI:
         no_red_additives: str,
         grade: str,
         sort: str,
+        page: int = 1,
     ) -> HTMLResponse:
         store = _get_store()
+        page = max(page, 1)
         found, total_count = store.search_products(
             query=q,
             category=category,
@@ -314,9 +319,44 @@ def create_app() -> FastAPI:
             no_red_additives=(no_red_additives == "1"),
             grade=grade,
             sort_by=sort,
-            limit=48,
+            limit=_PAGE_SIZE,
+            offset=(page - 1) * _PAGE_SIZE,
         )
+        if total_count and (page - 1) * _PAGE_SIZE >= total_count:
+            page = (total_count - 1) // _PAGE_SIZE + 1
+            found, total_count = store.search_products(
+                query=q,
+                category=category,
+                verdict=verdict,
+                kid_safe_only=(kid_safe == "1"),
+                no_palm_oil=(no_palm_oil == "1"),
+                low_sugar=(low_sugar == "1"),
+                no_red_additives=(no_red_additives == "1"),
+                grade=grade,
+                sort_by=sort,
+                limit=_PAGE_SIZE,
+                offset=(page - 1) * _PAGE_SIZE,
+            )
         vms = [_CardVM(item=it, thumb_url=_resolve_thumb_url(it)) for it in found]
+        start = (page - 1) * _PAGE_SIZE + 1 if vms else 0
+        end = (page - 1) * _PAGE_SIZE + len(vms)
+        filter_query = urlencode(
+            {
+                key: value
+                for key, value in {
+                    "q": q,
+                    "category": category,
+                    "verdict": verdict,
+                    "kid_safe": kid_safe,
+                    "no_palm_oil": no_palm_oil,
+                    "low_sugar": low_sugar,
+                    "no_red_additives": no_red_additives,
+                    "grade": grade,
+                    "sort": sort,
+                }.items()
+                if value
+            }
+        )
         return TEMPLATES.TemplateResponse(
             request,
             "discover.html.j2",
@@ -324,9 +364,13 @@ def create_app() -> FastAPI:
                 "active_tab": "discover",
                 "items": vms,
                 "total_count": total_count,
+                "range_start": start,
+                "range_end": end,
+                "page": page,
                 "categories": store.list_categories(),
                 "stats": store.catalog_stats(),
                 "browse_path": browse_path,
+                "filter_query": filter_query,
                 "filters": {
                     "q": q,
                     "category": category,
@@ -353,9 +397,19 @@ def create_app() -> FastAPI:
         no_red_additives: str = "",
         grade: str = "",
         sort: str = "score_desc",
+        page: int = 1,
     ) -> HTMLResponse:
         if _is_browse(
-            q, category, verdict, kid_safe, no_palm_oil, low_sugar, no_red_additives, grade, sort
+            q,
+            category,
+            verdict,
+            kid_safe,
+            no_palm_oil,
+            low_sugar,
+            no_red_additives,
+            grade,
+            sort,
+            page,
         ):
             return _discover_response(
                 request,
@@ -369,6 +423,7 @@ def create_app() -> FastAPI:
                 no_red_additives=no_red_additives,
                 grade=grade,
                 sort=sort,
+                page=page,
             )
         response = TEMPLATES.TemplateResponse(
             request,
@@ -397,6 +452,7 @@ def create_app() -> FastAPI:
         no_red_additives: str = "",
         grade: str = "",
         sort: str = "score_desc",
+        page: int = 1,
     ) -> HTMLResponse:
         return _discover_response(
             request,
@@ -410,6 +466,7 @@ def create_app() -> FastAPI:
             no_red_additives=no_red_additives,
             grade=grade,
             sort=sort,
+            page=page,
         )
 
     @app.get("/product/{barcode}", response_class=HTMLResponse)
@@ -580,11 +637,19 @@ def create_app() -> FastAPI:
         q: str = "",
         tier: str = "",
         family: str = "",
+        page: int = 1,
     ) -> HTMLResponse:
         if tier not in ("", "green", "amber", "red"):
             tier = ""
         matched = search_cards(query=q, tier=tier, family=family)
-        cards = matched[:48]
+        total = len(matched)
+        page = max(page, 1)
+        if total and (page - 1) * _PAGE_SIZE >= total:
+            page = (total - 1) // _PAGE_SIZE + 1
+        offset = (page - 1) * _PAGE_SIZE
+        cards = matched[offset : offset + _PAGE_SIZE]
+        start = offset + 1 if cards else 0
+        end = offset + len(cards)
         response = TEMPLATES.TemplateResponse(
             request,
             "additives.html.j2",
@@ -592,7 +657,10 @@ def create_app() -> FastAPI:
                 "active_tab": "additives",
                 "cards": cards,
                 "shown": len(cards),
-                "total": len(matched) if (q or tier or family) else card_count(),
+                "total": total,
+                "range_start": start,
+                "range_end": end,
+                "page": page,
                 "query": q,
                 "tier": tier,
                 "family": family,

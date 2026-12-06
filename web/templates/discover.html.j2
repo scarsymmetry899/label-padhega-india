@@ -117,7 +117,7 @@
   <section>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
       <div class="mono" style="font-size:13.5px; color:var(--slate);">
-        Showing <strong>{{ items | length }}</strong> of <strong>{{ total_count }}</strong> matching products
+        Showing <strong>{{ range_start }}–{{ range_end }}</strong> of <strong>{{ total_count }}</strong>
       </div>
     </div>
 
@@ -193,6 +193,14 @@
         </div>
         {% endfor %}
       </div>
+      <nav class="pager" aria-label="Pages">
+        {% if page > 1 %}
+        <a class="btn" href="{{ browse_path }}?{{ filter_query }}{% if filter_query %}&{% endif %}page={{ page - 1 }}">Previous</a>
+        {% endif %}
+        {% if range_end < total_count %}
+        <a class="btn btn-accent" href="{{ browse_path }}?{{ filter_query }}{% if filter_query %}&{% endif %}page={{ page + 1 }}">Load more</a>
+        {% endif %}
+      </nav>
     {% else %}
       <div class="card" style="text-align:center; padding:36px;">
         <p class="kalam" style="font-size:22px; margin:0 0 8px 0;">Abhi tak koi product match nahi hua!</p>

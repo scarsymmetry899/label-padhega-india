@@ -15,6 +15,34 @@
   --nav-h: 68px;
   --head-h: 52px;
 }
+html.dark {
+  --rasoi: #1F2A24;
+  --ink: #FFF8E7;
+  --card-bg: #26332C;
+  --steel: #3C4D43;
+  --slate: #CBD5E1;
+  --chalk: #142018;
+}
+html.dark .sheet,
+html.dark .topbar,
+html.dark .desk-top,
+html.dark .bottom-nav,
+html.dark .thumbs-bar {
+  background: var(--rasoi);
+  color: var(--ink);
+}
+html.dark .sheet .btn:not(.btn-accent),
+html.dark .sheet .tab,
+html.dark .sheet .search,
+html.dark .sheet .paste-box {
+  background: var(--card-bg);
+  color: var(--ink);
+  border-color: var(--steel);
+}
+html.dark .sheet h2,
+html.dark .sheet .hint,
+html.dark .sheet summary { color: var(--ink); }
+html.dark .handle { background: var(--steel); }
 * { box-sizing: border-box; }
 html, body {
   margin: 0;
@@ -604,8 +632,18 @@ html, body {
   overflow: visible;
   padding: 12px 16px 24px;
 }
-.bottom-nav { position: fixed; }
-.main { padding-bottom: calc(22px + var(--nav-h)); min-height: calc(100vh - var(--head-h) - var(--nav-h)); }
+.bottom-nav {
+  position: fixed;
+  height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.main {
+  padding-bottom: calc(48px + var(--nav-h) + env(safe-area-inset-bottom, 0px));
+  min-height: calc(100vh - var(--head-h) - var(--nav-h));
+}
+.site-footer { margin-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); }
+.pager { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 8px; }
+#verdict-card { scroll-margin-top: 12px; }
 body:has(#reading:not([hidden])) .main {
   height: calc(100vh - var(--head-h) - var(--nav-h));
   min-height: 0;
@@ -718,6 +756,7 @@ body[data-tab="myscans"] .site-footer { display: none; }
 @media (min-width: 960px) {
   .phone-top, .bottom-nav { display: none; }
   body { padding-bottom: 0; }
+  .site-footer { margin-bottom: 0; }
   .desk-top { display: flex; position: sticky; top: 0; z-index: 20; width: auto; }
   .main { padding: 20px 32px 40px; max-width: 1200px; margin: 0 auto; width: 100%; min-height: calc(100vh - 64px); }
   body:has(#reading:not([hidden])) .main { height: calc(100vh - 64px); overflow: hidden; padding-bottom: 20px; }

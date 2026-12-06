@@ -197,14 +197,13 @@
       const response = await fetch("/api/scan", { method: "POST", body });
       const payload = await response.json();
       $("reading").hidden = true;
-      document.querySelector(".scan-home")?.classList.add("is-again");
-      const host = $("live-verdict");
-      if (host) {
-        host.innerHTML = payload.html || "";
-        paintMiniThumbs(host);
-        window.__lpiLastScan = payload.scan;
-        bindVerdict(host);
-      }
+      revealVerdict(payload.html || "", payload.scan);
+    } catch (_err) {
+      $("reading").hidden = true;
+      revealVerdict(
+        '<article class="grade-hero" id="verdict-card"><div class="prod-kicker">Couldn\'t read this label</div><h1 class="prod-name">Try again</h1><p class="hint">The photo didn\'t come through. Include the front and the back, in good light.</p><div class="row-btns" style="margin-top:10px;"><button type="button" class="btn btn-accent" id="scan-again">Scan again</button></div></article>',
+        null,
+      );
     } finally {
       scanBusy = false;
       if (scanAgain) {
@@ -214,14 +213,33 @@
     }
   }
 
-  async function takeFiles(list) {
-    const incoming = [...list].slice(0, 2);
-    for (const file of incoming) {
-      if (photos.length >= 2) photos.shift();
-      photos.push(await downscale(file));
+  let fileQueue = Promise.resolve();
+
+  function revealVerdict(html, scan) {
+    document.querySelector(".scan-home")?.classList.add("is-again");
+    const host = $("live-verdict");
+    if (!host) return;
+    host.innerHTML = html;
+    if (scan) {
+      paintMiniThumbs(host);
+      window.__lpiLastScan = scan;
     }
-    showReading();
-    await runScan();
+    bindVerdict(host);
+    window.scrollTo(0, 0);
+    host.querySelector("#verdict-card")?.scrollIntoView({ block: "start" });
+  }
+
+  function takeFiles(list) {
+    const incoming = [...list].slice(0, 2);
+    fileQueue = fileQueue.then(async () => {
+      for (const file of incoming) {
+        if (photos.length >= 2) photos.shift();
+        photos.push(await downscale(file));
+      }
+      showReading();
+      await runScan();
+    });
+    return fileQueue;
   }
 
   async function openCamera() {
@@ -323,6 +341,13 @@
       remember(scan);
       await idbPut({ ...scan, id: scan.barcode || String(Date.now()), savedAt: Date.now(), photos: photos.slice() });
       location.href = "/my-scans";
+    });
+    root.querySelector("#scan-again")?.addEventListener("click", () => {
+      document.querySelector(".scan-home")?.classList.remove("is-again");
+      const host = $("live-verdict");
+      if (host) host.innerHTML = "";
+      photos = [];
+      window.scrollTo(0, 0);
     });
     root.querySelector("#save-catalogue")?.addEventListener("click", async () => {
       if (!scan) return;
@@ -460,6 +485,10 @@
           return;
         }
         (payload.results || []).forEach((hit) => host.appendChild(lookupCard(hit)));
+        const note = document.createElement("p");
+        note.className = "hint";
+        note.textContent = "Open Food Facts (ODbL). Unverified until you confirm a hit.";
+        host.appendChild(note);
         return;
       }
       if (query.length < 1) return;
@@ -627,6 +656,7 @@
     window.__lpiLastScan = readPayload(document);
     bindVerdict(document);
   }
+  if (document.querySelector("#verdict-card")) window.scrollTo(0, 0);
   paintRecent();
   paintMyScans();
   wireCompare();

@@ -1,6 +1,16 @@
+{% if 'unreadable' in (result.extractor_used or '') %}
+<article class="grade-hero" id="verdict-card">
+  <div class="prod-kicker">Couldn't read this label</div>
+  <h1 class="prod-name">Try again</h1>
+  <p class="hint">The photo didn't include a readable nutrition panel or ingredient list. Include the front and the back, in good light.</p>
+  <div class="row-btns" style="margin-top:10px;">
+    <button type="button" class="btn btn-accent" id="scan-again">Scan again</button>
+  </div>
+</article>
+{% else %}
 {% set verdict = result.report.verdict.value %}
 {% set kid = result.report.kid_verdict.value %}
-<article class="grade-hero">
+<article class="grade-hero" id="verdict-card">
   <div class="prod-kicker">{% if saved_barcode %}Saved to the shared catalogue{% else %}Just scanned · not saved to the catalogue{% endif %}</div>
   <h1 class="prod-name">{{ result.product_name }}</h1>
   <div class="prod-brand">
@@ -80,3 +90,4 @@
 <button type="button" class="hint catalogue-link" id="save-catalogue">Add to the shared catalogue</button>
 {% endif %}
 <script type="application/json" id="scan-payload">{{ scan_public | tojson }}</script>
+{% endif %}

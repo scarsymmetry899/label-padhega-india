@@ -357,7 +357,7 @@ def _try_gemini_ocr(
         return None
 
 
-def scan_image_bytes(
+def _scan_image_once(
     image_bytes: bytes,
     temp_dir: Path,
     product_name_hint: str = "",
@@ -429,6 +429,54 @@ def scan_image_bytes(
     return result.model_copy(update={"extractor_used": extractor})
 
 
+def _blank_scan() -> ScannedLabelResult:
+    """A photo that could not be opened still gets one honest unread result."""
+    blank = scan_manual_or_text(product_name="Scanned Packaged Food")
+    return blank.model_copy(update={"extractor_used": "unreadable"})
+
+
+def scan_image_bytes(
+    image_bytes: bytes,
+    temp_dir: Path,
+    product_name_hint: str = "",
+    brands_hint: str = "",
+    ingredients_override: str = "",
+) -> ScannedLabelResult:
+    """OCR a label, retry once when nutrition is missing, then score.
+
+    A second empty read is marked unreadable so the page asks for another
+    photo instead of showing an ungraded U 0.
+    """
+    try:
+        result = _scan_image_once(
+            image_bytes,
+            temp_dir,
+            product_name_hint=product_name_hint,
+            brands_hint=brands_hint,
+            ingredients_override=ingredients_override,
+        )
+    except OSError:
+        result = _blank_scan()
+    if result.report.insufficient_data:
+        try:
+            second = _scan_image_once(
+                image_bytes,
+                temp_dir,
+                product_name_hint=product_name_hint,
+                brands_hint=brands_hint,
+                ingredients_override=ingredients_override,
+            )
+        except OSError:
+            second = result
+        else:
+            result = second
+    if result.report.insufficient_data and "unreadable" not in result.extractor_used:
+        result = result.model_copy(
+            update={"extractor_used": f"{result.extractor_used} · unreadable"}
+        )
+    return result
+
+
 def merge_scanned_results(results: list[ScannedLabelResult]) -> ScannedLabelResult:
     """Combine a front and a back photo into one deterministic score.
 
@@ -478,4 +526,7 @@ def merge_scanned_results(results: list[ScannedLabelResult]) -> ScannedLabelResu
         barcode=next((item.barcode for item in results if item.barcode), ""),
     )
     extractors = " + ".join(dict.fromkeys(item.extractor_used for item in results))
-    return merged.model_copy(update={"extractor_used": f"multi-photo ({extractors})"})
+    label = f"multi-photo ({extractors})"
+    if merged.report.insufficient_data:
+        label = f"{label} · unreadable"
+    return merged.model_copy(update={"extractor_used": label})
